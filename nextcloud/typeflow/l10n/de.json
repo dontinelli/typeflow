@@ -1,0 +1,17 @@
+{
+  "translations": {
+    "TypeFlow": "TypeFlow",
+    "Choose a layout to begin.": "Wähle ein Tastaturlayout, um zu beginnen.",
+    "Ready. Type the highlighted key.": "Bereit. Drücke die hervorgehobene Taste.",
+    "Correct.": "Richtig.",
+    "Wrong key or position.": "Falsche Taste oder Position.",
+    "Learning path complete.": "Lernpfad abgeschlossen.",
+    "Lesson %1$s of %2$s, exercise %3$s of %4$s": "Lektion %1$s von %2$s, Übung %3$s von %4$s",
+    "Keyboard layout": "Tastaturlayout",
+    "Select a layout": "Layout auswählen",
+    "Current exercise": "Aktuelle Übung",
+    "Home-row keyboard": "Tastatur-Grundreihe",
+    "Restart learning path": "Lernpfad neu starten"
+  },
+  "pluralForm": "nplurals=2; plural=(n != 1);"
+}

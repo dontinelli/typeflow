@@ -1,0 +1,87 @@
+.typeflow-main {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px;
+}
+
+.typeflow-main label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+#typeflow-layout {
+	min-width: min(100%, 320px);
+}
+
+.typeflow-lesson {
+	margin-top: 32px;
+}
+
+.typeflow-exercise {
+	min-height: 2.5rem;
+	margin: 24px 0 8px;
+	font-family: monospace;
+	font-size: 2rem;
+	letter-spacing: 0.2em;
+}
+
+.typeflow-character {
+	color: var(--color-text-maxcontrast);
+}
+
+.typeflow-character.is-complete {
+	color: var(--color-success);
+}
+
+.typeflow-character.is-current {
+	color: var(--color-main-text);
+	background: var(--color-primary-element-light);
+	border-radius: 4px;
+}
+
+.typeflow-keyboard {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	margin: 24px 0;
+}
+
+.typeflow-key-row {
+	display: flex;
+	gap: 6px;
+}
+
+.typeflow-key {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	place-items: center;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+	background: var(--color-main-background);
+	font-family: monospace;
+	font-size: 1.1rem;
+}
+
+.typeflow-key.is-current {
+	border-color: var(--color-primary-element);
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+}
+
+@media (max-width: 520px) {
+	.typeflow-main {
+		padding: 16px;
+	}
+
+	.typeflow-key-row {
+		gap: 3px;
+	}
+
+	.typeflow-key {
+		width: min(8vw, 36px);
+		height: 36px;
+	}
+}

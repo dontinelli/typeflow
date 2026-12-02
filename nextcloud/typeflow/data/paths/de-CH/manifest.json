@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "de-CH",
+  "version": 1,
+  "layoutId": "de-CH",
+  "title": {
+    "en": "German (Switzerland) learning path",
+    "de": "Lernpfad Deutsch (Schweiz)"
+  },
+  "lessonOrder": ["home-row-foundations", "home-row-patterns"]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "layout": {
+    "id": "de-DE",
+    "locale": "de-DE",
+    "label": {
+      "en": "German (Germany)",
+      "de": "Deutsch (Deutschland)"
+    },
+    "rows": [
+      ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon"]
+    ],
+    "keys": [
+      {"code": "KeyA", "base": "a", "shift": "A", "finger": "left-pinky"},
+      {"code": "KeyS", "base": "s", "shift": "S", "finger": "left-ring"},
+      {"code": "KeyD", "base": "d", "shift": "D", "finger": "left-middle"},
+      {"code": "KeyF", "base": "f", "shift": "F", "finger": "left-index"},
+      {"code": "KeyG", "base": "g", "shift": "G", "finger": "left-index"},
+      {"code": "KeyH", "base": "h", "shift": "H", "finger": "right-index"},
+      {"code": "KeyJ", "base": "j", "shift": "J", "finger": "right-index"},
+      {"code": "KeyK", "base": "k", "shift": "K", "finger": "right-middle"},
+      {"code": "KeyL", "base": "l", "shift": "L", "finger": "right-ring"},
+      {"code": "Semicolon", "base": "ö", "shift": "Ö", "finger": "right-pinky"}
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+name: Nextcloud app checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check PHP syntax
+        run: find nextcloud/typeflow -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Check JavaScript syntax
+        run: node --check nextcloud/typeflow/js/app.js
+      - name: Test physical and character key matching
+        run: node nextcloud/typeflow/tests/KeyMatchingTest.js
+
+      - name: Check translation catalogs
+        run: php nextcloud/typeflow/tests/ValidateTranslations.php
+
+      - name: Run app tests
+        run: php nextcloud/typeflow/tests/LearningContentTest.php

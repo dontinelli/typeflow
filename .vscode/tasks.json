@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TypeFlow: Run tests",
+      "type": "shell",
+      "command": "php",
+      "args": [
+        "nextcloud/typeflow/tests/CollectionServiceTest.php"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "TypeFlow: Validate app",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -e; find nextcloud/typeflow -type f -name '*.php' -print0 | xargs -0 -n1 php -l; node --check nextcloud/typeflow/js/app.js; php nextcloud/typeflow/tests/ValidateTranslations.php; php nextcloud/typeflow/tests/CollectionServiceTest.php"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

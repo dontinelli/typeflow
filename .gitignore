@@ -1,0 +1,6 @@
+# Local environment secrets
+.env
+
+# VS Code
+.vscode/*
+!.vscode/tasks.json

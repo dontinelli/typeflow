@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../lib/Service/LearningContentLoader.php';
+
+use OCA\TypeFlow\Service\LearningContentLoader;
+
+$packages = (new LearningContentLoader())->loadAll();
+$actualIds = array_map(static fn (array $package): string => $package['layout']['id'], $packages);
+$expectedIds = ['de-CH', 'de-DE', 'en-US'];
+
+if ($actualIds !== $expectedIds) {
+    throw new RuntimeException('Unexpected layout IDs: ' . implode(', ', $actualIds));
+}
+
+foreach ($packages as $package) {
+    $lessonIds = array_column($package['learningPath']['lessons'], 'id');
+    if ($lessonIds !== ['home-row-foundations', 'home-row-patterns']) {
+        throw new RuntimeException('Lessons are not loaded in manifest order for ' . $package['layout']['id']);
+    }
+    if ($package['learningPath']['version'] !== 1) {
+        throw new RuntimeException('Learning path version is missing.');
+    }
+}
+
+echo "Learning content tests passed.\n";

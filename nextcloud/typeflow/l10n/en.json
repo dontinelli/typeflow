@@ -1,0 +1,17 @@
+{
+  "translations": {
+    "TypeFlow": "TypeFlow",
+    "Choose a layout to begin.": "Choose a layout to begin.",
+    "Ready. Type the highlighted key.": "Ready. Type the highlighted key.",
+    "Correct.": "Correct.",
+    "Wrong key or position.": "Wrong key or position.",
+    "Learning path complete.": "Learning path complete.",
+    "Lesson %1$s of %2$s, exercise %3$s of %4$s": "Lesson %1$s of %2$s, exercise %3$s of %4$s",
+    "Keyboard layout": "Keyboard layout",
+    "Select a layout": "Select a layout",
+    "Current exercise": "Current exercise",
+    "Home-row keyboard": "Home-row keyboard",
+    "Restart learning path": "Restart learning path"
+  },
+  "pluralForm": "nplurals=2; plural=(n != 1);"
+}

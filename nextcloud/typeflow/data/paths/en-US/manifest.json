@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "en-US",
+  "version": 1,
+  "layoutId": "en-US",
+  "title": {
+    "en": "English (US) learning path",
+    "de": "Lernpfad Englisch (USA)"
+  },
+  "lessonOrder": ["home-row-foundations", "home-row-patterns"]
+}

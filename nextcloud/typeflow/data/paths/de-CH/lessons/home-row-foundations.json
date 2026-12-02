@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "home-row-foundations",
+  "title": {
+    "en": "Home row foundations",
+    "de": "Grundreihe kennenlernen"
+  },
+  "exercises": ["ff", "jj", "fj", "jf", "dd", "kk"]
+}
