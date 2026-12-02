@@ -16,7 +16,10 @@ $packagesJson = json_encode(
     data-message-correct="<?php p($l->t('Correct.')); ?>"
     data-message-wrong="<?php p($l->t('Wrong key or position.')); ?>"
     data-message-complete="<?php p($l->t('Learning path complete.')); ?>"
-    data-message-progress="<?php p($l->t('Lesson %1$s of %2$s, exercise %3$s of %4$s')); ?>">
+    data-message-progress="<?php p($l->t(
+        'Lesson %1$s of %2$s, exercise %3$s of %4$s',
+        ['%1$s', '%2$s', '%3$s', '%4$s'],
+    )); ?>">
     <header class="typeflow-header">
         <h1><?php p($l->t('TypeFlow')); ?></h1>
     </header>

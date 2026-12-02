@@ -7,6 +7,7 @@ namespace OCA\TypeFlow\Controller;
 use OCA\TypeFlow\Service\LearningContentLoader;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
 use OCP\Util;
@@ -21,6 +22,7 @@ class PageController extends Controller
     }
 
     #[NoAdminRequired]
+    #[NoCSRFRequired]
     public function index(): TemplateResponse
     {
         Util::addScript($this->appName, 'key-matching');
