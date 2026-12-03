@@ -30,7 +30,14 @@ final class UserStateService
     }
 
     /**
-     * @return array<string, array{completed: bool, attempts: int, accuracy: int, onBeat: int, updatedAt: int}>
+     * @return array<string, array{
+     *     completed: bool,
+     *     attempts: int,
+     *     accuracy: int,
+     *     onBeat: int,
+     *     passed?: bool|null,
+     *     updatedAt: int
+     * }>
      */
     public function getLessonProgress(
         string $userId,
@@ -55,18 +62,23 @@ final class UserStateService
         string $lessonId,
         int $accuracy,
         int $onBeat,
-    ): void {
+        ?bool $passed,
+    ): ?bool {
         $state = $this->readProgress($userId);
         $existing = $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] ?? [];
         if (!is_array($existing)) {
             throw new RuntimeException('Stored lesson progress has an invalid structure.');
         }
 
+        if ($passed === false && ($existing['passed'] ?? false) === true) {
+            $passed = true;
+        }
         $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] = [
             'completed' => true,
             'attempts' => (int)($existing['attempts'] ?? 0) + 1,
             'accuracy' => $accuracy,
             'onBeat' => $onBeat,
+            'passed' => $passed,
             'updatedAt' => time(),
         ];
 
@@ -76,6 +88,8 @@ final class UserStateService
             throw new RuntimeException('Unable to encode lesson progress.', 0, $exception);
         }
         $this->config->setUserValue($userId, self::APP_ID, self::PROGRESS_KEY, $encoded);
+
+        return $passed;
     }
 
     /**

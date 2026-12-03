@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "top-wrap",
+  "phase": "top-row",
+  "kind": "review",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row review", "de": "Obere Reihe wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "üwüigs ulfü adzölq jowks iwoq zrrwop jueüä pzfguh üpuqqt ifkakw",
+        "fqajz ptqu uöujä äepeü tgäe gühowü ketu rpqiu psühup owazpt üäptr",
+        "üküed foleöe ödzuul qzäu uüitw wddk öuzz ügew feiuü öelfrg fprph",
+        "öwüuzp apeol eigfzl qäeühi üpätöf wwaäp fjzi zdpoul hozrdt rlühö"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "frei zu wurde setze will tasse kohl geld au ur wetter läuft quark",
+        "see fege soll liest leer grüsse gutes holt haus stuhl preis hase",
+        "sitzt tag leise fluss falle für zehe war fälle durstig der katze",
+        "stark sport pfeil spatz spüle fällt kühl feld pause zuletzt ruhig",
+        "weil tier hüte wirt wohl zeile papa füsse was sieg hell plus",
+        "spiel kaffee püree oft kies weiss zur quiz leid wolf paar sieht"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "das ist gut wer rastet der rostet er ist hier",
+        "die kuh steht auf der wiese der see ist tief es ist spät",
+        "das haus ist alt alles ist gut das ist alles es ist heiss",
+        "die suppe ist heiss das wasser ist kalt die stadt ist gross"
+      ]
+    }
+  ]
+}

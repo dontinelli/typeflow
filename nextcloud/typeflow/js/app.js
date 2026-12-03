@@ -8,7 +8,7 @@
 
 	const layout = JSON.parse(app.dataset.layout);
 	const learningPath = JSON.parse(app.dataset.learningPath);
-	if (!layout || !learningPath) {
+	if (!layout || !learningPath || !window.TypeFlowLearningPath) {
 		return;
 	}
 
@@ -23,9 +23,13 @@
 	const resultContent = document.getElementById('typeflow-result-content');
 	const resultScore = document.getElementById('typeflow-result-score');
 	const resultStatus = document.getElementById('typeflow-result-status');
+	const resultTitle = document.getElementById('typeflow-result-title');
 	const setupStatus = document.getElementById('typeflow-setup-status');
+	const checkCriteria = document.getElementById('typeflow-check-criteria');
 	const lessonTitle = document.getElementById('typeflow-lesson-title');
+	const lessonIntro = document.getElementById('typeflow-lesson-intro');
 	const progress = document.getElementById('typeflow-progress');
+	const exerciseType = document.getElementById('typeflow-exercise-type');
 	const exerciseElement = document.getElementById('typeflow-exercise');
 	const status = document.getElementById('typeflow-status');
 	const score = document.getElementById('typeflow-score');
@@ -42,7 +46,8 @@
 	const timingTolerance = 0.2;
 
 	let selectedLesson = null;
-	let exerciseIndex = 0;
+	let practiceLines = [];
+	let lineIndex = 0;
 	let characterIndex = 0;
 	let typedCharacters = [];
 	let sessionResults = [];
@@ -62,7 +67,7 @@
 	}
 
 	function currentExercise() {
-		return selectedLesson?.exercises[exerciseIndex] || '';
+		return practiceLines[lineIndex]?.text || '';
 	}
 
 	function keyForCharacter(character) {
@@ -108,6 +113,7 @@
 	function renderExercise() {
 		const exercise = currentExercise();
 		const expectedCharacters = Array.from(exercise);
+		const currentLine = practiceLines[lineIndex];
 		exerciseElement.replaceChildren();
 		if (!exercise || !selectedLesson) {
 			return;
@@ -132,9 +138,21 @@
 		progress.textContent = app.dataset.messageProgress
 			.replace('%1$s', String(lessonIndex + 1))
 			.replace('%2$s', String(learningPath.lessons.length))
-			.replace('%3$s', String(exerciseIndex + 1))
-			.replace('%4$s', String(selectedLesson.exercises.length));
+			.replace('%3$s', String(lineIndex + 1))
+			.replace('%4$s', String(practiceLines.length));
 		lessonTitle.textContent = translated(selectedLesson.title);
+		const exerciseTypeLabels = {
+			new: app.dataset.labelExerciseNew,
+			sequence: app.dataset.labelExerciseSequence,
+			mix: app.dataset.labelExerciseMix,
+			words: app.dataset.labelExerciseWords,
+			sentences: app.dataset.labelExerciseSentences,
+			test: app.dataset.labelExerciseTest,
+		};
+		exerciseType.textContent = exerciseTypeLabels[currentLine?.type] || '';
+		exerciseType.hidden = !exerciseType.textContent;
+		lessonIntro.textContent = selectedLesson.intro ? translated(selectedLesson.intro) : '';
+		lessonIntro.hidden = !selectedLesson.intro;
 
 		renderKeyboardTarget(expectedCharacters[characterIndex] || null);
 	}
@@ -229,15 +247,44 @@
 	}
 
 	function updateLessonCard(lessonId, result) {
-		const button = Array.from(document.querySelectorAll('.typeflow-start-lesson'))
+		const card = Array.from(document.querySelectorAll('.typeflow-lesson-card'))
 			.find((item) => item.dataset.lessonId === lessonId);
-		const card = button?.closest('.typeflow-lesson-card');
 		if (!card) {
 			return;
 		}
-		card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelCompleted;
+		const lesson = learningPath.lessons.find((item) => item.id === lessonId);
+		card.querySelector('.typeflow-lesson-state').textContent = lesson?.kind === 'check'
+			? (result.passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed)
+			: app.dataset.labelCompleted;
 		card.querySelector('.typeflow-lesson-score').textContent =
 			`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
+	}
+
+	function updateLessonLocks() {
+		document.querySelectorAll('.typeflow-lesson-card').forEach((card) => {
+			const lesson = learningPath.lessons.find((item) => item.id === card.dataset.lessonId);
+			const button = card.querySelector('.typeflow-start-lesson');
+			if (!lesson || !button) {
+				return;
+			}
+			const locked = !TypeFlowLearningPath.isPhaseUnlocked(
+				learningPath,
+				lessonProgress,
+				lesson.phase,
+			);
+			button.disabled = locked;
+			card.classList.toggle('is-locked', locked);
+			if (locked) {
+				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelLocked;
+			} else if (!lessonProgress[lesson.id]?.completed) {
+				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelNotStarted;
+			} else if (lesson.kind === 'check') {
+				card.querySelector('.typeflow-lesson-state').textContent =
+					lessonProgress[lesson.id].passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
+			} else {
+				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelCompleted;
+			}
+		});
 	}
 
 	async function saveLessonProgress() {
@@ -259,16 +306,29 @@
 				throw new Error(`Request failed (${response.status}).`);
 			}
 
+			const responseData = await response.json();
 			const saved = pendingProgress;
 			pendingProgress = null;
+			const passed = typeof responseData.passed === 'boolean' ? responseData.passed : null;
 			lessonProgress[saved.lessonId] = {
 				completed: true,
 				accuracy: saved.accuracy,
 				onBeat: saved.onBeat,
+				passed,
 			};
-			updateLessonCard(saved.lessonId, saved);
-			resultStatus.textContent = app.dataset.messageSaved;
-			actionButton.textContent = app.dataset.labelBack;
+			updateLessonCard(saved.lessonId, { ...saved, passed });
+			updateLessonLocks();
+			if (selectedLesson?.kind === 'check') {
+				resultTitle.textContent = passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
+				resultStatus.textContent = passed
+					? app.dataset.messageCheckPassed
+					: app.dataset.messageCheckFailed;
+			} else {
+				resultStatus.textContent = app.dataset.messageSaved;
+			}
+			actionButton.textContent = selectedLesson?.kind === 'check' && !passed
+				? app.dataset.labelRetryCheck
+				: app.dataset.labelBack;
 			actionButton.disabled = false;
 		} catch (error) {
 			console.error('Unable to save TypeFlow lesson progress.', error);
@@ -285,8 +345,22 @@
 		TypeFlowKeyboard.highlight(keyboard, []);
 		const result = renderResults();
 		score.textContent = '';
-		resultScore.textContent =
-			`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
+		const correctCount = sessionResults.filter((item) => item.correct).length;
+		const onBeatCount = sessionResults.filter((item) => item.onBeat).length;
+		const totalCharacters = sessionResults.length;
+		const passed = selectedLesson.kind === 'check'
+			? TypeFlowLearningPath.passesCheck(selectedLesson, correctCount, onBeatCount, totalCharacters)
+			: null;
+		resultTitle.textContent = selectedLesson.kind === 'check'
+			? (passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed)
+			: app.dataset.messageComplete;
+		resultScore.textContent = [
+			`${app.dataset.labelAccuracy}: ${result.accuracy}%`,
+			`${app.dataset.labelOnBeat}: ${result.onBeat}%`,
+		].join(' · ');
+		resultStatus.textContent = selectedLesson.kind === 'check'
+			? (passed ? app.dataset.messageCheckPassed : app.dataset.messageCheckFailed)
+			: '';
 		pendingProgress = {
 			layoutId: layout.id,
 			pathId: learningPath.id,
@@ -294,15 +368,19 @@
 			lessonId: selectedLesson.id,
 			accuracy: result.accuracy,
 			onBeat: result.onBeat,
+			correctCount,
+			onBeatCount,
+			totalCharacters,
 		};
 		backButton.hidden = true;
 		countdownContent.hidden = true;
 		resultContent.hidden = false;
 		countdownOverlay.hidden = false;
-		resultStatus.textContent = '';
 		actionButton.hidden = false;
 		actionButton.disabled = true;
-		actionButton.textContent = app.dataset.labelBack;
+		actionButton.textContent = selectedLesson.kind === 'check' && !passed
+			? app.dataset.labelRetryCheck
+			: app.dataset.labelBack;
 		await saveLessonProgress();
 	}
 
@@ -313,12 +391,16 @@
 		if (!selectedLesson) {
 			return;
 		}
+		if (!TypeFlowLearningPath.isPhaseUnlocked(learningPath, lessonProgress, selectedLesson.phase)) {
+			return;
+		}
 
 		overview.hidden = true;
 		setupScreen.hidden = false;
 		practiceScreen.hidden = true;
 		practiceContent.hidden = true;
-		exerciseIndex = 0;
+		practiceLines = TypeFlowLearningPath.flattenExercises(selectedLesson);
+		lineIndex = 0;
 		characterIndex = 0;
 		typedCharacters = [];
 		sessionResults = [];
@@ -329,6 +411,12 @@
 		tempoControl.value = String(bpm);
 		tempoValue.value = `${bpm} BPM`;
 		setupStatus.textContent = '';
+		checkCriteria.hidden = selectedLesson.kind !== 'check';
+		checkCriteria.textContent = selectedLesson.kind === 'check'
+			? app.dataset.messageCheckCriteria
+				.replace('%1$s', String(Math.round(selectedLesson.pass.minAccuracy * 100)))
+				.replace('%2$s', String(Math.round(selectedLesson.pass.minOnBeat * 100)))
+			: '';
 		actionButton.hidden = true;
 		resultContent.hidden = true;
 		countdownContent.hidden = false;
@@ -344,7 +432,7 @@
 		stopCountdown();
 		practiceContent.hidden = false;
 		sessionResults = [];
-		exerciseIndex = 0;
+		lineIndex = 0;
 		characterIndex = 0;
 		typedCharacters = [];
 		lessonKeyCount = 0;
@@ -386,7 +474,7 @@
 		practiceScreen.hidden = false;
 		practiceContent.hidden = false;
 		sessionResults = [];
-		exerciseIndex = 0;
+		lineIndex = 0;
 		characterIndex = 0;
 		typedCharacters = [];
 		lessonKeyCount = 0;
@@ -436,6 +524,8 @@
 	actionButton.addEventListener('click', () => {
 		if (pendingProgress) {
 			saveLessonProgress();
+		} else if (selectedLesson?.kind === 'check' && lessonProgress[selectedLesson.id]?.passed !== true) {
+			chooseLesson(selectedLesson.id);
 		} else {
 			showOverview();
 		}
@@ -479,12 +569,22 @@
 		}
 
 		event.preventDefault();
-		const onBeat = TypeFlowKeyMatching.isWithinTimingWindow(
-			performance.now(),
-			lessonStartedAt + (lessonKeyCount + 1) * (60000 / bpm),
-			60000 / bpm,
-			timingTolerance,
-		);
+		const actualTime = performance.now();
+		const expectedTime = lessonStartedAt + (lessonKeyCount + 1) * (60000 / bpm);
+		const beatDuration = 60000 / bpm;
+		const onBeat = selectedLesson.kind === 'check'
+			? TypeFlowKeyMatching.isWithinLateTimingTolerance(
+				actualTime,
+				expectedTime,
+				beatDuration,
+				timingTolerance,
+			)
+			: TypeFlowKeyMatching.isWithinTimingWindow(
+				actualTime,
+				expectedTime,
+				beatDuration,
+				timingTolerance,
+			);
 		const correct = TypeFlowKeyMatching.matches(event, expectedCharacter, expectedKey.code);
 		typedCharacters.push({ character: event.key, correct });
 		sessionResults.push({ correct, onBeat });
@@ -494,15 +594,17 @@
 		renderResults();
 
 		if (characterIndex >= Array.from(currentExercise()).length) {
-			if (exerciseIndex === selectedLesson.exercises.length - 1) {
+			if (lineIndex === practiceLines.length - 1) {
 				renderExercise();
 				finishLesson();
 				return;
 			}
-			exerciseIndex += 1;
+			lineIndex += 1;
 			characterIndex = 0;
 			typedCharacters = [];
 		}
 		renderExercise();
 	});
+
+	updateLessonLocks();
 })();

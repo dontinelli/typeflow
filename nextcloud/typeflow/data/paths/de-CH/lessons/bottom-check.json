@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-check",
+  "phase": "bottom-row",
+  "kind": "check",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Letters check", "de": "Lernkontrolle Buchstaben"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "ball denken boden langsam übe keine glauben yoga innen fenster",
+        "nett name sicher box geben sehen mama vier kinder hoch tanzt dein",
+        "einem besser vase sein parkieren müde übt unten liegen sonne",
+        "ich gehe nach hause. er isst brot, käse und wurst.",
+        "ein typ spielt klavier. die tür ist offen.",
+        "ich komme heute, aber morgen nicht. wir hören musik. sie ist da."
+      ]
+    }
+  ]
+}

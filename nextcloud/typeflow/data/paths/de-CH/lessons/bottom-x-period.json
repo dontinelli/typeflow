@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-x-period",
+  "phase": "bottom-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Bottom row: X and period", "de": "Untere Reihe: X und Punkt"},
+  "newKeys": ["KeyX", "Period"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyX"],
+      "lines": ["xxxx xxxxx xxxxxx xxxxx xxxx xxxxx xxxxxx xxxxx xxxx xxxxx xxxxxx"]
+    },
+    {
+      "type": "new",
+      "keys": ["Period"],
+      "lines": [".... ..... ...... ..... .... ..... ...... ..... .... ..... ......"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyX", "Period"],
+      "lines": [
+        "xxxx ..... xxxxxx ..... xxxx ..... xxxxxx ..... xxxx ..... xxxxxx",
+        "..... xxxxxx ..... xxxx ..... xxxxxx ..... xxxx ..... xxxxxx"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "x.x.x.x. x.x. x.x.x. x.x.x x.x.x. x.x. x.x.x x.x.x.x. x.x.",
+        "x.x.x.x. x.x.x. x.x.x x.x.x. x.x. x.x.x.x. x.x.x x.x.x.x. x.x.x"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        ".x.x .x.x.x .x.x.x.x .x.x. .x.x.x .x.x .x.x.x.x .x.x. .x.x .x.x.x",
+        ".x.x. .x.x.x.x .x.x. .x.x .x.x.x .x.x.x.x .x.x .x.x. .x.x.x.x"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx",
+        "xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.. ..xx xx.."
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "x..x .xx. x..x .xx. x..x .xx. x..x .xx. x..x .xx. x..x .xx. x..x",
+        ".xx. x..x .xx. x..x .xx. x..x .xx. x..x .xx. x..x .xx. x..x .xx."
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "xöch cvg. bc.b xvavx cx.cxx ex.hxz xcbxv x..x hx.x skiqbx cätxm.",
+        "öjb. xuxx uoxrc. zxx. .gbvx xcx.xa xabc cv.occ ..gaxl vcxx.x",
+        "c.xcxx gxvxä. .cb.v .x.v xcxvex .xcc .üvx ..csb .br. o.bx.z",
+        "kbx.hd c..vnü .cxnöx cc.b bv.v.. xvöl. bmd.bb vcczx xbcvcb cxx.v"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "luxus praxis hexe fax index hexen box taxi extra boxen taxis",
+        "mixer text exakt examen texte express hexen taxis boxen hexe",
+        "texte examen taxi luxus mixer express index box exakt praxis fax",
+        "extra text praxis taxis hexen text express boxen box hexe index"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "der hund ist gross. es ist kalt. das ist alles.",
+        "wir wandern am wochenende in den bergen.",
+        "die finger bleiben auf den tasten."
+      ]
+    }
+  ]
+}

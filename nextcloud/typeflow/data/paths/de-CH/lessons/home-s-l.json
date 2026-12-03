@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "home-s-l",
+  "phase": "home-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row: S and L", "de": "Grundreihe: S und L"},
+  "newKeys": ["KeyS", "KeyL"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyS"],
+      "lines": ["ssss sssss ssssss sssss ssss sssss ssssss sssss ssss sssss ssssss"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyL"],
+      "lines": ["llll lllll llllll lllll llll lllll llllll lllll llll lllll llllll"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyS", "KeyL"],
+      "lines": [
+        "ssss lllll ssssss lllll ssss lllll ssssss lllll ssss lllll ssssss",
+        "lllll ssssss lllll ssss lllll ssssss lllll ssss lllll ssssss"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "slsls slsl slslslsl slslsl slslslsl slslsl slsls slsl slslslsl",
+        "slsls slslsl slsl slslslsl slslsl slsls slsl slslsl slsls"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "lslsls lslsl lslslsls lsls lslsls lslsl lslslsls lsls lslsls lsls",
+        "lslsl lslslsls lsls lslsls lslsl lslslsls lslsl lsls lslsls"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "ssll llss ssll llss ssll llss ssll llss ssll llss ssll llss ssll",
+        "llss ssll llss ssll llss ssll llss ssll llss ssll llss ssll llss"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "lssl slls lssl slls lssl slls lssl slls lssl slls lssl slls lssl",
+        "slls lssl slls lssl slls lssl slls lssl slls lssl slls lssl slls"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "dljs llsll kssls jsllf ddll llfs slffd kflkfs slsl kkdll dssjss",
+        "slslfs lljfss dskksl jjkl lkdlsd dssljk dlls kkslff slskjl lsjl",
+        "flsls llfksd sddlsl jlsksj lflsls lldfk ksljss jklsd ljdll lslfl",
+        "ssfdls fljsfk jsklk jsffkl llsk flssf ddlss lksllf lslkls ssksj"
+      ]
+    }
+  ]
+}

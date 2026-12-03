@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "top-e-i",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: E and I", "de": "Obere Reihe: E und I"},
+  "newKeys": ["KeyE", "KeyI"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyE"],
+      "lines": ["eeee eeeee eeeeee eeeee eeee eeeee eeeeee eeeee eeee eeeee eeeeee"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyI"],
+      "lines": ["iiii iiiii iiiiii iiiii iiii iiiii iiiiii iiiii iiii iiiii iiiiii"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyE", "KeyI"],
+      "lines": [
+        "eeee iiiii eeeeee iiiii eeee iiiii eeeeee iiiii eeee iiiii eeeeee",
+        "iiiii eeeeee iiiii eeee iiiii eeeeee iiiii eeee iiiii eeeeee"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "eieiei eieieiei eiei eieie eieieiei eieiei eiei eieie eiei eieie",
+        "eieiei eieieiei eieie eieiei eieieiei eiei eieieiei eiei eieiei"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "ieieieie ieie ieieie ieiei ieieieie ieie ieieie ieiei ieieieie",
+        "ieieie ieiei ieie ieieie ieieieie ieiei ieie ieiei ieie ieieieie"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "iiee eeii iiee eeii iiee eeii iiee eeii iiee eeii iiee eeii iiee",
+        "eeii iiee eeii iiee eeii iiee eeii iiee eeii iiee eeii iiee eeii"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "ieei eiie ieei eiie ieei eiie ieei eiie ieei eiie ieei eiie ieei",
+        "eiie ieei eiie ieei eiie ieei eiie ieei eiie ieei eiie ieei eiie"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "ieeiie iieaei deejlö jisf esiee iijjee ieeä ieäe eelefe äkeaii",
+        "eake deeikä gdäe eiak igeäi eihjiö ildke eiäii ijleei iiae aiea",
+        "iaidöh hilie ehele ikihe iaii heie eeihi eaie eiees feie aeöee",
+        "iisäd giiei iieei sjgiöö iilha dfheej iehähi eeiee eeiei aeji"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "gleis fälle glied fiel feld fies lasse sehe lies es igel gehe",
+        "fehl alle fasse idee hasse sage held eis hase lege see kaffee",
+        "kleid diese sei lese die essig heil falle heiss leg liess halle",
+        "käse kies fege heile sieg dieses hilfe leise dies leid jede hell"
+      ]
+    }
+  ]
+}

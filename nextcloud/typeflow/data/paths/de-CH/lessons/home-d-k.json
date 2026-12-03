@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "home-d-k",
+  "phase": "home-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row: D and K", "de": "Grundreihe: D und K"},
+  "newKeys": ["KeyD", "KeyK"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyD"],
+      "lines": ["dddd ddddd dddddd ddddd dddd ddddd dddddd ddddd dddd ddddd dddddd"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyK"],
+      "lines": ["kkkk kkkkk kkkkkk kkkkk kkkk kkkkk kkkkkk kkkkk kkkk kkkkk kkkkkk"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyD", "KeyK"],
+      "lines": [
+        "dddd kkkkk dddddd kkkkk dddd kkkkk dddddd kkkkk dddd kkkkk dddddd",
+        "kkkkk dddddd kkkkk dddd kkkkk dddddd kkkkk dddd kkkkk dddddd"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "dkdkd dkdk dkdkdk dkdkdkdk dkdkdk dkdkd dkdk dkdkdkdk dkdkd",
+        "dkdkdk dkdk dkdkdkdk dkdkd dkdkdk dkdk dkdkdkdk dkdk dkdkd dkdkdk"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "kdkd kdkdkd kdkdkdkd kdkdk kdkd kdkdkd kdkdk kdkdkdkd kdkdkd",
+        "kdkdk kdkd kdkdkdkd kdkd kdkdk kdkdkd kdkdkdkd kdkdk kdkdkdkd"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd",
+        "ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk kkdd ddkk"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "dkkd kddk dkkd kddk dkkd kddk dkkd kddk dkkd kddk dkkd kddk dkkd",
+        "kddk dkkd kddk dkkd kddk dkkd kddk dkkd kddk dkkd kddk dkkd kddk"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "djkjd jkdff fjkj fddjf ddfkf djfdjd kfkd kdkkd dfjjkd jjffk",
+        "jdjffd fkdf kdjf kfkdd dfkj fjkfjj ddfkk ffjk kkdk fjddk jkkf",
+        "fdkdkj jjkdd kdkdj kddkkf kdjddk jfdkdk fjfd fkfjfk kjkdd ddjjdk",
+        "ddfk jfdkk jfdjj jdkf kdkkjj ffkk jjfd kkddjk ddjd djkff jfdk"
+      ]
+    }
+  ]
+}

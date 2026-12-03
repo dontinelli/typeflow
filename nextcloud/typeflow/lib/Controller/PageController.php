@@ -34,6 +34,7 @@ class PageController extends Controller
     {
         Util::addScript($this->appName, 'keyboard');
         Util::addScript($this->appName, 'key-matching');
+        Util::addScript($this->appName, 'learning-path');
         Util::addScript($this->appName, 'app');
         Util::addStyle($this->appName, 'app');
 

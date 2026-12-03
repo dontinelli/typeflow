@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "top-check",
+  "phase": "top-row",
+  "kind": "check",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row check", "de": "Lernkontrolle Obere Reihe"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "pferde feld des quote plus regel pult lustig frage für alt",
+        "durstig start hasse auf gipfeli eier fälle zehe dir wir salz laut",
+        "lies kurz quasi strasse frei wo quelle halle heil zur spielt",
+        "es ist heiss das ist alles es ist kalt alles ist gut es ist spät",
+        "sie ist da das haus ist alt er ist hier das wasser ist kalt",
+        "der see ist tief die kuh steht auf der wiese die stadt ist gross"
+      ]
+    }
+  ]
+}

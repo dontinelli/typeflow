@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "home-check",
+  "phase": "home-row",
+  "kind": "check",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row check", "de": "Lernkontrolle Grundreihe"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "als hals hass lag fass sag all kalk salsa falls gala dass ja fall",
+        "kajak das jäh da aal flak saga glas aha fad gag half jagd sah ah",
+        "ass gas saal lass gas jäh lass falls das hass gala da kajak aha",
+        "lag aal als sag jagd salsa kalk fad fass hals ah ass flak glas",
+        "fall gag sah dass ja half all saga saal lass aha saal flak gag",
+        "als hass kajak glas dass jäh ah aal kalk all salsa jagd hals gala"
+      ]
+    }
+  ]
+}

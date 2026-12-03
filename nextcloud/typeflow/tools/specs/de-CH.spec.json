@@ -1,0 +1,149 @@
+{
+  "pathId": "de-CH",
+  "layoutId": "de-CH",
+  "version": 1,
+  "title": {
+    "en": "German (Switzerland) learning path",
+    "de": "Lernpfad Deutsch (Schweiz)"
+  },
+  "words": "de-CH.words.txt",
+  "sentences": "de-CH.sentences.txt",
+  "defaults": {
+    "lineWidth": 65,
+    "newLengths": [4, 5, 6, 5],
+    "sequenceLengths": [4, 5, 6, 8],
+    "mixLengths": [4, 5, 6],
+    "new": {"linesPerKey": 1, "linesPerKeySingle": 2, "combinedLines": 2},
+    "sequence": {"linesPerPattern": 2, "maxPatterns": 4},
+    "mix": {"lines": 4, "recentLessons": 2, "weights": {"new": 0.45, "recent": 0.3, "older": 0.25}},
+    "mixReview": {"lines": 4, "weights": {"new": 0.7, "older": 0.3}},
+    "words": {"lines": 4, "minPool": 4, "reviewLines": 6, "reviewFocusMinPool": 20},
+    "sentences": {"lines": 3, "minPool": 3, "reviewLines": 4},
+    "test": {"lines": 6, "sentenceLines": 3}
+  },
+  "phases": [
+    {"id": "home-row", "tempoBpm": 60, "title": {"en": "Home row", "de": "Grundreihe"}},
+    {"id": "top-row", "tempoBpm": 70, "title": {"en": "Top row", "de": "Obere Reihe"}},
+    {"id": "bottom-row", "tempoBpm": 80, "title": {"en": "Bottom row", "de": "Untere Reihe"}}
+  ],
+  "lessons": [
+    {
+      "id": "home-f-j", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["KeyF", "KeyJ", "Space"],
+      "title": {"en": "Home row: F, J and Space", "de": "Grundreihe: F, J und Leertaste"},
+      "intro": {
+        "en": "Rest the fingers of your left hand on A S D F and those of your right hand on J K L Ö. Both thumbs rest on the space bar. Type the space bar with your thumb.",
+        "de": "Lege die Finger der linken Hand auf A S D F und die der rechten Hand auf J K L Ö. Beide Daumen ruhen auf der Leertaste. Die Leertaste schreibst du mit dem Daumen."
+      }
+    },
+    {
+      "id": "home-d-k", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["KeyD", "KeyK"],
+      "title": {"en": "Home row: D and K", "de": "Grundreihe: D und K"}
+    },
+    {
+      "id": "home-s-l", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["KeyS", "KeyL"],
+      "title": {"en": "Home row: S and L", "de": "Grundreihe: S und L"}
+    },
+    {
+      "id": "home-a-oe", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["KeyA", "Semicolon"],
+      "title": {"en": "Home row: A and Ö", "de": "Grundreihe: A und Ö"}
+    },
+    {
+      "id": "home-g-h", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["KeyG", "KeyH"],
+      "title": {"en": "Home row: G and H", "de": "Grundreihe: G und H"}
+    },
+    {
+      "id": "home-ae", "phase": "home-row", "kind": "lesson",
+      "newKeys": ["Quote"], "partners": ["Semicolon"],
+      "title": {"en": "Home row: Ä", "de": "Grundreihe: Ä"}
+    },
+    {
+      "id": "home-wrap", "phase": "home-row", "kind": "review",
+      "title": {"en": "Home row review", "de": "Grundreihe wiederholen"}
+    },
+    {
+      "id": "home-check", "phase": "home-row", "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Home row check", "de": "Lernkontrolle Grundreihe"}
+    },
+
+    {
+      "id": "top-e-i", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["KeyE", "KeyI"],
+      "title": {"en": "Top row: E and I", "de": "Obere Reihe: E und I"}
+    },
+    {
+      "id": "top-r-u", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["KeyR", "KeyU"],
+      "title": {"en": "Top row: R and U", "de": "Obere Reihe: R und U"}
+    },
+    {
+      "id": "top-t-z", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["KeyT", "KeyY"],
+      "title": {"en": "Top row: T and Z", "de": "Obere Reihe: T und Z"}
+    },
+    {
+      "id": "top-w-o", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["KeyW", "KeyO"],
+      "title": {"en": "Top row: W and O", "de": "Obere Reihe: W und O"}
+    },
+    {
+      "id": "top-q-p", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["KeyQ", "KeyP"],
+      "title": {"en": "Top row: Q and P", "de": "Obere Reihe: Q und P"}
+    },
+    {
+      "id": "top-ue", "phase": "top-row", "kind": "lesson",
+      "newKeys": ["BracketLeft"], "partners": ["KeyP"],
+      "title": {"en": "Top row: Ü", "de": "Obere Reihe: Ü"}
+    },
+    {
+      "id": "top-wrap", "phase": "top-row", "kind": "review",
+      "title": {"en": "Top row review", "de": "Obere Reihe wiederholen"}
+    },
+    {
+      "id": "top-check", "phase": "top-row", "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Top row check", "de": "Lernkontrolle Obere Reihe"}
+    },
+
+    {
+      "id": "bottom-n-m", "phase": "bottom-row", "kind": "lesson",
+      "newKeys": ["KeyN", "KeyM"],
+      "title": {"en": "Bottom row: N and M", "de": "Untere Reihe: N und M"}
+    },
+    {
+      "id": "bottom-v-b", "phase": "bottom-row", "kind": "lesson",
+      "newKeys": ["KeyV", "KeyB"],
+      "title": {"en": "Bottom row: V and B", "de": "Untere Reihe: V und B"}
+    },
+    {
+      "id": "bottom-c-comma", "phase": "bottom-row", "kind": "lesson",
+      "newKeys": ["KeyC", "Comma"],
+      "title": {"en": "Bottom row: C and comma", "de": "Untere Reihe: C und Komma"}
+    },
+    {
+      "id": "bottom-x-period", "phase": "bottom-row", "kind": "lesson",
+      "newKeys": ["KeyX", "Period"],
+      "title": {"en": "Bottom row: X and period", "de": "Untere Reihe: X und Punkt"}
+    },
+    {
+      "id": "bottom-y-dash", "phase": "bottom-row", "kind": "lesson",
+      "newKeys": ["KeyZ", "Slash"],
+      "title": {"en": "Bottom row: Y and hyphen", "de": "Untere Reihe: Y und Bindestrich"}
+    },
+    {
+      "id": "bottom-wrap", "phase": "bottom-row", "kind": "review",
+      "title": {"en": "All letters review", "de": "Alle Buchstaben wiederholen"}
+    },
+    {
+      "id": "bottom-check", "phase": "bottom-row", "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Letters check", "de": "Lernkontrolle Buchstaben"}
+    }
+  ]
+}

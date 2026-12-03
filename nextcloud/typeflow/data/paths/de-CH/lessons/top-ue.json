@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "top-ue",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: Ü", "de": "Obere Reihe: Ü"},
+  "newKeys": ["BracketLeft"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["BracketLeft"],
+      "lines": [
+        "üüüü üüüüü üüüüüü üüüüü üüüü üüüüü üüüüüü üüüüü üüüü üüüüü üüüüüü",
+        "üüüüü üüüü üüüüü üüüüüü üüüüü üüüü üüüüü üüüüüü üüüüü üüüü üüüüü"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "püpüp püpüpü püpü püpüpüpü püpü püpüpüpü püpüpü püpüp püpüpüpü",
+        "püpü püpüp püpüpü püpüpüpü püpüpü püpüp püpü püpüpü püpü püpüp"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "üpüpü üpüp üpüpüp üpüpüpüp üpüpüp üpüp üpüpüpüp üpüpü üpüpüp",
+        "üpüpü üpüp üpüpüpüp üpüpüp üpüpüpüp üpüp üpüpü üpüpüpüp üpüpüp"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp",
+        "ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü üüpp ppüü"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "püüp üppü püüp üppü püüp üppü püüp üppü püüp üppü püüp üppü püüp",
+        "üppü püüp üppü püüp üppü püüp üppü püüp üppü püüp üppü püüp üppü"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "üüfü wüoüüö üqäüüw uüpp oüqp güürwü äüqpüq üüaww üüzü wtüpj üütq",
+        "üüqöü üpaq jüüde üüeeü üeüüe uüiqü üwüü üepü üäoü eqpüüq piüw",
+        "iqüw üüäüdj qüwu üsüür üwüüuü üüoüü üühp üqüüo oöüül öpwöüü öküü",
+        "üoüoüü üühüüe üeqp wqüä üüpz jüüq püküow püaph üükklt wüütf üüwo"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "püree früh kühl füsse süss küsse hütte grüsse lüge stühle tür",
+        "spüle türe flügel für hüte tüte führe für füsse süss flügel tüte",
+        "stühle türe führe grüsse püree küsse lüge hüte kühl hütte früh",
+        "spüle tür küsse lüge püree grüsse flügel tür für führe früh türe"
+      ]
+    }
+  ]
+}

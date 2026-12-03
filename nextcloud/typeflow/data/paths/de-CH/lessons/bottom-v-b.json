@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-v-b",
+  "phase": "bottom-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Bottom row: V and B", "de": "Untere Reihe: V und B"},
+  "newKeys": ["KeyV", "KeyB"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyV"],
+      "lines": ["vvvv vvvvv vvvvvv vvvvv vvvv vvvvv vvvvvv vvvvv vvvv vvvvv vvvvvv"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyB"],
+      "lines": ["bbbb bbbbb bbbbbb bbbbb bbbb bbbbb bbbbbb bbbbb bbbb bbbbb bbbbbb"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyV", "KeyB"],
+      "lines": [
+        "vvvv bbbbb vvvvvv bbbbb vvvv bbbbb vvvvvv bbbbb vvvv bbbbb vvvvvv",
+        "bbbbb vvvvvv bbbbb vvvv bbbbb vvvvvv bbbbb vvvv bbbbb vvvvvv"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "vbvbvb vbvbvbvb vbvbv vbvb vbvbvb vbvbvbvb vbvbv vbvb vbvbvb",
+        "vbvbv vbvb vbvbvbvb vbvbvb vbvb vbvbv vbvbvbvb vbvb vbvbvbvb"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "bvbv bvbvbv bvbvb bvbvbvbv bvbv bvbvb bvbvbvbv bvbvbv bvbvb bvbv",
+        "bvbvbvbv bvbvbv bvbvbvbv bvbvbv bvbvb bvbv bvbvb bvbvbvbv bvbvbv"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv",
+        "vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb bbvv vvbb"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv",
+        "bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb vbbv bvvb"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "mkbnm bvbnmm bmmvvr tnnvb nmvnm mmnb nsbab vunvtü rvnnbb bvlqvb",
+        "mbvbmp vkml bmbv bübbvm nmvfvm bpvmn wbnvn vvhmv vüin nabv vngb",
+        "nöbm vbvmaq mbvqw mbbnb bnbb nbvv vbvmnb ovvkn bbrbon bbväv",
+        "vzdnmn bpmvv nmbe vbmbo mmnv bdvbnn tvbt bbvvkb nbmvb mvvamn mnva"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "brief zvieri vor braun bild davor übe bald beginnen bringen berg",
+        "bus nebel bereit brot viel arbeit bahnhof bank bett gelb voll",
+        "billett besser problem boden viele leben arbeiten ball von bunt",
+        "bier fussball vater butter bis blau vase vier vogel übt bein"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "gut ding will weile haben rot blau gelb grün weiss du bist da",
+        "wir haben viel zeit sie fragt viel",
+        "wir lernen üben und wiederholen der vogel singt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "top-r-u",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: R and U", "de": "Obere Reihe: R und U"},
+  "newKeys": ["KeyR", "KeyU"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyR"],
+      "lines": ["rrrr rrrrr rrrrrr rrrrr rrrr rrrrr rrrrrr rrrrr rrrr rrrrr rrrrrr"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyU"],
+      "lines": ["uuuu uuuuu uuuuuu uuuuu uuuu uuuuu uuuuuu uuuuu uuuu uuuuu uuuuuu"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyR", "KeyU"],
+      "lines": [
+        "rrrr uuuuu rrrrrr uuuuu rrrr uuuuu rrrrrr uuuuu rrrr uuuuu rrrrrr",
+        "uuuuu rrrrrr uuuuu rrrr uuuuu rrrrrr uuuuu rrrr uuuuu rrrrrr"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "rurur ruru rururu rurururu ruru rurur rurururu rururu rurururu",
+        "rurur ruru rururu ruru rurururu rurur rururu rurururu rururu ruru"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "ururur urururur urur ururu urururur ururu ururur urur ururu urur",
+        "urururur ururur ururu urur urururur ururur urur urururur ururu"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "rruu uurr rruu uurr rruu uurr rruu uurr rruu uurr rruu uurr rruu",
+        "uurr rruu uurr rruu uurr rruu uurr rruu uurr rruu uurr rruu uurr"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "urru ruur urru ruur urru ruur urru ruur urru ruur urru ruur urru",
+        "ruur urru ruur urru ruur urru ruur urru ruur urru ruur urru ruur"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "ärlej errie egue uhuaij rlil hrrai uiri ueru gliuie giuri äeuse",
+        "uuiri urfreg auuiul eriduu eerii kirs ireef uuflur uideir uirre",
+        "uire hehröu ieruh rdue eurle ufrrur öfeuie euliä kuiu rukif huui",
+        "urkiuu iujuu ueeöiu uuifgr uuriu iueeru kuihi ieäu resaru rruii"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "auf eier gras haus klar der ruhig gar lehrer er auge sauer kuh",
+        "sehr lauf erde ruder fluss dir kauf reif frau frei haar jahr au",
+        "gruss kaufe darf grau feuer flug ur reis frage du laufe fuss rede",
+        "freude rille riegel ruhe ruf gier regel ihr freie leer euer hier"
+      ]
+    }
+  ]
+}

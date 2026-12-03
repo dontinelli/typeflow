@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "top-w-o",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: W and O", "de": "Obere Reihe: W und O"},
+  "newKeys": ["KeyW", "KeyO"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyW"],
+      "lines": ["wwww wwwww wwwwww wwwww wwww wwwww wwwwww wwwww wwww wwwww wwwwww"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyO"],
+      "lines": ["oooo ooooo oooooo ooooo oooo ooooo oooooo ooooo oooo ooooo oooooo"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyW", "KeyO"],
+      "lines": [
+        "wwww ooooo wwwwww ooooo wwww ooooo wwwwww ooooo wwww ooooo wwwwww",
+        "ooooo wwwwww ooooo wwww ooooo wwwwww ooooo wwww ooooo wwwwww"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "wowo wowow wowowo wowowowo wowowo wowo wowow wowowowo wowowo",
+        "wowow wowowowo wowo wowowowo wowowo wowow wowo wowow wowowo"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "owowow owowowow owowo owow owowo owowow owow owowowow owowo",
+        "owowow owow owowowow owow owowo owowow owowowow owowo owowow owow"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "wwoo ooww wwoo ooww wwoo ooww wwoo ooww wwoo ooww wwoo ooww wwoo",
+        "ooww wwoo ooww wwoo ooww wwoo ooww wwoo ooww wwoo ooww wwoo ooww"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "woow owwo woow owwo woow owwo woow owwo woow owwo woow owwo woow",
+        "owwo woow owwo woow owwo woow owwo woow owwo woow owwo woow owwo"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "zrurwo wfuo zrwout otto oouoto ulrwor ojroo ttzwa wwar roiuow",
+        "troj wowrtw owskwz oöwriz zotdwr oerlo öhuou wojwo ogetäo owwuzo",
+        "wooww rowgoa ggjw owrö ifoz örwd wwuö zowiwt jhziho flowow owwth",
+        "wosjso zuzoe duwruu rätw twoa wodw wtekow oroe otow whrr rwwiuo"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "hose wort weil worte wolf weiss wasser wal soll wartet was wild",
+        "wolke wolle weiter wurde dorf kohl wer holt auto wetter gross tod",
+        "tor wiese rot oft etwas welt weg will wald wo wohl wirt dort",
+        "wieder weit so wird ohr oder war wie wille wir wal wer wolle"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "die kuh steht auf der wiese die stadt ist gross",
+        "wer rastet der rostet das wasser ist kalt",
+        "die kuh steht auf der wiese die stadt ist gross"
+      ]
+    }
+  ]
+}

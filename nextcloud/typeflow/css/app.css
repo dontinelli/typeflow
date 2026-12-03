@@ -78,13 +78,27 @@
 
 .typeflow-lesson-number,
 .typeflow-lesson-state,
-.typeflow-lesson-score {
+.typeflow-lesson-score,
+.typeflow-lesson-phase,
+.typeflow-exercise-type,
+.typeflow-lesson-intro {
 	color: var(--color-main-text);
 }
 
 .typeflow-lesson-state,
 .typeflow-lesson-score {
 	margin: 4px 0 0;
+}
+
+.typeflow-lesson-phase,
+.typeflow-exercise-type {
+	display: block;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.typeflow-lesson-card.is-locked .typeflow-lesson-state {
+	font-weight: 600;
 }
 
 .typeflow-empty-state {
@@ -229,6 +243,15 @@
 
 .typeflow-practice {
 	margin-top: 20px;
+}
+
+.typeflow-lesson-intro {
+	margin: 12px 0;
+}
+
+.typeflow-exercise-type {
+	margin: 16px 0 -12px;
+	font-weight: 600;
 }
 
 .typeflow-progress {

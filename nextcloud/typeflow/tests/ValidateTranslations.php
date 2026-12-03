@@ -33,7 +33,8 @@ foreach ($catalogs as $language => $translations) {
     }
 }
 
-$progressKey = 'Lesson %1$s of %2$s, exercise %3$s of %4$s';
+$progressKey = 'Lesson %1$s of %2$s, line %3$s of %4$s';
+$checkCriteriaKey = 'Pass with at least %1$s percent accuracy and %2$s percent on-beat entries. Early entries count as on beat; up to 20 percent late is tolerated.';
 foreach ($catalogs as $language => $translations) {
     $deferred = vsprintf($translations[$progressKey], ['%1$s', '%2$s', '%3$s', '%4$s']);
     if ($deferred !== $translations[$progressKey]) {
@@ -45,6 +46,14 @@ foreach ($catalogs as $language => $translations) {
         throw new RuntimeException('Progress translation placeholders were not formatted in ' . $language);
     }
 
+    $deferredCriteria = vsprintf($translations[$checkCriteriaKey], ['%1$s', '%2$s']);
+    if ($deferredCriteria !== $translations[$checkCriteriaKey]) {
+        throw new RuntimeException('Check criteria placeholders were not preserved in ' . $language);
+    }
+    $formattedCriteria = vsprintf($deferredCriteria, ['95', '95']);
+    if (str_contains($formattedCriteria, '%1$s') || str_contains($formattedCriteria, '%2$s')) {
+        throw new RuntimeException('Check criteria placeholders were not formatted in ' . $language);
+    }
 }
 
 echo "Translation catalog tests passed.\n";

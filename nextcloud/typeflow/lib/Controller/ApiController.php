@@ -61,16 +61,29 @@ class ApiController extends Controller
         $lessonId = $this->request->getParam('lessonId');
         $accuracy = $this->request->getParam('accuracy');
         $onBeat = $this->request->getParam('onBeat');
+        $correctCount = $this->request->getParam('correctCount');
+        $onBeatCount = $this->request->getParam('onBeatCount');
+        $totalCharacters = $this->request->getParam('totalCharacters');
         if (!is_string($layoutId)
             || !is_string($pathId)
             || !is_int($pathVersion)
             || !is_string($lessonId)
             || !is_int($accuracy)
             || !is_int($onBeat)
+            || !is_int($correctCount)
+            || !is_int($onBeatCount)
+            || !is_int($totalCharacters)
             || $accuracy < 0
             || $accuracy > 100
             || $onBeat < 0
-            || $onBeat > 100) {
+            || $onBeat > 100
+            || $correctCount < 0
+            || $onBeatCount < 0
+            || $totalCharacters <= 0
+            || $correctCount > $totalCharacters
+            || $onBeatCount > $totalCharacters
+            || $accuracy !== (int)round(($correctCount / $totalCharacters) * 100)
+            || $onBeat !== (int)round(($onBeatCount / $totalCharacters) * 100)) {
             return new JSONResponse(['error' => 'The lesson result is invalid.'], 400);
         }
 
@@ -93,18 +106,25 @@ class ApiController extends Controller
             return new JSONResponse(['error' => 'The learning path is not available.'], 400);
         }
 
-        $lessonExists = false;
-        foreach ($path['lessons'] as $lesson) {
-            if ($lesson['id'] === $lessonId) {
-                $lessonExists = true;
+        $lesson = null;
+        foreach ($path['lessons'] as $candidateLesson) {
+            if ($candidateLesson['id'] === $lessonId) {
+                $lesson = $candidateLesson;
                 break;
             }
         }
-        if (!$lessonExists) {
+        if (!is_array($lesson)) {
             return new JSONResponse(['error' => 'The lesson is not available.'], 400);
         }
 
-        $stateService->recordLessonCompletion(
+        $passed = null;
+        if (($lesson['kind'] ?? null) === 'check') {
+            $passCriteria = $lesson['pass'];
+            $passed = ($correctCount / $totalCharacters) >= $passCriteria['minAccuracy']
+                && ($onBeatCount / $totalCharacters) >= $passCriteria['minOnBeat'];
+        }
+
+        $passed = $stateService->recordLessonCompletion(
             $user->getUID(),
             $layoutId,
             $pathId,
@@ -112,8 +132,9 @@ class ApiController extends Controller
             $lessonId,
             $accuracy,
             $onBeat,
+            $passed,
         );
 
-        return new JSONResponse(['ok' => true]);
+        return new JSONResponse(['ok' => true, 'passed' => $passed]);
     }
 }

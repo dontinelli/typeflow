@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-c-comma",
+  "phase": "bottom-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Bottom row: C and comma", "de": "Untere Reihe: C und Komma"},
+  "newKeys": ["KeyC", "Comma"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyC"],
+      "lines": ["cccc ccccc cccccc ccccc cccc ccccc cccccc ccccc cccc ccccc cccccc"]
+    },
+    {
+      "type": "new",
+      "keys": ["Comma"],
+      "lines": [",,,, ,,,,, ,,,,,, ,,,,, ,,,, ,,,,, ,,,,,, ,,,,, ,,,, ,,,,, ,,,,,,"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyC", "Comma"],
+      "lines": [
+        "cccc ,,,,, cccccc ,,,,, cccc ,,,,, cccccc ,,,,, cccc ,,,,, cccccc",
+        ",,,,, cccccc ,,,,, cccc ,,,,, cccccc ,,,,, cccc ,,,,, cccccc"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "c,c, c,c,c c,c,c,c, c,c,c, c,c, c,c,c c,c,c,c, c,c,c, c,c,",
+        "c,c,c,c, c,c,c, c,c,c c,c,c,c, c,c,c c,c,c, c,c, c,c,c, c,c,c,c,"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        ",c,c ,c,c, ,c,c,c ,c,c,c,c ,c,c,c ,c,c ,c,c, ,c,c,c,c ,c,c,c",
+        ",c,c, ,c,c,c,c ,c,c ,c,c, ,c,c,c ,c,c,c,c ,c,c ,c,c,c,c ,c,c,"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        ",,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc",
+        "cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,, ,,cc cc,,"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        ",cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc,",
+        "c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c ,cc, c,,c"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "mmh,c e,bb, vmwbm, smb,, ,,bch cnq, ctdcwn cuic kbcchb c,ncü,",
+        "vcc,qz in,unm cö,, plcc ,vc, v,f,b ,taot c,jm nc,,c jd,lci mp,,av",
+        "m,cceb m,cn cüccfb vlb,nd ävcumn b,cc cbvd wmchz cc,,v n,c, avcf",
+        "cf,üjc ,aamb vcgcc mmv, hkccm etcbob cc,bc äöfk, mö,äz qücc,n"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "auch computer schatten sicher acht durch jacke braucht drucker",
+        "reich schön schlafen macht schreibt schläft zwischen wach ich",
+        "glück bildschirm versuch mich raclette schlecht nach brücke fisch",
+        "dich echt chor fach noch danach schwester hoch nichts rücken"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "übung macht den meister am abend sitzen wir gemeinsam am tisch",
+        "der zug nach zürich fährt um acht uhr",
+        "es regnet, aber wir gehen trotzdem spazieren"
+      ]
+    }
+  ]
+}

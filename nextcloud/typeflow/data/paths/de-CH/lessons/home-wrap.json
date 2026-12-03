@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "home-wrap",
+  "phase": "home-row",
+  "kind": "review",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row review", "de": "Grundreihe wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "hjll käsaaf ggögh öhgjs hhakal hjkä gäsajj öggäh häslld ddjö",
+        "sdöaös lsdf äsjdjh slhgäl dödf gkjj slsg gdkhdh ssöjls ajfä hglöh",
+        "dfäh kksjh lafslä ölhg fkfj fslhö jjshö dsafs lskk ahösk fshg",
+        "glkölf dkäöäs hhgjh äajlgd älsk lljf aghö hajäsl lglsdö faghl"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "half ass jagd gag das da als lag aha hass gas all glas kajak lass",
+        "fass falls aal sah dass jäh fad saga ah fall sag saal hals gala",
+        "kalk ja flak salsa da jäh falls gag flak saal half als all ja",
+        "fass glas fall fad sag lag ass gas lass aha saga das dass hass",
+        "hals ah kajak gala sah kalk salsa jagd aal jäh salsa gas lass",
+        "glas all ja dass fall lag sag aha kajak sah fad hals kalk fass"
+      ]
+    }
+  ]
+}

@@ -44,23 +44,31 @@ final class LearningContentLoader
 
             $manifestPath = $this->pathDirectory . '/' . $layoutId . '/manifest.json';
             $manifest = $this->readJson($manifestPath);
-            $this->validateManifest($manifest, $layoutId);
+            $phaseIds = $this->validateManifest($manifest, $layoutId);
 
             $lessons = [];
             foreach ($manifest['lessonOrder'] as $lessonId) {
                 $lessonPath = $this->pathDirectory . '/' . $layoutId . '/lessons/' . $lessonId . '.json';
                 $lesson = $this->readJson($lessonPath);
-                $this->validateLesson($lesson, $lessonId, $characters, $layoutId);
+                $this->validateLesson(
+                    $lesson,
+                    $lessonId,
+                    $characters,
+                    $layoutId,
+                    $manifest['schemaVersion'],
+                    $phaseIds,
+                );
                 $lessons[] = $lesson;
             }
 
             $packages[] = [
-                'schemaVersion' => 1,
+                'schemaVersion' => $manifest['schemaVersion'],
                 'layout' => $layout,
                 'learningPath' => [
                     'id' => $manifest['id'],
                     'version' => $manifest['version'],
                     'title' => $manifest['title'],
+                    'phases' => $manifest['phases'] ?? [],
                     'lessons' => $lessons,
                 ],
             ];
@@ -138,9 +146,13 @@ final class LearningContentLoader
         return $characters;
     }
 
-    private function validateManifest(array $manifest, string $layoutId): void
+    /**
+     * @return list<string>
+     */
+    private function validateManifest(array $manifest, string $layoutId): array
     {
-        if (($manifest['schemaVersion'] ?? null) !== 1
+        $schemaVersion = $manifest['schemaVersion'] ?? null;
+        if (!in_array($schemaVersion, [1, 2], true)
             || ($manifest['id'] ?? null) !== $layoutId
             || ($manifest['layoutId'] ?? null) !== $layoutId
             || !is_int($manifest['version'] ?? null)
@@ -160,40 +172,182 @@ final class LearningContentLoader
             }
             $lessonIds[$lessonId] = true;
         }
+
+        if ($schemaVersion === 1 && !array_key_exists('phases', $manifest)) {
+            return [];
+        }
+
+        $phases = $manifest['phases'] ?? [];
+        if (!is_array($phases)
+            || !array_is_list($phases)
+            || ($schemaVersion === 2 && $phases === [])) {
+            throw new InvalidArgumentException('Learning path phases are missing: ' . $layoutId);
+        }
+
+        $phaseIds = [];
+        foreach ($phases as $phase) {
+            if (!is_array($phase)
+                || !is_string($phase['id'] ?? null)
+                || preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*$/', $phase['id']) !== 1
+                || isset($phaseIds[$phase['id']])) {
+                throw new InvalidArgumentException('Invalid or duplicate phase ID: ' . $layoutId);
+            }
+            $this->validateTranslations($phase['title'] ?? null, 'phase title', $phase['id']);
+            $phaseIds[$phase['id']] = true;
+        }
+
+        return array_keys($phaseIds);
     }
 
     /**
      * @param array<string, string> $characters
+     * @param list<string> $phaseIds
      */
-    private function validateLesson(array $lesson, string $expectedId, array $characters, string $layoutId): void
+    private function validateLesson(
+        array $lesson,
+        string $expectedId,
+        array $characters,
+        string $layoutId,
+        int $schemaVersion,
+        array $phaseIds,
+    ): void
     {
-        if (($lesson['schemaVersion'] ?? null) !== 1
+        if (($lesson['schemaVersion'] ?? null) !== $schemaVersion
             || ($lesson['id'] ?? null) !== $expectedId
             || !is_int($lesson['defaultTempoBpm'] ?? null)
             || $lesson['defaultTempoBpm'] < 40
             || $lesson['defaultTempoBpm'] > 120
             || $lesson['defaultTempoBpm'] % 5 !== 0
             || !is_array($lesson['exercises'] ?? null)
+            || !array_is_list($lesson['exercises'])
             || $lesson['exercises'] === []) {
             throw new InvalidArgumentException('Invalid lesson: ' . $expectedId);
         }
         $this->validateTranslations($lesson['title'] ?? null, 'lesson title', $expectedId);
 
+        if ($schemaVersion === 1 && is_string($lesson['exercises'][0] ?? null)) {
+            $this->validateLegacyExercises($lesson['exercises'], $characters, $expectedId, $layoutId);
+            return;
+        }
+
+        if (!is_string($lesson['phase'] ?? null)
+            || !in_array($lesson['phase'], $phaseIds, true)
+            || !in_array($lesson['kind'] ?? null, ['lesson', 'review', 'check'], true)
+            || !is_array($lesson['newKeys'] ?? null)
+            || !array_is_list($lesson['newKeys'])) {
+            throw new InvalidArgumentException('Invalid lesson metadata: ' . $expectedId);
+        }
+        if (isset($lesson['intro'])) {
+            $this->validateTranslations($lesson['intro'], 'lesson introduction', $expectedId);
+        }
+
+        $availableKeyCodes = array_fill_keys(array_values($characters), true);
+        $newKeys = [];
+        foreach ($lesson['newKeys'] as $keyCode) {
+            if (!is_string($keyCode)
+                || !isset($availableKeyCodes[$keyCode])
+                || isset($newKeys[$keyCode])) {
+                throw new InvalidArgumentException('Invalid new key in lesson: ' . $expectedId);
+            }
+            $newKeys[$keyCode] = true;
+        }
+
+        $kind = $lesson['kind'];
+        if (($kind === 'lesson' && $newKeys === [])
+            || ($kind !== 'lesson' && $newKeys !== [])) {
+            throw new InvalidArgumentException('Invalid new keys for lesson kind: ' . $expectedId);
+        }
+
+        if ($kind === 'check') {
+            $pass = $lesson['pass'] ?? null;
+            if (!is_array($pass)
+                || (!is_int($pass['minAccuracy'] ?? null) && !is_float($pass['minAccuracy'] ?? null))
+                || $pass['minAccuracy'] <= 0
+                || $pass['minAccuracy'] > 1
+                || (!is_int($pass['minOnBeat'] ?? null) && !is_float($pass['minOnBeat'] ?? null))
+                || $pass['minOnBeat'] <= 0
+                || $pass['minOnBeat'] > 1) {
+                throw new InvalidArgumentException('Invalid learning check criteria: ' . $expectedId);
+            }
+        } elseif (array_key_exists('pass', $lesson)) {
+            throw new InvalidArgumentException('Only learning checks may define pass criteria: ' . $expectedId);
+        }
+
+        $exerciseTypes = [];
         foreach ($lesson['exercises'] as $exercise) {
+            if (!is_array($exercise)
+                || !is_string($exercise['type'] ?? null)
+                || !in_array($exercise['type'], ['new', 'sequence', 'mix', 'words', 'sentences', 'test'], true)
+                || !is_array($exercise['lines'] ?? null)
+                || !array_is_list($exercise['lines'])
+                || $exercise['lines'] === []) {
+                throw new InvalidArgumentException('Invalid exercise in lesson: ' . $expectedId);
+            }
+            $exerciseTypes[] = $exercise['type'];
+
+            if ($exercise['type'] === 'new') {
+                $focusKeys = $exercise['keys'] ?? null;
+                if (!is_array($focusKeys)
+                    || !array_is_list($focusKeys)
+                    || $focusKeys === []) {
+                    throw new InvalidArgumentException('New-key exercise is missing its keys: ' . $expectedId);
+                }
+                foreach ($focusKeys as $keyCode) {
+                    if (!is_string($keyCode) || !isset($newKeys[$keyCode])) {
+                        throw new InvalidArgumentException('New-key exercise references an unknown key: ' . $expectedId);
+                    }
+                }
+            }
+
+            foreach ($exercise['lines'] as $line) {
+                if (!is_string($line) || $line === '') {
+                    throw new InvalidArgumentException('Exercise lines must be non-empty strings: ' . $expectedId);
+                }
+                $this->validateExerciseCharacters($line, $characters, $expectedId, $layoutId);
+            }
+        }
+
+        if ($kind === 'check' && $exerciseTypes !== ['test']) {
+            throw new InvalidArgumentException('A learning check must contain only one test exercise: ' . $expectedId);
+        }
+    }
+
+    /**
+     * @param array<string, string> $characters
+     * @param list<mixed> $exercises
+     */
+    private function validateLegacyExercises(
+        array $exercises,
+        array $characters,
+        string $expectedId,
+        string $layoutId,
+    ): void {
+        foreach ($exercises as $exercise) {
             if (!is_string($exercise) || $exercise === '') {
                 throw new InvalidArgumentException('Lesson exercises must be non-empty strings: ' . $expectedId);
             }
+            $this->validateExerciseCharacters($exercise, $characters, $expectedId, $layoutId);
+        }
+    }
 
-            $exerciseCharacters = preg_split('//u', $exercise, -1, PREG_SPLIT_NO_EMPTY);
-            if ($exerciseCharacters === false || $exerciseCharacters === []) {
-                throw new InvalidArgumentException('Exercise contains invalid UTF-8: ' . $expectedId);
-            }
-            foreach ($exerciseCharacters as $character) {
-                if (!isset($characters[$character])) {
-                    throw new InvalidArgumentException(
-                        sprintf('Lesson "%s" uses a character without a key in layout "%s".', $expectedId, $layoutId),
-                    );
-                }
+    /**
+     * @param array<string, string> $characters
+     */
+    private function validateExerciseCharacters(
+        string $exercise,
+        array $characters,
+        string $expectedId,
+        string $layoutId,
+    ): void {
+        $exerciseCharacters = preg_split('//u', $exercise, -1, PREG_SPLIT_NO_EMPTY);
+        if ($exerciseCharacters === false || $exerciseCharacters === []) {
+            throw new InvalidArgumentException('Exercise contains invalid UTF-8: ' . $expectedId);
+        }
+        foreach ($exerciseCharacters as $character) {
+            if (!isset($characters[$character])) {
+                throw new InvalidArgumentException(
+                    sprintf('Lesson "%s" uses a character without a key in layout "%s".', $expectedId, $layoutId),
+                );
             }
         }
     }

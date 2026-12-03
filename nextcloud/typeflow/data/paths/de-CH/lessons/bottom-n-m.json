@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-n-m",
+  "phase": "bottom-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Bottom row: N and M", "de": "Untere Reihe: N und M"},
+  "newKeys": ["KeyN", "KeyM"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyN"],
+      "lines": ["nnnn nnnnn nnnnnn nnnnn nnnn nnnnn nnnnnn nnnnn nnnn nnnnn nnnnnn"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyM"],
+      "lines": ["mmmm mmmmm mmmmmm mmmmm mmmm mmmmm mmmmmm mmmmm mmmm mmmmm mmmmmm"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyN", "KeyM"],
+      "lines": [
+        "nnnn mmmmm nnnnnn mmmmm nnnn mmmmm nnnnnn mmmmm nnnn mmmmm nnnnnn",
+        "mmmmm nnnnnn mmmmm nnnn mmmmm nnnnnn mmmmm nnnn mmmmm nnnnnn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "nmnmnmnm nmnm nmnmnm nmnmn nmnmnm nmnmnmnm nmnm nmnmn nmnmnmnm",
+        "nmnmn nmnm nmnmnm nmnmn nmnmnmnm nmnm nmnmnm nmnmnmnm nmnm nmnmn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "mnmnmnmn mnmn mnmnm mnmnmn mnmn mnmnmn mnmnmnmn mnmnm mnmnmnmn",
+        "mnmnm mnmn mnmnmn mnmnmnmn mnmnm mnmn mnmnmn mnmnmnmn mnmnmn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm",
+        "mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn nnmm mmnn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm",
+        "nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn mnnm nmmn"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "nnmmoz amjnml nmnn mmons npnn nnzqlm noin mngnö näemp nohnl npee",
+        "knrn ntni ösnnim fansnn nans mnwunm mtma npnnwn nmmnmr nnummn",
+        "mmnm nsmnnm mnmp rmnan mnrg mgmi nmtjm msäm wimn nenun gmnzn rnnw",
+        "mmwmrf ümndw mämld mnshkm djmmq ntmnn nmhr nmmn mnmmnu hnnk nnwm"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "stunde angst musik damals den keine nein nett monat kein kennen",
+        "liegen ordner mail weniger mutter man nehmen mit gesund mir",
+        "freundin tanzt gehen fallen nimmt finger hammer mund singt",
+        "lektion wunder kaufen wollen endet zahlen komme sitzen lerne"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "wir sind da er liest die zeitung sie hat eine katze",
+        "die wand ist weiss im sommer ist es warm sie sagt dass sie kommt",
+        "im winter ist es kalt sie isst einen apfel die tür ist offen"
+      ]
+    }
+  ]
+}

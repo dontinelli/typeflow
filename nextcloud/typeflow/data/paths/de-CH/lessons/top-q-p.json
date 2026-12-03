@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "top-q-p",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: Q and P", "de": "Obere Reihe: Q und P"},
+  "newKeys": ["KeyQ", "KeyP"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyQ"],
+      "lines": ["qqqq qqqqq qqqqqq qqqqq qqqq qqqqq qqqqqq qqqqq qqqq qqqqq qqqqqq"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyP"],
+      "lines": ["pppp ppppp pppppp ppppp pppp ppppp pppppp ppppp pppp ppppp pppppp"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyQ", "KeyP"],
+      "lines": [
+        "qqqq ppppp qqqqqq ppppp qqqq ppppp qqqqqq ppppp qqqq ppppp qqqqqq",
+        "ppppp qqqqqq ppppp qqqq ppppp qqqqqq ppppp qqqq ppppp qqqqqq"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "qpqpqp qpqpqpqp qpqp qpqpq qpqpqp qpqp qpqpq qpqpqpqp qpqp qpqpq",
+        "qpqpqp qpqpqpqp qpqpqp qpqpqpqp qpqp qpqpq qpqpqpqp qpqp qpqpqp"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "pqpqpqpq pqpqp pqpqpq pqpq pqpqpq pqpq pqpqpqpq pqpqp pqpq pqpqp",
+        "pqpqpq pqpqpqpq pqpq pqpqp pqpqpqpq pqpqpq pqpqpqpq pqpqpq pqpqp"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq",
+        "qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp ppqq qqpp"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "pqqp qppq pqqp qppq pqqp qppq pqqp qppq pqqp qppq pqqp qppq pqqp",
+        "qppq pqqp qppq pqqp qppq pqqp qppq pqqp qppq pqqp qppq pqqp qppq"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "ophzöj öqpw ppwqk sqqtzä priz upqtp powqiw owqw pwzq pqqwr pqppf",
+        "ppqwq aqhpph qtaoq öwözpq zztöqd ojölop qpfikz okrp lqkw pzhz",
+        "iwhodp zwph ppöp pjtg oswp twetp qgpqqp qqwopq lzpl äpkp pwwokp",
+        "oqzgo pzri tqoq gwqo pwiwlt fpkz qqpq qfpöp toqpe zqpp oqwpqi"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "quer spalte papa papier gipfeli paar spiele quartal puppe poulet",
+        "preis platz park spielt spital pfeil pause quark plus spatz sport",
+        "quiz kopf pult pferde pferd quote post stapel spiel pilz quelle",
+        "suppe apfel quasi spät quasi spalte stapel apfel suppe paar quer"
+      ]
+    }
+  ]
+}

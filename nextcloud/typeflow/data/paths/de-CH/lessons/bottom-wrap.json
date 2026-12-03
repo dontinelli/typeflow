@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-wrap",
+  "phase": "bottom-row",
+  "kind": "review",
+  "defaultTempoBpm": 80,
+  "title": {"en": "All letters review", "de": "Alle Buchstaben wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "eünnbm xqvmc bmnobm cbcev chiynv zncpfy bnwm xxzbxn beryh öuöce",
+        "stbzxb cxivw äbmc mnxn fxvncx wmnxx xxdmn vpnnyc vxbüäü ymmucö",
+        "ymcd oyxy iimcbm nyma cznbv cbstjx bbflmb qyze xycvc uayvyg",
+        "yxybsy xnbv ufnxs crcrää ymcm veebt xnmyb ccxbcv fnly xcxnx mcfj"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "singen dein übung muss t-shirt fahren dunkel hinter team nahe",
+        "klein tanzen neu party mixer kennt am offen mal verlieren übe",
+        "hoch garten denken drucker ob unser nebel firma besser stern",
+        "antwort birne sitzen weinen ost-west gesund schiff zwischen",
+        "bildschirm nach texte bringen wohnen glace fenster zylinder üben",
+        "ein leicht voll ihnen grün warum fallen typisch kein bald maus"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "wer rastet, der rostet. das essen ist fertig. er fährt ein auto.",
+        "es ist kalt.",
+        "zwölf boxkämpfer jagen viktor quer über den grossen sylter deich.",
+        "das ist alles. am abend sitzen wir gemeinsam am tisch."
+      ]
+    }
+  ]
+}

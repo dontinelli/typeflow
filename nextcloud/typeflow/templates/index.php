@@ -18,6 +18,23 @@ $progressJson = json_encode(
     $progress,
     JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR,
 );
+$lockedPhaseIds = [];
+$phaseBlocked = false;
+foreach ($learningPath['phases'] ?? [] as $phase) {
+    if ($phaseBlocked) {
+        $lockedPhaseIds[$phase['id']] = true;
+    }
+    foreach ($learningPath['lessons'] as $candidateLesson) {
+        if (($candidateLesson['phase'] ?? null) === $phase['id'] && ($candidateLesson['kind'] ?? null) === 'check') {
+            $checkProgress = $progress[$candidateLesson['id']] ?? [];
+            if (($checkProgress['passed'] ?? false) !== true) {
+                $phaseBlocked = true;
+            }
+            break;
+        }
+    }
+}
+$phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
 ?>
 <div id="app-content">
     <main id="typeflow-app" class="typeflow-app" tabindex="-1"
@@ -33,8 +50,12 @@ $progressJson = json_encode(
         data-message-saved="<?php p($l->t('Progress saved.')); ?>"
         data-message-save-failed="<?php p($l->t('Progress could not be saved. Try again.')); ?>"
         data-message-audio-unavailable="<?php p($l->t('Audio unavailable; visual metronome remains active.')); ?>"
+        data-message-check-criteria="<?php p($l->t(
+            'Pass with at least %1$s percent accuracy and %2$s percent on-beat entries. Early entries count as on beat; up to 20 percent late is tolerated.',
+            ['%1$s', '%2$s'],
+        )); ?>"
         data-message-progress="<?php p($l->t(
-            'Lesson %1$s of %2$s, exercise %3$s of %4$s',
+            'Lesson %1$s of %2$s, line %3$s of %4$s',
             ['%1$s', '%2$s', '%3$s', '%4$s'],
         )); ?>"
         data-label-accuracy="<?php p($l->t('Accuracy')); ?>"
@@ -42,8 +63,20 @@ $progressJson = json_encode(
         data-label-start="<?php p($l->t('Start practice')); ?>"
         data-label-back="<?php p($l->t('Back to lessons')); ?>"
         data-label-retry="<?php p($l->t('Retry saving progress')); ?>"
+        data-label-retry-check="<?php p($l->t('Retry learning check')); ?>"
         data-label-completed="<?php p($l->t('Completed')); ?>"
-        data-label-not-started="<?php p($l->t('Not started')); ?>">
+        data-label-not-started="<?php p($l->t('Not started')); ?>"
+        data-label-check-passed="<?php p($l->t('Passed')); ?>"
+        data-label-check-failed="<?php p($l->t('Not passed')); ?>"
+        data-label-locked="<?php p($l->t('Locked')); ?>"
+        data-label-exercise-new="<?php p($l->t('New keys')); ?>"
+        data-label-exercise-sequence="<?php p($l->t('Finger sequences')); ?>"
+        data-label-exercise-mix="<?php p($l->t('Mixed practice')); ?>"
+        data-label-exercise-words="<?php p($l->t('Words')); ?>"
+        data-label-exercise-sentences="<?php p($l->t('Sentences')); ?>"
+        data-label-exercise-test="<?php p($l->t('Learning check')); ?>"
+        data-message-check-passed="<?php p($l->t('Learning check passed. The next phase is now unlocked.')); ?>"
+        data-message-check-failed="<?php p($l->t('Learning check not passed. You can try it again.')); ?>">
         <div class="typeflow-page">
             <header class="typeflow-header">
                 <h1><?php p($l->t('TypeFlow')); ?></h1>
@@ -75,13 +108,32 @@ $progressJson = json_encode(
                         <?php
                         $lessonProgress = $progress[$lesson['id']] ?? null;
                         $completed = is_array($lessonProgress) && ($lessonProgress['completed'] ?? false);
+                        $isCheck = ($lesson['kind'] ?? null) === 'check';
+                        $locked = isset($lockedPhaseIds[$lesson['phase'] ?? '']);
+                        $passed = is_array($lessonProgress) ? ($lessonProgress['passed'] ?? null) : null;
+                        $phaseTitle = $phaseTitles[$lesson['phase'] ?? ''][$language]
+                            ?? $phaseTitles[$lesson['phase'] ?? '']['en']
+                            ?? null;
                         ?>
-                        <li class="typeflow-lesson-card" data-lesson-id="<?php p($lesson['id']); ?>">
+                        <li class="typeflow-lesson-card<?php p($locked ? ' is-locked' : ''); ?>"
+                            data-lesson-id="<?php p($lesson['id']); ?>"
+                            data-phase-id="<?php p($lesson['phase'] ?? ''); ?>">
                             <div class="typeflow-lesson-copy">
                                 <span class="typeflow-lesson-number"><?php p($l->t('Lesson %d', [$index + 1])); ?></span>
+                                <?php if ($phaseTitle !== null) { ?>
+                                    <span class="typeflow-lesson-phase"><?php p($phaseTitle); ?></span>
+                                <?php } ?>
                                 <h3><?php p($l->t($lesson['title'][$language] ?? $lesson['title']['en'])); ?></h3>
                                 <p class="typeflow-lesson-state">
-                                    <?php p($completed ? $l->t('Completed') : $l->t('Not started')); ?>
+                                    <?php
+                                    if ($locked) {
+                                        p($l->t('Locked'));
+                                    } elseif ($isCheck && is_bool($passed)) {
+                                        p($passed ? $l->t('Passed') : $l->t('Not passed'));
+                                    } else {
+                                        p($completed ? $l->t('Completed') : $l->t('Not started'));
+                                    }
+                                    ?>
                                 </p>
                                 <p class="typeflow-lesson-score">
                                     <?php if ($completed) { ?>
@@ -90,7 +142,8 @@ $progressJson = json_encode(
                                     <?php } ?>
                                 </p>
                             </div>
-                            <button type="button" class="typeflow-start-lesson" data-lesson-id="<?php p($lesson['id']); ?>">
+                            <button type="button" class="typeflow-start-lesson" data-lesson-id="<?php p($lesson['id']); ?>"
+                                <?php if ($locked) { ?>disabled<?php } ?>>
                                 <?php p($l->t('Start practice')); ?>
                             </button>
                         </li>
@@ -105,6 +158,7 @@ $progressJson = json_encode(
                 </button>
                 <h2 id="typeflow-setup-title"><?php p($l->t('Practice settings')); ?></h2>
                 <p><?php p($l->t('Adjust the tempo and start the practice.')); ?></p>
+                <p id="typeflow-check-criteria" hidden></p>
                 <p id="typeflow-setup-status" role="status" aria-live="polite"></p>
                 <div class="typeflow-controls">
                     <div class="typeflow-tempo-control">
@@ -134,7 +188,7 @@ $progressJson = json_encode(
                             role="status" aria-live="polite">5</p>
                     </div>
                     <div id="typeflow-result-content" class="typeflow-result-content" hidden>
-                        <h2><?php p($l->t('Lesson complete.')); ?></h2>
+                        <h2 id="typeflow-result-title"><?php p($l->t('Lesson complete.')); ?></h2>
                         <p id="typeflow-result-score" class="typeflow-result-score"></p>
                         <p id="typeflow-result-status" role="status" aria-live="polite"></p>
                         <button id="typeflow-finish-action" type="button" class="primary" hidden></button>
@@ -146,7 +200,9 @@ $progressJson = json_encode(
 
                     <div class="typeflow-practice">
                         <h2 id="typeflow-lesson-title"></h2>
+                    <p id="typeflow-lesson-intro" class="typeflow-lesson-intro" hidden></p>
                         <p id="typeflow-progress" class="typeflow-progress" aria-live="polite"></p>
+                    <p id="typeflow-exercise-type" class="typeflow-exercise-type" hidden></p>
                         <p id="typeflow-exercise" class="typeflow-exercise"
                             aria-label="<?php p($l->t('Current exercise')); ?>"></p>
                         <div class="typeflow-metronome">

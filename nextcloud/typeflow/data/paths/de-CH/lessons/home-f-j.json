@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "home-f-j",
+  "phase": "home-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row: F, J and Space", "de": "Grundreihe: F, J und Leertaste"},
+  "intro": {
+    "en": "Rest the fingers of your left hand on A S D F and those of your right hand on J K L Ö. Both thumbs rest on the space bar. Type the space bar with your thumb.",
+    "de": "Lege die Finger der linken Hand auf A S D F und die der rechten Hand auf J K L Ö. Beide Daumen ruhen auf der Leertaste. Die Leertaste schreibst du mit dem Daumen."
+  },
+  "newKeys": ["KeyF", "KeyJ", "Space"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyF"],
+      "lines": ["ffff fffff ffffff fffff ffff fffff ffffff fffff ffff fffff ffffff"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyJ"],
+      "lines": ["jjjj jjjjj jjjjjj jjjjj jjjj jjjjj jjjjjj jjjjj jjjj jjjjj jjjjjj"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyF", "KeyJ"],
+      "lines": [
+        "ffff jjjjj ffffff jjjjj ffff jjjjj ffffff jjjjj ffff jjjjj ffffff",
+        "jjjjj ffffff jjjjj ffff jjjjj ffffff jjjjj ffff jjjjj ffffff"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "fjfjf fjfj fjfjfjfj fjfjfj fjfj fjfjfjfj fjfjf fjfjfj fjfjf fjfj",
+        "fjfjfj fjfjfjfj fjfjf fjfjfjfj fjfj fjfjfj fjfj fjfjfjfj fjfjf"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "jfjfj jfjf jfjfjfjf jfjfjf jfjf jfjfj jfjfjfjf jfjfjf jfjf jfjfj",
+        "jfjfjf jfjfjfjf jfjfjf jfjf jfjfj jfjfjfjf jfjfj jfjf jfjfjfjf"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "jjff ffjj jjff ffjj jjff ffjj jjff ffjj jjff ffjj jjff ffjj jjff",
+        "ffjj jjff ffjj jjff ffjj jjff ffjj jjff ffjj jjff ffjj jjff ffjj"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "fjjf jffj fjjf jffj fjjf jffj fjjf jffj fjjf jffj fjjf jffj fjjf",
+        "jffj fjjf jffj fjjf jffj fjjf jffj fjjf jffj fjjf jffj fjjf jffj"
+      ]
+    }
+  ]
+}

@@ -25,16 +25,36 @@ foreach ($packages as $package) {
     }
 
     $lessonIds = array_column($package['learningPath']['lessons'], 'id');
-    if ($lessonIds !== ['home-row-foundations', 'home-row-patterns']) {
-        throw new RuntimeException('Lessons are not loaded in manifest order for ' . $package['layout']['id']);
-    }
-    foreach ($package['learningPath']['lessons'] as $lesson) {
-        if ($lesson['defaultTempoBpm'] !== 60) {
-            throw new RuntimeException('Starter lesson default tempo must be 60 BPM.');
+    if ($package['layout']['id'] === 'de-CH') {
+        if (count($lessonIds) !== 23 || $lessonIds[0] !== 'home-f-j' || end($lessonIds) !== 'bottom-check') {
+            throw new RuntimeException('The de-CH lessons are not loaded in manifest order.');
         }
-    }
-    if ($package['learningPath']['version'] !== 1) {
-        throw new RuntimeException('Learning path version is missing.');
+        if ($package['schemaVersion'] !== 1
+            || $package['learningPath']['version'] !== 1
+            || array_column($package['learningPath']['phases'], 'id') !== ['home-row', 'top-row', 'bottom-row']) {
+            throw new RuntimeException('The de-CH version or phases are invalid.');
+        }
+
+        $checks = array_values(array_filter(
+            $package['learningPath']['lessons'],
+            static fn (array $lesson): bool => ($lesson['kind'] ?? null) === 'check',
+        ));
+        if (array_column($checks, 'id') !== ['home-check', 'top-check', 'bottom-check']
+            || array_column(array_column($checks, 'pass'), 'minOnBeat') !== [0.95, 0.95, 0.95]) {
+            throw new RuntimeException('The de-CH learning check criteria are invalid.');
+        }
+    } else {
+        if ($lessonIds !== ['home-row-foundations', 'home-row-patterns']) {
+            throw new RuntimeException('Legacy lessons are not loaded in manifest order.');
+        }
+        foreach ($package['learningPath']['lessons'] as $lesson) {
+            if ($lesson['defaultTempoBpm'] !== 60) {
+                throw new RuntimeException('Legacy starter lesson default tempo must be 60 BPM.');
+            }
+        }
+        if ($package['schemaVersion'] !== 1 || $package['learningPath']['version'] !== 1) {
+            throw new RuntimeException('Legacy learning path schema or version changed.');
+        }
     }
 }
 

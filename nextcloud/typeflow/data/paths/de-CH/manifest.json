@@ -3,9 +3,44 @@
   "id": "de-CH",
   "version": 1,
   "layoutId": "de-CH",
-  "title": {
-    "en": "German (Switzerland) learning path",
-    "de": "Lernpfad Deutsch (Schweiz)"
-  },
-  "lessonOrder": ["home-row-foundations", "home-row-patterns"]
+  "title": {"en": "German (Switzerland) learning path", "de": "Lernpfad Deutsch (Schweiz)"},
+  "phases": [
+    {
+      "id": "home-row",
+      "title": {"en": "Home row", "de": "Grundreihe"}
+    },
+    {
+      "id": "top-row",
+      "title": {"en": "Top row", "de": "Obere Reihe"}
+    },
+    {
+      "id": "bottom-row",
+      "title": {"en": "Bottom row", "de": "Untere Reihe"}
+    }
+  ],
+  "lessonOrder": [
+    "home-f-j",
+    "home-d-k",
+    "home-s-l",
+    "home-a-oe",
+    "home-g-h",
+    "home-ae",
+    "home-wrap",
+    "home-check",
+    "top-e-i",
+    "top-r-u",
+    "top-t-z",
+    "top-w-o",
+    "top-q-p",
+    "top-ue",
+    "top-wrap",
+    "top-check",
+    "bottom-n-m",
+    "bottom-v-b",
+    "bottom-c-comma",
+    "bottom-x-period",
+    "bottom-y-dash",
+    "bottom-wrap",
+    "bottom-check"
+  ]
 }

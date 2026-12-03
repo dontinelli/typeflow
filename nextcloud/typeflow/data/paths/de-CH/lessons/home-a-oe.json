@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "home-a-oe",
+  "phase": "home-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row: A and Ö", "de": "Grundreihe: A und Ö"},
+  "newKeys": ["KeyA", "Semicolon"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyA"],
+      "lines": ["aaaa aaaaa aaaaaa aaaaa aaaa aaaaa aaaaaa aaaaa aaaa aaaaa aaaaaa"]
+    },
+    {
+      "type": "new",
+      "keys": ["Semicolon"],
+      "lines": ["öööö ööööö öööööö ööööö öööö ööööö öööööö ööööö öööö ööööö öööööö"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyA", "Semicolon"],
+      "lines": [
+        "aaaa ööööö aaaaaa ööööö aaaa ööööö aaaaaa ööööö aaaa ööööö aaaaaa",
+        "ööööö aaaaaa ööööö aaaa ööööö aaaaaa ööööö aaaa ööööö aaaaaa"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "aöaöaöaö aöaöaö aöaö aöaöa aöaöaö aöaöaöaö aöaö aöaöa aöaö",
+        "aöaöaöaö aöaöa aöaöaö aöaöaöaö aöaöaö aöaö aöaöa aöaöaöaö aöaöaö"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "öaöaöa öaöa öaöaö öaöaöaöa öaöa öaöaöa öaöaö öaöaöaöa öaöaöa",
+        "öaöaöaöa öaöa öaöaö öaöa öaöaö öaöaöaöa öaöaöa öaöa öaöaö"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö",
+        "ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa aaöö ööaa"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "aööa öaaö aööa öaaö aööa öaaö aööa öaaö aööa öaaö aööa öaaö aööa",
+        "öaaö aööa öaaö aööa öaaö aööa öaaö aööa öaaö aööa öaaö aööa öaaö"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "öajjld öflaal kajasö afkkdk aööslf ökfj aölöa öösl sökj alökff",
+        "öaajss akds ffök öödöj aajssf kkdköö jlöda öaökj skasf aööasj",
+        "jljaö öfölk föjöö sföaj lfkaf aööakö aöjöj öföj jalaf kköfda",
+        "ööaad öljj öödf kaljj fööa aööjkf afaöff ljfföa föjföf ssöjjs"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "lass kajak als saal ja fall das flak ass all salsa da dass fad",
+        "falls fass kalk aal flak aal falls kalk kajak salsa lass da ja",
+        "all fad das fass als dass saal ass fall fass ja dass saal fall",
+        "ass kalk aal fad flak als salsa das lass kajak all da falls all"
+      ]
+    }
+  ]
+}

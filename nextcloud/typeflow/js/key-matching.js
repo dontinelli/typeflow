@@ -17,6 +17,9 @@
 		isWithinTimingWindow(actualTime, expectedTime, beatDuration, tolerance = 0.2) {
 			return Math.abs(actualTime - expectedTime) <= beatDuration * tolerance;
 		},
+		isWithinLateTimingTolerance(actualTime, expectedTime, beatDuration, tolerance = 0.2) {
+			return actualTime <= expectedTime + beatDuration * tolerance;
+		},
 		calculateScores(results) {
 			if (results.length === 0) {
 				return { accuracy: 0, onBeat: 0 };

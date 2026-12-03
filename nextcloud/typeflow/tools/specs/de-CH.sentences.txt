@@ -1,0 +1,131 @@
+# Sätze für den Lernpfad de-CH, ein Satz pro Zeile, in korrekter Schreibweise.
+# Der Generator macht daraus pro Lektion eine passende Fassung: Solange Shift noch
+# nicht geübt ist, wird alles klein geschrieben; Satzzeichen, die noch nicht
+# eingeführt sind, werden weggelassen. Ein Satz wird nur verwendet, wenn danach alle
+# Zeichen erlaubt sind. Maximal 65 Zeichen pro Satz.
+
+# --- kurze Sätze ---
+Sie ist da.
+Er ist hier.
+Das ist gut.
+Das ist alles.
+Alles ist gut.
+Wir sind da.
+Ich bin hier.
+Du bist da.
+Es ist spät.
+Es ist heiss.
+Es ist kalt.
+Es regnet.
+Es schneit.
+Er sagt nichts.
+Sie fragt viel.
+Ich sehe dich.
+Sie sieht uns.
+Der Vogel singt.
+Er trinkt Kaffee.
+Die Suppe ist heiss.
+Das Wasser ist kalt.
+Der Zug kommt gleich.
+Das Essen ist fertig.
+Der Tisch ist rund.
+Die Wand ist weiss.
+Die Katze ist klein.
+Der Hund ist gross.
+Das Haus ist alt.
+Die Tür ist offen.
+Das Licht ist an.
+Der Tag ist schön.
+Die Sonne scheint.
+Der See ist tief.
+Der Berg ist hoch.
+Die Stadt ist gross.
+Das Dorf ist klein.
+Wir hören Musik.
+Wir haben viel Zeit.
+Ich habe einen Hund.
+Sie hat eine Katze.
+
+# --- Alltag ---
+Ich lese ein Buch.
+Er liest die Zeitung.
+Sie schreibt einen Brief.
+Wir lernen heute.
+Ich übe jeden Tag.
+Das Kind spielt im Garten.
+Die Kuh steht auf der Wiese.
+Wir fahren mit dem Zug.
+Das Velo steht vor der Tür.
+Sie isst einen Apfel.
+Wir essen Brot und Käse.
+Ich gehe nach Hause.
+Sie geht zur Schule.
+Er arbeitet im Büro.
+Heute ist ein schöner Tag.
+Morgen scheint die Sonne.
+Das Buch liegt auf dem Tisch.
+Die Zeit vergeht schnell.
+Der Schnee fällt leise.
+Im Winter ist es kalt.
+Im Sommer ist es warm.
+Er fährt ein Auto.
+Sie fährt Velo.
+Die Kinder lachen laut.
+Der Lehrer erklärt die Aufgabe.
+Die Schüler schreiben einen Text.
+Heute backen wir einen Kuchen.
+Das Wetter ist heute sehr schön.
+Wir wandern am Wochenende in den Bergen.
+Der Zug nach Zürich fährt um acht Uhr.
+Ich trinke gern einen Kaffee am Morgen.
+Zum Zmittag gibt es Rösti mit Spiegelei.
+Am Abend sitzen wir gemeinsam am Tisch.
+Das Gipfeli schmeckt am Morgen am besten.
+Zürich liegt am See.
+Bern ist die Hauptstadt der Schweiz.
+Wir wohnen in einem kleinen Haus am See.
+Im Garten blühen viele bunte Blumen.
+Die Vögel singen schon früh am Morgen.
+Jeden Tag übe ich ein paar Minuten.
+
+# --- Tippen lernen ---
+Wir üben das Zehnfingersystem.
+Zuerst lernen wir die Grundreihe.
+Die Finger bleiben auf den Tasten.
+Ich schaue nicht auf die Tastatur.
+Übung macht den Meister.
+
+# --- Sprichwörter ---
+Ohne Fleiss kein Preis.
+Aller Anfang ist schwer.
+Gut Ding will Weile haben.
+Morgenstund hat Gold im Mund.
+Es ist noch kein Meister vom Himmel gefallen.
+In der Ruhe liegt die Kraft.
+Wer rastet, der rostet.
+
+# --- mit Kommas (Aufzählungen und Nebensätze) ---
+Rot, blau, gelb, grün, weiss.
+Apfel, Birne, Nuss, Kaffee, Brot.
+Ich lese, du schreibst.
+Wir lernen, üben und wiederholen.
+Er isst Brot, Käse und Wurst.
+Sie kauft Äpfel, Birnen und Nüsse.
+Im Winter ist es kalt, im Sommer warm.
+Ich weiss nicht, wo er ist.
+Sie sagt, dass sie kommt.
+Zuerst die Arbeit, dann das Vergnügen.
+Ich komme heute, aber morgen nicht.
+Es regnet, aber wir gehen trotzdem spazieren.
+
+# --- mit y ---
+Ein Typ spielt Klavier.
+Yoga am Morgen ist gesund.
+Der Zylinder ist rund.
+Das System läuft stabil.
+Das ist ein typisches Beispiel.
+Sylvia spielt gerne Tennis.
+
+# --- Pangramme ---
+Zwölf Boxkämpfer jagen Viktor quer über den grossen Sylter Deich.
+Falsches Üben von Xylophonmusik quält jeden grösseren Zwerg.

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "home-g-h",
+  "phase": "home-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 60,
+  "title": {"en": "Home row: G and H", "de": "Grundreihe: G und H"},
+  "newKeys": ["KeyG", "KeyH"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyG"],
+      "lines": ["gggg ggggg gggggg ggggg gggg ggggg gggggg ggggg gggg ggggg gggggg"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyH"],
+      "lines": ["hhhh hhhhh hhhhhh hhhhh hhhh hhhhh hhhhhh hhhhh hhhh hhhhh hhhhhh"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyG", "KeyH"],
+      "lines": [
+        "gggg hhhhh gggggg hhhhh gggg hhhhh gggggg hhhhh gggg hhhhh gggggg",
+        "hhhhh gggggg hhhhh gggg hhhhh gggggg hhhhh gggg hhhhh gggggg"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "ghgh ghghg ghghghgh ghghgh ghghg ghghghgh ghgh ghghgh ghghghgh",
+        "ghgh ghghgh ghghg ghghgh ghghg ghghghgh ghgh ghghgh ghgh ghghghgh"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "hghghg hghgh hghg hghghghg hghg hghghg hghgh hghghghg hghghg",
+        "hghghghg hghgh hghg hghghg hghgh hghghghg hghg hghghg hghghghg"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "hhgg gghh hhgg gghh hhgg gghh hhgg gghh hhgg gghh hhgg gghh hhgg",
+        "gghh hhgg gghh hhgg gghh hhgg gghh hhgg gghh hhgg gghh hhgg gghh"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "ghhg hggh ghhg hggh ghhg hggh ghhg hggh ghhg hggh ghhg hggh ghhg",
+        "hggh ghhg hggh ghhg hggh ghhg hggh ghhg hggh ghhg hggh ghhg hggh"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "jjölh hggh jggös haga gghhkl ökhs sgkk skkfg hafds slsshs jhgökl",
+        "hkhö fajlgg fdjfhl kgadö dhgglh gaögd kjgjdg fhjh hjkfsf shgg",
+        "hahghh laakg jögh aögh dkga ghgg dlhk jgdkös ögls gshhg hggsf",
+        "ködhh glglkh kjgdl slghf afgfg gflgga ghsgh hsghh kggd hsöa gahök"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "gas gala gag hass jagd saga glas sag ah hals lag sah half aha",
+        "hals hass jagd gas gala saga glas lag ah gag sah sag half aha lag",
+        "saga glas gas gag half jagd hals sah hass gala ah aha sag gag sah",
+        "gala gas ah sag hals lag aha hass glas half saga jagd ah saga"
+      ]
+    }
+  ]
+}

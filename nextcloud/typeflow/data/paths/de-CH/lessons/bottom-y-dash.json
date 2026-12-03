@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "bottom-y-dash",
+  "phase": "bottom-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Bottom row: Y and hyphen", "de": "Untere Reihe: Y und Bindestrich"},
+  "newKeys": ["KeyZ", "Slash"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyZ"],
+      "lines": ["yyyy yyyyy yyyyyy yyyyy yyyy yyyyy yyyyyy yyyyy yyyy yyyyy yyyyyy"]
+    },
+    {
+      "type": "new",
+      "keys": ["Slash"],
+      "lines": ["---- ----- ------ ----- ---- ----- ------ ----- ---- ----- ------"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyZ", "Slash"],
+      "lines": [
+        "yyyy ----- yyyyyy ----- yyyy ----- yyyyyy ----- yyyy ----- yyyyyy",
+        "----- yyyyyy ----- yyyy ----- yyyyyy ----- yyyy ----- yyyyyy"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "y-y- y-y-y-y- y-y-y y-y-y- y-y-y-y- y-y-y y-y-y- y-y- y-y-y",
+        "y-y-y- y-y-y-y- y-y- y-y-y- y-y-y-y- y-y- y-y-y y-y- y-y-y- y-y-y"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "-y-y-y -y-y- -y-y -y-y-y-y -y-y -y-y- -y-y-y -y-y-y-y -y-y-",
+        "-y-y-y-y -y-y-y -y-y -y-y-y -y-y-y-y -y-y- -y-y -y-y-y -y-y-"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "--yy yy-- --yy yy-- --yy yy-- --yy yy-- --yy yy-- --yy yy-- --yy",
+        "yy-- --yy yy-- --yy yy-- --yy yy-- --yy yy-- --yy yy-- --yy yy--"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "y--y -yy- y--y -yy- y--y -yy- y--y -yy- y--y -yy- y--y -yy- y--y",
+        "-yy- y--y -yy- y--y -yy- y--y -yy- y--y -yy- y--y -yy- y--y -yy-"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "yyäyk -byö-- --u-y -co- y-a--p zkccyt --x-u- y-x-- y-ry yxeyc",
+        "yr-yrx cip-y- xy-yyü cx-xyx y-xyx- äyyp -lvwyc yx--y y-c-x yyty",
+        "hcg-c yyvcx ym--yx xyy-cy f-ycy- yy-xc --xty lc-ä --c- yay-y",
+        "xccx-y xqx-i üy-r --xy -öyy eycy yc--y xygx -yjx -y-lyc yycq a-xy"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "hin-und-her t-shirt ja-nein kaffee-pause yoga symbol zylinder",
+        "synthese gymnasium e-mail baby handy ab-und-zu analyse y-achse",
+        "x-achse ost-west co-pilot nord-süd e-bike system rhythmus s-bahn",
+        "typisch u-bahn hand-in-hand party typ e-bike t-shirt gymnasium"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "das ist ein typisches beispiel. das system läuft stabil.",
+        "zwölf boxkämpfer jagen viktor quer über den grossen sylter deich.",
+        "ein typ spielt klavier. der zylinder ist rund."
+      ]
+    }
+  ]
+}

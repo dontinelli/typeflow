@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "top-t-z",
+  "phase": "top-row",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "Top row: T and Z", "de": "Obere Reihe: T und Z"},
+  "newKeys": ["KeyT", "KeyY"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["KeyT"],
+      "lines": ["tttt ttttt tttttt ttttt tttt ttttt tttttt ttttt tttt ttttt tttttt"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyY"],
+      "lines": ["zzzz zzzzz zzzzzz zzzzz zzzz zzzzz zzzzzz zzzzz zzzz zzzzz zzzzzz"]
+    },
+    {
+      "type": "new",
+      "keys": ["KeyT", "KeyY"],
+      "lines": [
+        "tttt zzzzz tttttt zzzzz tttt zzzzz tttttt zzzzz tttt zzzzz tttttt",
+        "zzzzz tttttt zzzzz tttt zzzzz tttttt zzzzz tttt zzzzz tttttt"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "tztz tztzt tztztztz tztztz tztz tztztztz tztzt tztztz tztzt tztz",
+        "tztztz tztztztz tztztz tztz tztzt tztztztz tztzt tztztztz tztztz"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "ztztztzt ztztz ztzt ztztzt ztztz ztzt ztztzt ztztztzt ztztz ztzt",
+        "ztztzt ztztztzt ztztzt ztztz ztztztzt ztzt ztztztzt ztztzt ztztz"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "zztt ttzz zztt ttzz zztt ttzz zztt ttzz zztt ttzz zztt ttzz zztt",
+        "ttzz zztt ttzz zztt ttzz zztt ttzz zztt ttzz zztt ttzz zztt ttzz"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "tzzt zttz tzzt zttz tzzt zttz tzzt zttz tzzt zttz tzzt zttz tzzt",
+        "zttz tzzt zttz tzzt zttz tzzt zttz tzzt zttz tzzt zttz tzzt zttz"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "etftti ttur tärriz zrti ttruöt ttztze izzuet zzrrg zöhu rzzszi",
+        "rtgiz eiitz utzs tiöf ztet kktö tleuuf iizröö zgtä ztiu ruetru",
+        "tutkri zuzzö eitt täzit ztrzt eiruz terdt zkttzr tithht eeza",
+        "iddutg urktrt ktuul auts ttstg zizt iztzze ztrett zustul utzä"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "salat rösti datei steht seite kalt herz zur fragt teil kauft",
+        "zahle fast hut ziegel stift satz liegt hat stark tasse zeile isst",
+        "fährt zehe luft setze zu liest ist lustig hatte strasse durstig",
+        "stiel tier tastatur tief gut katze start taste sitze alt zahl"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "alles ist gut er ist hier das ist alles das haus ist alt",
+        "es ist kalt das ist gut sie ist da es ist heiss der see ist tief",
+        "es ist heiss er ist hier das haus ist alt der see ist tief"
+      ]
+    }
+  ]
+}
