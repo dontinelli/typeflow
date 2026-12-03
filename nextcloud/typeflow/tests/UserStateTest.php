@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCP {
+    interface IConfig
+    {
+        public function getUserValue(
+            string $userId,
+            string $appName,
+            string $key,
+            string $default = '',
+        ): string;
+
+        public function setUserValue(string $userId, string $appName, string $key, string $value): void;
+    }
+}
+
+namespace {
+    require_once __DIR__ . '/../lib/Service/UserStateService.php';
+
+    use OCA\TypeFlow\Service\UserStateService;
+
+    final class InMemoryConfig implements \OCP\IConfig
+    {
+        /**
+         * @var array<string, string>
+         */
+        private array $values = [];
+
+        public function getUserValue(
+            string $userId,
+            string $appName,
+            string $key,
+            string $default = '',
+        ): string {
+            return $this->values[$userId . ':' . $appName . ':' . $key] ?? $default;
+        }
+
+        public function setUserValue(string $userId, string $appName, string $key, string $value): void
+        {
+            $this->values[$userId . ':' . $appName . ':' . $key] = $value;
+        }
+    }
+
+    $state = new UserStateService(new InMemoryConfig());
+    $state->setSelectedLayout('alice', 'de-CH');
+    if ($state->getSelectedLayout('alice') !== 'de-CH') {
+        throw new RuntimeException('The selected layout was not retained for the user.');
+    }
+
+    $state->recordLessonCompletion('alice', 'de-CH', 'de-CH', 1, 'home-row-foundations', 92, 80);
+    $state->recordLessonCompletion('alice', 'de-CH', 'de-CH', 1, 'home-row-foundations', 96, 88);
+    $progress = $state->getLessonProgress('alice', 'de-CH', 'de-CH', 1);
+    if (($progress['home-row-foundations']['attempts'] ?? null) !== 2
+        || ($progress['home-row-foundations']['accuracy'] ?? null) !== 96
+        || ($progress['home-row-foundations']['onBeat'] ?? null) !== 88
+        || ($state->getLessonProgress('bob', 'de-CH', 'de-CH', 1) !== [])
+        || ($state->getLessonProgress('alice', 'en-US', 'en-US', 1) !== [])) {
+        throw new RuntimeException('Lesson progress was not stored or isolated correctly.');
+    }
+
+    echo "User state tests passed.\n";
+}

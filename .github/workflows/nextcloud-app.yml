@@ -32,6 +32,8 @@ jobs:
 
       - name: Check JavaScript syntax
         run: node --check nextcloud/typeflow/js/app.js
+      - name: Check settings JavaScript syntax
+        run: node --check nextcloud/typeflow/js/settings.js
       - name: Test physical and character key matching
         run: node nextcloud/typeflow/tests/KeyMatchingTest.js
 
@@ -40,3 +42,5 @@ jobs:
 
       - name: Run app tests
         run: php nextcloud/typeflow/tests/LearningContentTest.php
+      - name: Test user preferences and lesson progress
+        run: php nextcloud/typeflow/tests/UserStateTest.php

@@ -70,7 +70,7 @@ final class LearningContentLoader
     }
 
     /**
-     * @return array<string, true>
+     * @return array<string, string>
      */
     private function validateLayout(array $layout, string $layoutId): array
     {
@@ -88,22 +88,39 @@ final class LearningContentLoader
         $keyCodes = [];
         $characters = [];
         foreach ($keys as $key) {
-            if (!is_array($key)
-                || !is_string($key['code'] ?? null)
-                || !is_string($key['base'] ?? null)
-                || !is_string($key['shift'] ?? null)
-                || !is_string($key['finger'] ?? null)) {
+            if (!is_array($key) || !is_string($key['code'] ?? null)) {
                 throw new InvalidArgumentException('Invalid key definition in layout: ' . $layoutId);
             }
             if (isset($keyCodes[$key['code']])) {
                 throw new InvalidArgumentException('Duplicate physical key in layout: ' . $layoutId);
             }
             $keyCodes[$key['code']] = true;
-            foreach ([$key['base'], $key['shift']] as $character) {
-                if ($character === '' || isset($characters[$character])) {
-                    throw new InvalidArgumentException('Duplicate or empty character mapping in layout: ' . $layoutId);
+
+            $hasBase = array_key_exists('base', $key);
+            $hasShift = array_key_exists('shift', $key);
+            if ($hasBase !== $hasShift) {
+                throw new InvalidArgumentException('A key must define both base and shift outputs: ' . $layoutId);
+            }
+            if ($hasBase) {
+                if (!is_string($key['base']) || !is_string($key['shift']) || !is_string($key['finger'] ?? null)) {
+                    throw new InvalidArgumentException('Invalid character key definition in layout: ' . $layoutId);
                 }
-                $characters[$character] = true;
+                foreach ([$key['base'], $key['shift']] as $character) {
+                    if ($character === ''
+                        || (isset($characters[$character]) && $characters[$character] !== $key['code'])) {
+                        throw new InvalidArgumentException(
+                            'Duplicate or empty character mapping in layout: ' . $layoutId,
+                        );
+                    }
+                    $characters[$character] = $key['code'];
+                }
+            } else {
+                $this->validateTranslations($key['label'] ?? null, 'key label', $layoutId);
+            }
+
+            if (isset($key['width'])
+                && (!is_numeric($key['width']) || $key['width'] < 1 || $key['width'] > 7)) {
+                throw new InvalidArgumentException('Invalid key width in layout: ' . $layoutId);
             }
         }
 
@@ -146,12 +163,16 @@ final class LearningContentLoader
     }
 
     /**
-     * @param array<string, true> $characters
+     * @param array<string, string> $characters
      */
     private function validateLesson(array $lesson, string $expectedId, array $characters, string $layoutId): void
     {
         if (($lesson['schemaVersion'] ?? null) !== 1
             || ($lesson['id'] ?? null) !== $expectedId
+            || !is_int($lesson['defaultTempoBpm'] ?? null)
+            || $lesson['defaultTempoBpm'] < 40
+            || $lesson['defaultTempoBpm'] > 120
+            || $lesson['defaultTempoBpm'] % 5 !== 0
             || !is_array($lesson['exercises'] ?? null)
             || $lesson['exercises'] === []) {
             throw new InvalidArgumentException('Invalid lesson: ' . $expectedId);

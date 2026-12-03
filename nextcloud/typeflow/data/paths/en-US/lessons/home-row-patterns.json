@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "home-row-patterns",
+  "defaultTempoBpm": 60,
   "title": {
     "en": "Home-row patterns",
     "de": "Grundreihen üben"

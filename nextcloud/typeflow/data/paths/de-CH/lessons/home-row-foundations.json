@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "home-row-foundations",
+  "defaultTempoBpm": 60,
   "title": {
     "en": "Home row foundations",
     "de": "Grundreihe kennenlernen"

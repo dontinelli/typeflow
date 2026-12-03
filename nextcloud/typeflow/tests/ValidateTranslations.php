@@ -44,6 +44,7 @@ foreach ($catalogs as $language => $translations) {
     if (str_contains($formatted, '%1$s') || $formatted === $deferred) {
         throw new RuntimeException('Progress translation placeholders were not formatted in ' . $language);
     }
+
 }
 
 echo "Translation catalog tests passed.\n";

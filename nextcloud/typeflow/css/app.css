@@ -1,87 +1,418 @@
-.typeflow-main {
-	max-width: 760px;
-	margin: 0 auto;
-	padding: 24px;
+.typeflow-app {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	color: var(--color-main-text);
+	min-height: 100%;
 }
 
-.typeflow-main label {
-	display: block;
-	margin-bottom: 8px;
+.typeflow-page {
+	box-sizing: border-box;
+	width: min(100%, 1160px);
+	max-width: 1160px;
+	margin: 0 auto;
+	padding: 32px clamp(20px, 4vw, 56px) 56px;
+}
+
+#typeflow-overview[hidden],
+#typeflow-practice[hidden],
+#typeflow-app [hidden],
+.typeflow-settings [hidden] {
+	display: none !important;
+}
+
+.typeflow-main {
+	box-sizing: border-box;
+	width: min(100%, 960px);
+	margin: 0 auto;
+}
+
+.typeflow-header {
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.typeflow-tempo-control label {
 	font-weight: 600;
 }
 
-#typeflow-layout {
-	min-width: min(100%, 320px);
+.typeflow-overview-heading {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 20px;
 }
 
-.typeflow-lesson {
-	margin-top: 32px;
+.typeflow-overview-heading h2 {
+	margin: 0;
 }
 
-.typeflow-exercise {
-	min-height: 2.5rem;
-	margin: 24px 0 8px;
-	font-family: monospace;
-	font-size: 2rem;
-	letter-spacing: 0.2em;
-}
-
-.typeflow-character {
-	color: var(--color-text-maxcontrast);
-}
-
-.typeflow-character.is-complete {
-	color: var(--color-success);
-}
-
-.typeflow-character.is-current {
+.typeflow-overview-heading p {
+	margin: 6px 0 0;
 	color: var(--color-main-text);
-	background: var(--color-primary-element-light);
-	border-radius: 4px;
+}
+
+.typeflow-lesson-list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.typeflow-lesson-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 18px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large, 12px);
+	background: var(--color-main-background);
+}
+
+.typeflow-lesson-copy h3 {
+	margin: 4px 0;
+}
+
+.typeflow-lesson-number,
+.typeflow-lesson-state,
+.typeflow-lesson-score {
+	color: var(--color-main-text);
+}
+
+.typeflow-lesson-state,
+.typeflow-lesson-score {
+	margin: 4px 0 0;
+}
+
+.typeflow-empty-state {
+	max-width: 720px;
+	margin: 24px auto;
+}
+
+.typeflow-back-button {
+	margin-bottom: 16px;
+	position: relative;
+	z-index: 3;
+}
+
+.typeflow-setup-screen h2 {
+	margin-top: 0;
+}
+
+.typeflow-setup-screen > .primary {
+	margin-top: 20px;
+}
+
+.typeflow-practice-screen {
+	position: relative;
+}
+
+.typeflow-countdown-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	border-radius: inherit;
+	background: color-mix(in srgb, var(--color-main-background) 68%, transparent);
+	backdrop-filter: blur(2px);
+	text-align: center;
+}
+
+.typeflow-countdown-label {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.typeflow-result-content {
+	width: min(100%, 520px);
+	text-align: center;
+}
+
+.typeflow-result-content h2 {
+	margin-top: 0;
+}
+
+.typeflow-result-score {
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+
+.typeflow-result-status {
+	min-height: 1.5em;
+	color: var(--color-main-text);
+}
+
+.typeflow-countdown {
+	margin: 4px 0;
+	color: var(--color-primary-element);
+	font-size: clamp(2rem, 7vw, 3.5rem);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	text-align: center;
+}
+
+.typeflow-card {
+	padding: clamp(16px, 3vw, 32px);
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large, 12px);
+	background: var(--color-main-background);
+	box-shadow: var(--shadow-small, 0 2px 8px rgb(0 0 0 / 8%));
 }
 
 .typeflow-keyboard {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	gap: 6px;
-	margin: 24px 0;
+	gap: 8px;
+	width: 100%;
+	overflow-x: auto;
+	padding: 4px 2px 12px;
 }
 
 .typeflow-key-row {
 	display: flex;
-	gap: 6px;
+	gap: 5px;
+	width: 100%;
+	min-width: 840px;
 }
 
 .typeflow-key {
-	display: grid;
-	width: 42px;
-	height: 42px;
-	place-items: center;
+	display: flex;
+	flex: 1 0 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 54px;
 	border: 1px solid var(--color-border);
-	border-radius: var(--border-radius);
+	border-radius: var(--border-radius, 6px);
 	background: var(--color-main-background);
-	font-family: monospace;
-	font-size: 1.1rem;
+	color: var(--color-main-text);
+	box-shadow: 0 2px 0 var(--color-border);
+	font-family: inherit;
+}
+
+.typeflow-key-shift {
+	align-self: flex-end;
+	padding-right: 5px;
+	color: var(--color-main-text);
+	font-size: 0.7rem;
+	line-height: 1;
+}
+
+.typeflow-key-base {
+	font-size: 1.05rem;
+	line-height: 1.2;
+}
+
+.typeflow-key-special {
+	padding: 2px;
+	font-size: 0.75rem;
+	text-align: center;
 }
 
 .typeflow-key.is-current {
 	border-color: var(--color-primary-element);
 	background: var(--color-primary-element);
 	color: var(--color-primary-element-text);
+	box-shadow: 0 2px 0 var(--color-primary-element-hover);
 }
 
-@media (max-width: 520px) {
-	.typeflow-main {
-		padding: 16px;
+.typeflow-key.is-current .typeflow-key-shift {
+	color: var(--color-primary-element-text);
+}
+
+.typeflow-practice {
+	margin-top: 20px;
+}
+
+.typeflow-progress {
+	color: var(--color-main-text);
+}
+
+.typeflow-exercise {
+	min-height: 2.8rem;
+	margin: 18px 0 12px;
+	overflow-wrap: anywhere;
+	font-family: monospace;
+	font-size: clamp(1.7rem, 4vw, 2.4rem);
+	letter-spacing: 0.18em;
+	white-space: pre-wrap;
+}
+
+.typeflow-character {
+	color: var(--color-main-text);
+}
+
+.typeflow-character.is-correct {
+	color: var(--color-success);
+}
+
+.typeflow-character.is-incorrect {
+	color: var(--color-error, #e9322d);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+.typeflow-character.is-current {
+	border-bottom: 2px solid var(--color-primary-element);
+	color: var(--color-main-text);
+}
+
+.typeflow-metronome {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 28px;
+	color: var(--color-main-text);
+}
+
+.typeflow-beat {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--color-primary-element);
+	opacity: 0.4;
+}
+
+.typeflow-beat.is-beat {
+	animation: typeflow-beat-pulse 160ms ease-out;
+}
+
+@keyframes typeflow-beat-pulse {
+	50% {
+		transform: scale(1.8);
+		opacity: 1;
+	}
+}
+
+.typeflow-score {
+	min-height: 1.5em;
+	font-weight: 600;
+}
+
+.typeflow-status {
+	min-height: 1.5em;
+	color: var(--color-main-text);
+}
+
+.typeflow-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px 24px;
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid var(--color-border);
+}
+
+.typeflow-tempo-control {
+	display: grid;
+	grid-template-columns: auto auto;
+	align-items: center;
+	gap: 6px 12px;
+	min-width: min(100%, 260px);
+}
+
+.typeflow-tempo-control output {
+	color: var(--color-main-text);
+	text-align: right;
+}
+
+.typeflow-tempo-control input {
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+.typeflow-sound-control {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.typeflow-settings {
+	box-sizing: border-box;
+	width: min(100% - 48px, 960px);
+	margin: 32px auto;
+	color: var(--color-main-text);
+}
+
+.typeflow-settings-fields {
+	display: flex;
+	align-items: end;
+	gap: 12px;
+}
+
+.typeflow-settings-fields label,
+.typeflow-layout-preview > label {
+	display: grid;
+	flex: 1;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.typeflow-settings-fields select,
+.typeflow-layout-preview input {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.typeflow-layout-preview {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--color-border);
+}
+
+.typeflow-layout-preview h3 {
+	margin: 0;
+}
+
+.typeflow-layout-name,
+.typeflow-layout-empty {
+	color: var(--color-main-text);
+}
+
+.typeflow-layout-preview .typeflow-keyboard {
+	margin: 12px 0 20px;
+}
+
+.typeflow-settings #typeflow-settings-status {
+	min-height: 1.5em;
+	margin-bottom: 0;
+	color: var(--color-main-text);
+}
+
+@media (max-width: 640px) {
+	.typeflow-page {
+		padding: 24px 16px 40px;
+	}
+
+	.typeflow-settings {
+		width: calc(100% - 32px);
+		margin: 16px auto;
+	}
+
+	.typeflow-settings-fields {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.typeflow-overview-heading,
+	.typeflow-lesson-card {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.typeflow-lesson-card button {
+		align-self: flex-start;
 	}
 
 	.typeflow-key-row {
-		gap: 3px;
-	}
-
-	.typeflow-key {
-		width: min(8vw, 36px);
-		height: 36px;
+		min-width: 780px;
 	}
 }
