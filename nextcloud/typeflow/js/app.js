@@ -399,6 +399,7 @@
 		setupScreen.hidden = false;
 		practiceScreen.hidden = true;
 		practiceContent.hidden = true;
+		keyboard.hidden = selectedLesson.kind === 'check';
 		practiceLines = TypeFlowLearningPath.flattenExercises(selectedLesson);
 		lineIndex = 0;
 		characterIndex = 0;

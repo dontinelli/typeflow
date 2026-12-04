@@ -16,6 +16,9 @@
 				const keyElement = document.createElement('span');
 				keyElement.className = 'typeflow-key';
 				keyElement.dataset.code = code;
+				if (key.finger) {
+					keyElement.dataset.finger = key.finger.replace(/^(left|right)-/, '');
+				}
 				keyElement.style.flexGrow = String(key.width || 1);
 				keyElement.setAttribute(
 					'aria-label',

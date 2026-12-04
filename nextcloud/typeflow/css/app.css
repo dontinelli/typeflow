@@ -211,6 +211,26 @@
 	font-family: inherit;
 }
 
+.typeflow-key[data-finger='pinky'] {
+	background: #f7d9dc;
+}
+
+.typeflow-key[data-finger='ring'] {
+	background: #f8e3cc;
+}
+
+.typeflow-key[data-finger='middle'] {
+	background: #f5efc7;
+}
+
+.typeflow-key[data-finger='index'] {
+	background: #dcebd8;
+}
+
+.typeflow-key[data-finger='thumb'] {
+	background: #dce9f5;
+}
+
 .typeflow-key-shift {
 	align-self: flex-end;
 	padding-right: 5px;
