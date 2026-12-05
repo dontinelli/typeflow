@@ -118,8 +118,35 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                         $checkpoint = is_array($lessonProgress['checkpoint'] ?? null)
                             ? $lessonProgress['checkpoint']
                             : null;
-                        $isCheck = ($lesson['kind'] ?? null) === 'check';
                         $locked = isset($lockedPhaseIds[$lesson['phase'] ?? '']);
+                        $checkpointIsValid = !$completed
+                            && $checkpoint !== null
+                            && is_int($checkpoint['nextBlockIndex'] ?? null)
+                            && $checkpoint['nextBlockIndex'] > 0
+                            && $checkpoint['nextBlockIndex'] < count($lesson['exercises'])
+                            && is_int($checkpoint['correctCount'] ?? null)
+                            && is_int($checkpoint['onBeatCount'] ?? null)
+                            && is_int($checkpoint['totalCharacters'] ?? null)
+                            && $checkpoint['totalCharacters'] > 0
+                            && $checkpoint['correctCount'] >= 0
+                            && $checkpoint['correctCount'] <= $checkpoint['totalCharacters']
+                            && $checkpoint['onBeatCount'] >= 0
+                            && $checkpoint['onBeatCount'] <= $checkpoint['totalCharacters'];
+                        $hasCheckpoint = $checkpointIsValid && !$locked;
+                        $checkpointProgress = $hasCheckpoint
+                            ? (int)round($checkpoint['nextBlockIndex'] / count($lesson['exercises']) * 100)
+                            : 0;
+                        $blockProgressText = $hasCheckpoint
+                            ? $checkpoint['nextBlockIndex'] . '/' . count($lesson['exercises']) . ' '
+                                . $l->t('blocks')
+                            : '';
+                        $checkpointAccuracy = $hasCheckpoint
+                            ? (int)round($checkpoint['correctCount'] / $checkpoint['totalCharacters'] * 100)
+                            : 0;
+                        $checkpointOnBeat = $hasCheckpoint
+                            ? (int)round($checkpoint['onBeatCount'] / $checkpoint['totalCharacters'] * 100)
+                            : 0;
+                        $isCheck = ($lesson['kind'] ?? null) === 'check';
                         $passed = is_array($lessonProgress) ? ($lessonProgress['passed'] ?? null) : null;
                         $phaseTitle = $phaseTitles[$lesson['phase'] ?? ''][$language]
                             ?? $phaseTitles[$lesson['phase'] ?? '']['en']
@@ -134,24 +161,24 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                                     <span class="typeflow-lesson-phase"><?php p($phaseTitle); ?></span>
                                 <?php } ?>
                                 <h3><?php p($l->t($lesson['title'][$language] ?? $lesson['title']['en'])); ?></h3>
-                                <p class="typeflow-lesson-state">
+                                <p class="typeflow-lesson-state"<?php if ($hasCheckpoint) { ?> hidden<?php } ?>>
                                     <?php
                                     if ($locked) {
                                         p($l->t('Locked'));
                                     } elseif ($isCheck && is_bool($passed)) {
                                         p($passed ? $l->t('Passed') : $l->t('Not passed'));
-                                    } elseif ($checkpoint !== null && !$completed) {
+                                    } elseif ($checkpointIsValid) {
                                         p($l->t('In progress'));
                                     } else {
                                         p($completed ? $l->t('Completed') : $l->t('Not started'));
                                     }
                                     ?>
                                 </p>
-                                <p class="typeflow-lesson-score">
+                                <p class="typeflow-lesson-score"<?php if ($hasCheckpoint) { ?> hidden<?php } ?>>
                                     <?php if ($completed) { ?>
                                         <?php p($l->t('Accuracy')); ?>: <?php p($lessonProgress['accuracy']); ?>%
                                         · <?php p($l->t('On beat')); ?>: <?php p($lessonProgress['onBeat']); ?>%
-                                    <?php } elseif ($checkpoint !== null && ($checkpoint['totalCharacters'] ?? 0) > 0) { ?>
+                                    <?php } elseif ($checkpointIsValid) { ?>
                                         <?php p($checkpoint['nextBlockIndex']); ?>/<?php p(count($lesson['exercises'])); ?>
                                         <?php p($l->t('blocks')); ?>
                                         · <?php p($l->t('Accuracy')); ?>:
@@ -160,6 +187,25 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                                         <?php p((int)round($checkpoint['onBeatCount'] / $checkpoint['totalCharacters'] * 100)); ?>%
                                     <?php } ?>
                                 </p>
+                                <div class="typeflow-lesson-progress-row"<?php if (!$hasCheckpoint) { ?> hidden<?php } ?>>
+                                    <span class="typeflow-lesson-progress-status"><?php p($l->t('In progress')); ?></span>
+                                    <div class="typeflow-lesson-progress" role="progressbar"
+                                        aria-label="<?php p($l->t('Block progress')); ?>"
+                                        aria-valuemin="0"
+                                        aria-valuemax="<?php p(count($lesson['exercises'])); ?>"
+                                        aria-valuenow="<?php p($hasCheckpoint ? $checkpoint['nextBlockIndex'] : 0); ?>"
+                                        aria-valuetext="<?php p($blockProgressText); ?>">
+                                        <span class="typeflow-lesson-progress-fill"
+                                            style="width: <?php p($checkpointProgress); ?>%;"></span>
+                                        <span class="typeflow-lesson-progress-text"><?php p($blockProgressText); ?></span>
+                                    </div>
+                                    <span class="typeflow-lesson-progress-accuracy">
+                                        <?php p($l->t('Accuracy')); ?>: <?php p($checkpointAccuracy); ?>%
+                                    </span>
+                                    <span class="typeflow-lesson-progress-on-beat">
+                                        <?php p($l->t('On beat')); ?>: <?php p($checkpointOnBeat); ?>%
+                                    </span>
+                                </div>
                             </div>
                             <button type="button" class="typeflow-start-lesson" data-lesson-id="<?php p($lesson['id']); ?>"
                                 <?php if ($locked) { ?>disabled<?php } ?>>

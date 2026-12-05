@@ -265,29 +265,55 @@
 		const lesson = learningPath.lessons.find((item) => item.id === lessonId);
 		const state = card.querySelector('.typeflow-lesson-state');
 		const scoreElement = card.querySelector('.typeflow-lesson-score');
+		const progressRow = card.querySelector('.typeflow-lesson-progress-row');
+		const progressStatus = card.querySelector('.typeflow-lesson-progress-status');
+		const progressBar = card.querySelector('.typeflow-lesson-progress');
+		const progressFill = card.querySelector('.typeflow-lesson-progress-fill');
+		const progressText = card.querySelector('.typeflow-lesson-progress-text');
+		const progressAccuracy = card.querySelector('.typeflow-lesson-progress-accuracy');
+		const progressOnBeat = card.querySelector('.typeflow-lesson-progress-on-beat');
 		if (!lesson) {
 			return;
 		}
+		const showProgress = (checkpoint) => {
+			const accuracy = Math.round(checkpoint.correctCount / checkpoint.totalCharacters * 100);
+			const onBeat = Math.round(checkpoint.onBeatCount / checkpoint.totalCharacters * 100);
+			const text = `${checkpoint.nextBlockIndex}/${lesson.exercises.length} ${app.dataset.labelBlocks}`;
+			progressBar.setAttribute('aria-valuemax', String(lesson.exercises.length));
+			progressBar.setAttribute('aria-valuenow', String(checkpoint.nextBlockIndex));
+			progressBar.setAttribute('aria-valuetext', text);
+			progressFill.style.width = `${Math.round(checkpoint.nextBlockIndex / lesson.exercises.length * 100)}%`;
+			progressText.textContent = text;
+			progressStatus.textContent = app.dataset.labelInProgress;
+			progressAccuracy.textContent = `${app.dataset.labelAccuracy}: ${accuracy}%`;
+			progressOnBeat.textContent = `${app.dataset.labelOnBeat}: ${onBeat}%`;
+			progressRow.hidden = false;
+			state.hidden = true;
+			scoreElement.hidden = true;
+		};
+		const hideProgress = () => {
+			progressRow.hidden = true;
+			state.hidden = false;
+			scoreElement.hidden = false;
+		};
 		if (locked) {
+			hideProgress();
 			state.textContent = app.dataset.labelLocked;
 		} else if (lesson.kind === 'check' && typeof result?.passed === 'boolean') {
+			hideProgress();
 			state.textContent = result.passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
 			scoreElement.textContent = result.completed
 				? `${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`
 				: '';
 		} else if (result?.completed) {
+			hideProgress();
 			state.textContent = app.dataset.labelCompleted;
 			scoreElement.textContent =
 				`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
 		} else if (TypeFlowLearningPath.isValidCheckpoint(result?.checkpoint, lesson.exercises.length)) {
-			const checkpoint = result.checkpoint;
-			const accuracy = Math.round(checkpoint.correctCount / checkpoint.totalCharacters * 100);
-			const onBeat = Math.round(checkpoint.onBeatCount / checkpoint.totalCharacters * 100);
-			state.textContent = app.dataset.labelInProgress;
-			scoreElement.textContent =
-				`${checkpoint.nextBlockIndex}/${lesson.exercises.length} ${app.dataset.labelBlocks} · `
-				+ `${app.dataset.labelAccuracy}: ${accuracy}% · ${app.dataset.labelOnBeat}: ${onBeat}%`;
+			showProgress(result.checkpoint);
 		} else {
+			hideProgress();
 			state.textContent = app.dataset.labelNotStarted;
 			scoreElement.textContent = '';
 		}
