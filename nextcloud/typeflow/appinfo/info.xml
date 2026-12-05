@@ -28,6 +28,7 @@
       <name>TypeFlow</name>
       <route>typeflow.page.index</route>
       <order>0</order>
+      <icon>app.svg</icon>
     </navigation>
   </navigations>
 </info>
