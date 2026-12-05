@@ -27,7 +27,8 @@
 	const setupStatus = document.getElementById('typeflow-setup-status');
 	const checkCriteria = document.getElementById('typeflow-check-criteria');
 	const setupTitle = document.getElementById('typeflow-setup-title');
-	const setupDescription = setupScreen.querySelector(':scope > p');
+	const setupDescription = document.getElementById('typeflow-setup-description');
+	const setupSettingsTitle = document.getElementById('typeflow-settings-title');
 	const resumeOptions = document.getElementById('typeflow-resume-options');
 	const metronomeControls = document.getElementById('typeflow-metronome-controls');
 	const lessonTitle = document.getElementById('typeflow-lesson-title');
@@ -69,6 +70,7 @@
 	let resumeCheckpoint = null;
 	let isBlockPause = false;
 	let blockResultStartIndex = 0;
+	let adaptiveSession = null;
 
 	function translated(value) {
 		return value[language] || value.en;
@@ -152,7 +154,7 @@
 			.replace('%1$s', String(lessonIndex + 1))
 			.replace('%2$s', String(learningPath.lessons.length))
 			.replace('%3$s', String(lineIndex + 1))
-			.replace('%4$s', String(practiceLines.length));
+			.replace('%4$s', String(adaptiveSession?.lineCount || practiceLines.length));
 		lessonTitle.textContent = translated(selectedLesson.title);
 		const exerciseTypeLabels = {
 			new: app.dataset.labelExerciseNew,
@@ -160,6 +162,9 @@
 			mix: app.dataset.labelExerciseMix,
 			words: app.dataset.labelExerciseWords,
 			sentences: app.dataset.labelExerciseSentences,
+			numbers: app.dataset.labelExerciseNumbers,
+			ngrams: app.dataset.labelExerciseNgrams,
+			text: app.dataset.labelExerciseText,
 			test: app.dataset.labelExerciseTest,
 		};
 		exerciseType.textContent = exerciseTypeLabels[currentLine?.type] || '';
@@ -310,7 +315,7 @@
 			state.textContent = app.dataset.labelCompleted;
 			scoreElement.textContent =
 				`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
-		} else if (TypeFlowLearningPath.isValidCheckpoint(result?.checkpoint, lesson.exercises.length)) {
+		} else if (TypeFlowLearningPath.isValidCheckpoint(result?.checkpoint, lesson.exercises?.length || 0)) {
 			showProgress(result.checkpoint);
 		} else {
 			hideProgress();
@@ -577,7 +582,12 @@
 		practiceScreen.hidden = true;
 		practiceContent.hidden = true;
 		keyboard.hidden = selectedLesson.kind === 'check';
-		practiceLines = TypeFlowLearningPath.flattenExercises(selectedLesson);
+		adaptiveSession = selectedLesson.kind === 'adaptive'
+			? TypeFlowLearningPath.createAdaptiveSession(selectedLesson.adaptive)
+			: null;
+		practiceLines = adaptiveSession
+			? [TypeFlowLearningPath.selectAdaptiveLine(adaptiveSession)]
+			: TypeFlowLearningPath.flattenExercises(selectedLesson);
 		lineIndex = 0;
 		characterIndex = 0;
 		typedCharacters = [];
@@ -590,7 +600,7 @@
 			? null
 			: lessonProgress[selectedLesson.id]?.checkpoint || null;
 		if (resumeCheckpoint
-			&& !TypeFlowLearningPath.isValidCheckpoint(resumeCheckpoint, selectedLesson.exercises.length)) {
+			&& !TypeFlowLearningPath.isValidCheckpoint(resumeCheckpoint, selectedLesson.exercises?.length || 0)) {
 			console.error('Stored TypeFlow lesson checkpoint is invalid.', selectedLesson.id);
 			resumeCheckpoint = null;
 		}
@@ -599,9 +609,7 @@
 		tempoControl.value = String(bpm);
 		tempoValue.value = `${bpm} BPM`;
 		setupStatus.textContent = '';
-		setupTitle.textContent = selectedLesson.kind === 'check'
-			? app.dataset.labelExerciseTest
-			: app.dataset.labelPracticeSettings;
+		setupTitle.textContent = translated(selectedLesson.title);
 		checkCriteria.hidden = selectedLesson.kind !== 'check';
 		checkCriteria.textContent = selectedLesson.kind === 'check'
 			? app.dataset.messageCheckCriteria
@@ -611,6 +619,7 @@
 		lessonIntro.textContent = selectedLesson.intro ? translated(selectedLesson.intro) : '';
 		lessonIntro.hidden = !selectedLesson.intro;
 		setupDescription.hidden = selectedLesson.kind === 'check';
+		setupSettingsTitle.hidden = selectedLesson.kind === 'check';
 		metronomeControls.hidden = selectedLesson.kind === 'check';
 		resumeOptions.hidden = !resumeCheckpoint;
 		if (resumeCheckpoint) {
@@ -814,6 +823,9 @@
 				timingTolerance,
 			);
 		const correct = TypeFlowKeyMatching.matches(event, expectedCharacter, expectedKey.code);
+		if (!correct && adaptiveSession) {
+			TypeFlowLearningPath.recordAdaptiveMistake(adaptiveSession, expectedCharacter);
+		}
 		typedCharacters.push({ character: event.key, correct });
 		sessionResults.push({ correct, onBeat });
 		lessonKeyCount += 1;
@@ -822,7 +834,12 @@
 		renderResults();
 
 		if (characterIndex >= Array.from(currentExercise()).length) {
-			if (lineIndex === practiceLines.length - 1) {
+			if (adaptiveSession && adaptiveSession.generatedCount < adaptiveSession.lineCount) {
+				lineIndex += 1;
+				characterIndex = 0;
+				typedCharacters = [];
+				practiceLines.push(TypeFlowLearningPath.selectAdaptiveLine(adaptiveSession));
+			} else if (lineIndex === practiceLines.length - 1) {
 				renderExercise();
 				finishLesson();
 				return;

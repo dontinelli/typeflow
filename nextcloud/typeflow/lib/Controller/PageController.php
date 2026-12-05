@@ -72,6 +72,7 @@ class PageController extends Controller
                     ['section' => 'typeflow'],
                 ),
             ],
+            TemplateResponse::RENDER_AS_USER,
         );
     }
 }

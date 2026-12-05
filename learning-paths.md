@@ -79,7 +79,7 @@ translation keys requires extending that validation.
 
 ## Lesson kinds and exercise types
 
-Lessons use one of three `kind` values:
+Lessons use one of five `kind` values:
 
 - `lesson`: introduces one or more keys in `newKeys`.
 - `review`: revisits keys already introduced in the current phase and earlier
@@ -87,6 +87,12 @@ Lessons use one of three `kind` values:
 - `check`: evaluates a phase. It has no new keys and contains one `test`
   exercise. A check defines `pass.minAccuracy` and `pass.minOnBeat` as values
   between 0 and 1.
+- `practice`: provides standalone practice content without introducing new
+  keys.
+- `adaptive`: generates a configured number of lines from a pool of words,
+  sentences, and/or numbers. Lines containing characters missed earlier in the current
+  adaptive session are selected more often; mistakes are not retained between
+  sessions.
 
 Exercises contain a `type` and a list of `lines`. Each line is a separate
 typing prompt. Supported types are:
@@ -98,7 +104,28 @@ typing prompt. Supported types are:
 | `mix` | Build fluency by combining new and familiar keys. | None. |
 | `words` | Practise language-specific vocabulary. | None. |
 | `sentences` | Practise connected text. | None. |
+| `ngrams` | Practise character groups such as bigrams or trigrams. | None. |
+| `text` | Practise supplied text passages. | None. |
 | `test` | Assess a learner in a check. | None. |
+
+Adaptive lessons have an `adaptive` object instead of `exercises`. It contains
+`lines`, a positive number of prompts to generate, and a `pool` containing
+optional `words`, `sentences`, and `numbers` arrays:
+
+```json
+{
+  "kind": "adaptive",
+  "newKeys": [],
+  "adaptive": {
+    "lines": 8,
+    "pool": {
+      "words": ["word", "another"],
+      "sentences": ["A sample sentence."],
+      "numbers": ["123.45"]
+    }
+  }
+}
+```
 
 Supported `sequence.pattern` values are `left-to-right`, `right-to-left`,
 `alternating-hands`, `outside-in`, `inside-out`, `doubles`, and `mirror`.

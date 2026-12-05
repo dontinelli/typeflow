@@ -26,12 +26,15 @@ foreach ($packages as $package) {
 
     $lessonIds = array_column($package['learningPath']['lessons'], 'id');
     if ($package['layout']['id'] === 'de-CH') {
-        if (count($lessonIds) !== 23 || $lessonIds[0] !== 'home-f-j' || end($lessonIds) !== 'bottom-check') {
+        if (count($lessonIds) !== 70 || $lessonIds[0] !== 'home-f-j' || end($lessonIds) !== 'flow-final') {
             throw new RuntimeException('The de-CH lessons are not loaded in manifest order.');
         }
         if ($package['schemaVersion'] !== 1
-            || $package['learningPath']['version'] !== 1
-            || array_column($package['learningPath']['phases'], 'id') !== ['home-row', 'top-row', 'bottom-row']) {
+            || $package['learningPath']['version'] !== 4
+            || array_column($package['learningPath']['phases'], 'id') !== [
+                'home-row', 'top-row', 'bottom-row', 'shift', 'punctuation',
+                'numbers', 'symbols', 'altgr', 'flow',
+            ]) {
             throw new RuntimeException('The de-CH version or phases are invalid.');
         }
 
@@ -39,9 +42,50 @@ foreach ($packages as $package) {
             $package['learningPath']['lessons'],
             static fn (array $lesson): bool => ($lesson['kind'] ?? null) === 'check',
         ));
-        if (array_column($checks, 'id') !== ['home-check', 'top-check', 'bottom-check']
-            || array_column(array_column($checks, 'pass'), 'minOnBeat') !== [0.95, 0.95, 0.95]) {
+        if (array_column($checks, 'id') !== [
+            'home-check', 'top-check', 'bottom-check', 'shift-check', 'punct-check',
+            'num-check', 'symbols-check', 'altgr-check', 'flow-final',
+        ]) {
             throw new RuntimeException('The de-CH learning check criteria are invalid.');
+        }
+        foreach ($checks as $check) {
+            foreach (['minAccuracy', 'minOnBeat'] as $criterion) {
+                if (!isset($check['pass'][$criterion])
+                    || $check['pass'][$criterion] < 0
+                    || $check['pass'][$criterion] > 1) {
+                    throw new RuntimeException('A de-CH learning check has invalid criteria.');
+                }
+            }
+        }
+
+        $shiftLesson = $package['learningPath']['lessons'][array_search('shift-hjkl', $lessonIds, true)];
+        if (!in_array('ShiftLeft', $shiftLesson['newKeys'], true)
+            || !in_array('Shift+KeyH', $shiftLesson['newKeys'], true)) {
+            throw new RuntimeException('Shift key combinations are not loaded.');
+        }
+        $exerciseTypes = [];
+        $hasPractice = false;
+        $adaptiveLesson = null;
+        foreach ($package['learningPath']['lessons'] as $lesson) {
+            if (($lesson['kind'] ?? null) === 'practice') {
+                $hasPractice = true;
+            }
+            if (($lesson['kind'] ?? null) === 'adaptive') {
+                $adaptiveLesson = $lesson;
+            }
+            foreach ($lesson['exercises'] ?? [] as $exercise) {
+                $exerciseTypes[] = $exercise['type'] ?? null;
+            }
+        }
+        if (!$hasPractice
+            || !in_array('ngrams', $exerciseTypes, true)
+            || !in_array('text', $exerciseTypes, true)
+            || $adaptiveLesson === null
+            || $adaptiveLesson['adaptive']['lines'] < 1
+            || empty($adaptiveLesson['adaptive']['pool']['words'])
+            || empty($adaptiveLesson['adaptive']['pool']['sentences'])
+            || empty($adaptiveLesson['adaptive']['pool']['numbers'])) {
+            throw new RuntimeException('The de-CH practice formats are not loaded.');
         }
     } else {
         if ($lessonIds !== ['home-row-foundations', 'home-row-patterns']) {

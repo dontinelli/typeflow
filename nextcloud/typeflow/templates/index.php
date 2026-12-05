@@ -76,8 +76,10 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
         data-label-exercise-mix="<?php p($l->t('Mixed practice')); ?>"
         data-label-exercise-words="<?php p($l->t('Words')); ?>"
         data-label-exercise-sentences="<?php p($l->t('Sentences')); ?>"
+        data-label-exercise-numbers="<?php p($l->t('Numbers')); ?>"
+        data-label-exercise-ngrams="<?php p($l->t('N-grams')); ?>"
+        data-label-exercise-text="<?php p($l->t('Text')); ?>"
         data-label-exercise-test="<?php p($l->t('Learning check')); ?>"
-        data-label-practice-settings="<?php p($l->t('Practice settings')); ?>"
         data-label-continue="<?php p($l->t('Continue')); ?>"
         data-label-block-complete="<?php p($l->t('Block %1$s of %2$s complete.', ['%1$s', '%2$s'])); ?>"
         data-label-this-block="<?php p($l->t('This block')); ?>"
@@ -104,9 +106,9 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                 <div class="typeflow-overview-heading">
                     <div>
                         <h2 id="typeflow-overview-title"><?php p($l->t('Your lessons')); ?></h2>
-                        <p><?php p($layoutLabel); ?> · <?php p($l->t($learningPath['title'][$language] ?? $learningPath['title']['en'])); ?></p>
+                        <p><?php p($layoutLabel); ?> · <?php p($learningPath['title'][$language] ?? $learningPath['title']['en']); ?></p>
                     </div>
-                    <a href="<?php p($_['settingsUrl']); ?>">
+                    <a class="button" href="<?php p($_['settingsUrl']); ?>">
                         <?php p($l->t('Change keyboard layout')); ?>
                     </a>
                 </div>
@@ -115,6 +117,7 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                         <?php
                         $lessonProgress = $progress[$lesson['id']] ?? null;
                         $completed = is_array($lessonProgress) && ($lessonProgress['completed'] ?? false);
+                        $exerciseCount = count($lesson['exercises'] ?? []);
                         $checkpoint = is_array($lessonProgress['checkpoint'] ?? null)
                             ? $lessonProgress['checkpoint']
                             : null;
@@ -123,7 +126,7 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                             && $checkpoint !== null
                             && is_int($checkpoint['nextBlockIndex'] ?? null)
                             && $checkpoint['nextBlockIndex'] > 0
-                            && $checkpoint['nextBlockIndex'] < count($lesson['exercises'])
+                            && $checkpoint['nextBlockIndex'] < $exerciseCount
                             && is_int($checkpoint['correctCount'] ?? null)
                             && is_int($checkpoint['onBeatCount'] ?? null)
                             && is_int($checkpoint['totalCharacters'] ?? null)
@@ -134,10 +137,10 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                             && $checkpoint['onBeatCount'] <= $checkpoint['totalCharacters'];
                         $hasCheckpoint = $checkpointIsValid && !$locked;
                         $checkpointProgress = $hasCheckpoint
-                            ? (int)round($checkpoint['nextBlockIndex'] / count($lesson['exercises']) * 100)
+                            ? (int)round($checkpoint['nextBlockIndex'] / $exerciseCount * 100)
                             : 0;
                         $blockProgressText = $hasCheckpoint
-                            ? $checkpoint['nextBlockIndex'] . '/' . count($lesson['exercises']) . ' '
+                            ? $checkpoint['nextBlockIndex'] . '/' . $exerciseCount . ' '
                                 . $l->t('blocks')
                             : '';
                         $checkpointAccuracy = $hasCheckpoint
@@ -160,7 +163,7 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                                 <?php if ($phaseTitle !== null) { ?>
                                     <span class="typeflow-lesson-phase"><?php p($phaseTitle); ?></span>
                                 <?php } ?>
-                                <h3><?php p($l->t($lesson['title'][$language] ?? $lesson['title']['en'])); ?></h3>
+                                <h3><?php p($lesson['title'][$language] ?? $lesson['title']['en']); ?></h3>
                                 <p class="typeflow-lesson-state"<?php if ($hasCheckpoint) { ?> hidden<?php } ?>>
                                     <?php
                                     if ($locked) {
@@ -179,7 +182,7 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                                         <?php p($l->t('Accuracy')); ?>: <?php p($lessonProgress['accuracy']); ?>%
                                         · <?php p($l->t('On beat')); ?>: <?php p($lessonProgress['onBeat']); ?>%
                                     <?php } elseif ($checkpointIsValid) { ?>
-                                        <?php p($checkpoint['nextBlockIndex']); ?>/<?php p(count($lesson['exercises'])); ?>
+                                        <?php p($checkpoint['nextBlockIndex']); ?>/<?php p($exerciseCount); ?>
                                         <?php p($l->t('blocks')); ?>
                                         · <?php p($l->t('Accuracy')); ?>:
                                         <?php p((int)round($checkpoint['correctCount'] / $checkpoint['totalCharacters'] * 100)); ?>%
@@ -192,7 +195,7 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                                     <div class="typeflow-lesson-progress" role="progressbar"
                                         aria-label="<?php p($l->t('Block progress')); ?>"
                                         aria-valuemin="0"
-                                        aria-valuemax="<?php p(count($lesson['exercises'])); ?>"
+                                        aria-valuemax="<?php p($exerciseCount); ?>"
                                         aria-valuenow="<?php p($hasCheckpoint ? $checkpoint['nextBlockIndex'] : 0); ?>"
                                         aria-valuetext="<?php p($blockProgressText); ?>">
                                         <span class="typeflow-lesson-progress-fill"
@@ -221,36 +224,43 @@ $phaseTitles = array_column($learningPath['phases'] ?? [], 'title', 'id');
                 <button id="typeflow-setup-back" type="button" class="typeflow-back-button">
                     <?php p($l->t('Back to lessons')); ?>
                 </button>
-                <h2 id="typeflow-setup-title"><?php p($l->t('Practice settings')); ?></h2>
-                <p><?php p($l->t('Adjust the tempo and start the practice.')); ?></p>
-                <p id="typeflow-lesson-intro" class="typeflow-lesson-intro" hidden></p>
-                <p id="typeflow-check-criteria" hidden></p>
-                <fieldset id="typeflow-resume-options" class="typeflow-resume-options" hidden>
-                    <legend><?php p($l->t('Saved progress found')); ?></legend>
-                    <label>
-                        <input type="radio" name="typeflow-resume-choice" value="resume" checked>
-                        <?php p($l->t('Continue from the last stop')); ?>
-                    </label>
-                    <label>
-                        <input type="radio" name="typeflow-resume-choice" value="restart">
-                        <?php p($l->t('Start this lesson over')); ?>
-                    </label>
-                </fieldset>
-                <p id="typeflow-setup-status" role="status" aria-live="polite"></p>
-                <div id="typeflow-metronome-controls" class="typeflow-controls">
-                    <div class="typeflow-tempo-control">
-                        <label for="typeflow-tempo"><?php p($l->t('Tempo')); ?></label>
-                        <output id="typeflow-tempo-value" for="typeflow-tempo">60 BPM</output>
-                        <input id="typeflow-tempo" type="range" min="40" max="120" step="5" value="60">
-                    </div>
-                    <label class="typeflow-sound-control" for="typeflow-sound">
-                        <input id="typeflow-sound" type="checkbox" checked>
-                        <?php p($l->t('Metronome sound')); ?>
-                    </label>
+                <div class="typeflow-setup-info">
+                    <h2 id="typeflow-setup-title"></h2>
+                    <p id="typeflow-lesson-intro" class="typeflow-lesson-intro" hidden></p>
+                    <p id="typeflow-check-criteria" hidden></p>
                 </div>
-                <button id="typeflow-confirm-start" type="button" class="primary">
-                    <?php p($l->t('Confirm and start')); ?>
-                </button>
+                <div class="typeflow-setup-options">
+                    <h3 id="typeflow-settings-title"><?php p($l->t('Practice settings')); ?></h3>
+                    <p id="typeflow-setup-description">
+                        <?php p($l->t('Adjust the tempo and start the practice.')); ?>
+                    </p>
+                    <fieldset id="typeflow-resume-options" class="typeflow-resume-options" hidden>
+                        <legend><?php p($l->t('Saved progress found')); ?></legend>
+                        <label>
+                            <input type="radio" name="typeflow-resume-choice" value="resume" checked>
+                            <?php p($l->t('Continue from the last stop')); ?>
+                        </label>
+                        <label>
+                            <input type="radio" name="typeflow-resume-choice" value="restart">
+                            <?php p($l->t('Start this lesson over')); ?>
+                        </label>
+                    </fieldset>
+                    <p id="typeflow-setup-status" role="status" aria-live="polite"></p>
+                    <div id="typeflow-metronome-controls" class="typeflow-controls">
+                        <div class="typeflow-tempo-control">
+                            <label for="typeflow-tempo"><?php p($l->t('Tempo')); ?></label>
+                            <output id="typeflow-tempo-value" for="typeflow-tempo">60 BPM</output>
+                            <input id="typeflow-tempo" type="range" min="40" max="120" step="5" value="60">
+                        </div>
+                        <label class="typeflow-sound-control" for="typeflow-sound">
+                            <input id="typeflow-sound" type="checkbox" checked>
+                            <?php p($l->t('Metronome sound')); ?>
+                        </label>
+                    </div>
+                    <button id="typeflow-confirm-start" type="button" class="primary">
+                        <?php p($l->t('Confirm and start')); ?>
+                    </button>
+                </div>
             </section>
 
             <section id="typeflow-practice" class="typeflow-card typeflow-practice-screen" hidden

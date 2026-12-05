@@ -3,6 +3,9 @@
 const assert = require('node:assert/strict');
 const {
 	flattenExercises,
+	createAdaptiveSession,
+	selectAdaptiveLine,
+	recordAdaptiveMistake,
 	findLineForBlock,
 	isValidCheckpoint,
 	restoreSessionResults,
@@ -35,6 +38,23 @@ assert.deepEqual(
 		{ text: 'jklö', type: 'practice', blockIndex: 1 },
 	],
 );
+const adaptiveSession = createAdaptiveSession({
+	lines: 3,
+	pool: { words: ['ab', 'cd'], sentences: [] },
+}, () => 0.5);
+assert.equal(selectAdaptiveLine(adaptiveSession).text, 'cd');
+recordAdaptiveMistake(adaptiveSession, 'a');
+assert.equal(selectAdaptiveLine(adaptiveSession).text, 'ab');
+assert.equal(adaptiveSession.generatedCount, 2);
+const numberSession = createAdaptiveSession({
+	lines: 1,
+	pool: { words: [], sentences: [], numbers: ['123'] },
+}, () => 0);
+assert.deepEqual(selectAdaptiveLine(numberSession), {
+	text: '123',
+	type: 'numbers',
+	blockIndex: 0,
+});
 const lines = flattenExercises({
 	exercises: [
 		{ type: 'new', lines: ['ffff', 'jjjj'] },
