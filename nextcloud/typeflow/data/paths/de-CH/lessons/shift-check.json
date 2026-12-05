@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-check",
+  "phase": "shift",
+  "kind": "check",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Capital letters check", "de": "Lernkontrolle Grossbuchstaben"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "Nord-Süd Index Bar Hexen Nebel Tram Mail Fall Flug Versuch",
+        "Übersicht Ziegel Quelle Flak Wolke Mittag Licht Zehe Puppe Chor",
+        "Yoga Kalk Typ Finger Examen Stift Ich-Form Poulet Gier Kaffee",
+        "Das Wasser ist kalt. Es regnet. Zuerst lernen wir die Grundreihe.",
+        "Ich bin hier. Die Sonne scheint. Anna und Peter wohnen in Basel.",
+        "Ich lese, du schreibst. Möchtest du einen Kaffee"
+      ]
+    }
+  ]
+}

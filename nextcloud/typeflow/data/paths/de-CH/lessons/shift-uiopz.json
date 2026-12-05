@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-uiopz",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital U, I, O, P, Z", "de": "Shift: Grossbuchstaben U, I, O, P, Z"},
+  "newKeys": ["Shift+KeyU", "Shift+KeyI", "Shift+KeyO", "Shift+KeyP", "Shift+KeyY"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyY"],
+      "lines": ["Zzzz Zzzzz Zzzzzz Zzzzz Zzzz Zzzzz Zzzzzz Zzzzz Zzzz Zzzzz Zzzzzz"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyU"],
+      "lines": ["Uuuu Uuuuu Uuuuuu Uuuuu Uuuu Uuuuu Uuuuuu Uuuuu Uuuu Uuuuu Uuuuuu"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyI"],
+      "lines": ["Iiii Iiiii Iiiiii Iiiii Iiii Iiiii Iiiiii Iiiii Iiii Iiiii Iiiiii"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyO"],
+      "lines": ["Oooo Ooooo Oooooo Ooooo Oooo Ooooo Oooooo Ooooo Oooo Ooooo Oooooo"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyP"],
+      "lines": ["Pppp Ppppp Pppppp Ppppp Pppp Ppppp Pppppp Ppppp Pppp Ppppp Pppppp"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyY", "Shift+KeyU", "Shift+KeyI", "Shift+KeyO", "Shift+KeyP"],
+      "lines": [
+        "Zzzz Uuuuu Iiiiii Ooooo Pppp Zzzzz Uuuuuu Iiiii Oooo Ppppp Zzzzzz",
+        "Ppppp Oooooo Iiiii Uuuu Zzzzz Pppppp Ooooo Iiii Uuuuu Zzzzzz"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Zuiop Zuio Zuiopz Zuiopzui Zuio Zuiop Zuiopz Zuiopzui Zuiopz Zuio",
+        "Zuiopzui Zuiop Zuiopz Zuiop Zuiopzui Zuio Zuiopzui Zuiopz Zuiop"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Poiu Poiuzp Poiuz Poiuzpoi Poiuz Poiuzpoi Poiuzp Poiu Poiuz",
+        "Poiuzpoi Poiu Poiuzp Poiu Poiuz Poiuzpoi Poiuzp Poiuz Poiuzpoi"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Zpuoi Zpuo Zpuoizpu Zpuoiz Zpuoizpu Zpuo Zpuoi Zpuoiz Zpuoi",
+        "Zpuoiz Zpuoizpu Zpuo Zpuoi Zpuoizpu Zpuoiz Zpuo Zpuoiz Zpuoi"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Ioup Ioupz Ioupziou Ioupzi Ioupziou Ioupz Ioup Ioupzi Ioupziou",
+        "Ioup Ioupz Ioupzi Ioupz Ioupziou Ioup Ioupzi Ioupz Ioupziou"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Iowuhc Ugüöah Oöknrn Püstpn Uunxsl Iswäk Pcgfr Ugwxga Ipäu Oiclöm",
+        "Pzoapj Pudf Oioüg Oylwku Ioüüzi Zpzbfö Zrojg Iepg Uöazf Unzrt",
+        "Protiu Puslvi Ordo Izaa Oiüu Zllcle Ppäuku Ietze Zvkü Otup Opzzy",
+        "Uioitl Utnh Opzlnr Issmf Opägri Przöy Züfw Oaöslu Zuvü Opzy Ozopg"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Preis Pferd Zucker Puppe Insel Pause Idee Paar Pult Obst",
+        "Unterricht Pferde Index Platz Ordner Zimmer Ostern Park Oma",
+        "Zvieri Ort Ofen Zehe Party Ohr Pfeil Pilz Igel Ziegel Praxis Ufer",
+        "Papier Zeit Plan Problem Zeile Znüni Zürich Zug Zylinder Uhr Zahl"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "wir fahren mit dem Zug. Ich gehe nach Hause.",
+        "Ich trinke gern einen Kaffee am morgen. achtung, der Zug fährt ab",
+        "Im sommer ist es warm. er liest die Zeitung. Ich lese ein buch."
+      ]
+    }
+  ]
+}

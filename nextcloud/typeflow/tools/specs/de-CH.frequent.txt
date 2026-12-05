@@ -1,0 +1,18 @@
+# Häufige Wörter in grober Reihenfolge (Funktionswörter zuerst, dann Inhaltswörter).
+# In korrekter Gross-/Kleinschreibung. Wird für die Lektionen der Phase G in Teilstücken verwendet.
+der die und in den von zu das mit sich des auf für ist im dem nicht ein eine als auch es an
+werden aus er hat dass sie nach wird bei einer um am sind noch wie einem über einen so zum war
+haben nur oder aber vor zur bis mehr durch man sein wurde sei hatte kann gegen vom können schon
+wenn habe seine ihre dann unter wir soll ich eines zwei diese dieser wieder keine seiner worden
+will zwischen immer was gibt ab alle ihr ihm ihn sehr jetzt heute wo wer wann warum weil
+obwohl damit dabei dafür dagegen davon dazu danach darum deshalb trotzdem zuerst später früher
+bald oft nie manchmal gestern morgen sofort gerade bereits schliesslich eigentlich vielleicht
+natürlich besonders wirklich ganz etwa fast sogar leider gern bitte danke ja nein
+Jahr Zeit Mensch Land Tag Frau Mann Kind Welt Leben Stadt Haus Hand Arbeit Schule Woche Mal Teil
+Frage Geld Schweiz Name Antwort Beispiel Problem Lösung Grund Ende Anfang Seite Wort Satz Zahl
+Platz Ort Weg Mitte Raum Zimmer Bild Buch Brief Kopf Auge Herz Wasser Brot Milch Kaffee Tisch
+Stuhl Tür Fenster Auto Zug Bahn Strasse Brücke Berg See Wald Garten Baum Blume Sonne Wetter Regen
+Schnee Wind gut neu gross alt lang klein hoch viel viele andere erste letzte eigene ganze gleich
+gehen kommen machen sehen geben nehmen finden denken sagen wissen stehen liegen bleiben zeigen
+halten bringen führen spielen lernen arbeiten leben brauchen heissen fragen laufen fahren essen
+trinken schreiben lesen hören sprechen verstehen während könnte müssen wäre

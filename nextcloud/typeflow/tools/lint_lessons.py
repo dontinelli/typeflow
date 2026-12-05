@@ -16,14 +16,36 @@ from pathlib import Path
 
 LINE_WIDTH = 65
 MIN_GROUP = 4
-KINDS = {"lesson", "review", "check"}
-TYPES = {"new", "sequence", "mix", "words", "sentences", "test"}
+KINDS = {"lesson", "review", "check", "practice", "adaptive"}
+TYPES = {"new", "sequence", "mix", "words", "sentences", "test", "ngrams", "text"}
 PATTERNS = {"left-to-right", "right-to-left", "alternating-hands", "outside-in",
             "inside-out", "doubles", "mirror"}
 
 
 def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def resolve(keys: dict, token: str):
+    """Gibt (Taste, Ebene, Zeichen) zurück oder wirft ValueError. Zeichen ist None bei Modifier-Tasten."""
+    if "+" in token:
+        layer_name, code = token.split("+", 1)
+        layer = {"shift": "shift", "caps": "caps", "altgr": "altgr"}.get(layer_name.lower())
+        if layer is None:
+            raise ValueError(f"unbekannte Ebene in '{token}'")
+    else:
+        code, layer = token, "base"
+    key = keys.get(code)
+    if key is None:
+        raise ValueError(f"unbekannte Taste '{token}'")
+    ch = key.get(layer)
+    if ch is None:
+        if layer == "base" and key.get("modifier"):
+            return key, layer, None
+        raise ValueError(f"'{token}' hat kein Zeichen auf der Ebene '{layer}'")
+    if layer in key.get("dead", []):
+        raise ValueError(f"'{token}' ist eine Tottaste")
+    return key, layer, ch
 
 
 def main() -> int:
@@ -85,28 +107,49 @@ def main() -> int:
                 err(f"{where}: title.{lang} fehlt")
 
         new_codes = L.get("newKeys", [])
+        new_chars: set[str] = set()
         for code in new_codes:
-            if code not in keys or "base" not in keys[code]:
-                err(f"{where}: newKeys enthält unbekannte oder zeichenlose Taste '{code}'")
+            try:
+                key, layer, ch = resolve(keys, code)
+            except ValueError as e:
+                err(f"{where}: newKeys: {e}")
                 continue
             if code in introduced:
                 err(f"{where}: Taste '{code}' wurde schon eingeführt")
             introduced.add(code)
-            allowed.add(keys[code]["base"])
-        new_chars = {keys[c]["base"] for c in new_codes if c in keys and "base" in keys[c]} - {" "}
+            if ch is not None:
+                allowed.add(ch)
+                if ch != " ":
+                    new_chars.add(ch)
+        if kind == "lesson" and not new_chars:
+            err(f"{where}: Lektion ohne neue Zeichen")
 
         if kind == "lesson" and not new_codes:
             err(f"{where}: Lektion ohne neue Tasten")
-        if kind in ("review", "check") and new_codes:
+        if kind in ("review", "check", "practice", "adaptive") and new_codes:
             err(f"{where}: {kind} darf keine neuen Tasten haben")
         if kind == "check":
             p = L.get("pass", {})
-            if not (0 < p.get("minAccuracy", 0) <= 1) or not (0 < p.get("minOnBeat", 0) <= 1):
-                err(f"{where}: pass.minAccuracy und pass.minOnBeat (jeweils 0..1) nötig")
+            if not (0 < p.get("minAccuracy", 0) <= 1) or p.get("minCpm", 0) <= 0:
+                err(f"{where}: pass.minAccuracy (0..1) und pass.minCpm (>0) nötig")
         elif "pass" in L:
             err(f"{where}: 'pass' ist nur bei Lernkontrollen erlaubt (Erfolg wird nicht pro Lektion gemessen)")
 
         exercises = L.get("exercises", [])
+        if kind == "adaptive":
+            pool = L.get("adaptive", {}).get("pool", {})
+            if exercises:
+                err(f"{where}: adaptive Lektion darf keine festen Übungen haben")
+            if not pool.get("words") or not pool.get("sentences"):
+                err(f"{where}: adaptive.pool braucht words und sentences")
+            for group, items in pool.items():
+                for item in items:
+                    bad = set(item) - allowed
+                    if bad:
+                        err(f"{where}: adaptive.pool.{group}: nicht erlaubte Zeichen {sorted(bad)} in {item!r}")
+            if L.get("adaptive", {}).get("lines", 0) < 1:
+                err(f"{where}: adaptive.lines fehlt")
+            continue
         if not exercises:
             err(f"{where}: keine Übungen")
         types_seen: list[str] = []
@@ -131,7 +174,16 @@ def main() -> int:
                 focus = ex.get("keys", [])
                 if not focus or any(k not in new_codes for k in focus):
                     err(f"{ew}: keys muss aus newKeys stammen")
-                focus_chars = {keys[k]["base"] for k in focus if k in keys and "base" in keys[k]} | {" "}
+                focus_chars = {" "}
+                for k in focus:
+                    try:
+                        key, layer, ch = resolve(keys, k)
+                    except ValueError:
+                        continue
+                    if ch:
+                        focus_chars.add(ch)
+                        if layer != "base" and ch.isupper() and key.get("base"):
+                            focus_chars.add(key["base"])  # Grossbuchstabe + Kleinbuchstaben ("Hhhh")
             elif t == "sequence":
                 # nur neue Tasten (plus Partner bei Einzeltasten)
                 focus_chars = None
@@ -179,7 +231,8 @@ def main() -> int:
                 err(f"{where}: Lernkontrolle muss genau eine 'test'-Übung haben")
 
     # Jede abgeleitete Taste muss im Layout einen Finger haben
-    for code in sorted(introduced):
+    for token in sorted(introduced):
+        code = token.split("+", 1)[-1]
         if code in keys and keys[code].get("base") != " " and "finger" not in keys[code]:
             warnings.append(f"Layout: Taste '{code}' hat kein 'finger'")
 

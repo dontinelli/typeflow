@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-asdfg",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital A, S, D, F, G", "de": "Shift: Grossbuchstaben A, S, D, F, G"},
+  "intro": {
+    "en": "Capital letters of the left hand are typed with the right Shift key, using your right pinky.",
+    "de": "Grossbuchstaben der linken Hand schreibst du mit der rechten Umschalttaste (kleiner Finger rechts)."
+  },
+  "newKeys": ["ShiftRight", "Shift+KeyA", "Shift+KeyS", "Shift+KeyD", "Shift+KeyF", "Shift+KeyG"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyA"],
+      "lines": ["Aaaa Aaaaa Aaaaaa Aaaaa Aaaa Aaaaa Aaaaaa Aaaaa Aaaa Aaaaa Aaaaaa"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyS"],
+      "lines": ["Ssss Sssss Ssssss Sssss Ssss Sssss Ssssss Sssss Ssss Sssss Ssssss"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyD"],
+      "lines": ["Dddd Ddddd Dddddd Ddddd Dddd Ddddd Dddddd Ddddd Dddd Ddddd Dddddd"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyF"],
+      "lines": ["Ffff Fffff Ffffff Fffff Ffff Fffff Ffffff Fffff Ffff Fffff Ffffff"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyG"],
+      "lines": ["Gggg Ggggg Gggggg Ggggg Gggg Ggggg Gggggg Ggggg Gggg Ggggg Gggggg"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyA", "Shift+KeyS", "Shift+KeyD", "Shift+KeyF", "Shift+KeyG"],
+      "lines": [
+        "Aaaa Sssss Dddddd Fffff Gggg Aaaaa Ssssss Ddddd Ffff Ggggg Aaaaaa",
+        "Ggggg Ffffff Ddddd Ssss Aaaaa Gggggg Fffff Dddd Sssss Aaaaaa"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Asdfga Asdfg Asdf Asdfgasd Asdfg Asdf Asdfgasd Asdfga Asdfg",
+        "Asdfgasd Asdf Asdfga Asdf Asdfgasd Asdfg Asdfga Asdfgasd Asdf"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Gfdsagfd Gfdsa Gfdsag Gfds Gfdsa Gfdsagfd Gfdsag Gfds Gfdsagfd",
+        "Gfds Gfdsa Gfdsag Gfds Gfdsag Gfdsagfd Gfdsa Gfds Gfdsagfd Gfdsag"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Agsf Agsfd Agsfdags Agsfda Agsfdags Agsfd Agsf Agsfda Agsf",
+        "Agsfdags Agsfd Agsfda Agsfdags Agsfda Agsfd Agsf Agsfda Agsfdags"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Dfsga Dfsg Dfsgadfs Dfsgad Dfsga Dfsgad Dfsg Dfsgadfs Dfsga Dfsg",
+        "Dfsgadfs Dfsgad Dfsg Dfsgad Dfsga Dfsgadfs Dfsgad Dfsgadfs Dfsga"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Fqlhld Fdlüd Gkls Saeq Sfeom Afübha Dmäb Aböks Säwcüz Sbgsk Aänrh",
+        "Fztäoa Gföo Fddö Spfpd Fucn Fgxemj Sbtüxö Sdnsf Fdcw Auzih Flmsw",
+        "Aqxö Fukpx Shnü Gtgr Frdü Dknf Afle Fano Aoduy Afgbo Fptese",
+        "Apäqsh Fdswqe Fdaaie Gäjkrä Födxic Süqcub Dksjyd Glvt Skjh Gucq"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Glück Fussball Fass Feuer Falle Fleisch Salat Symbol Genf Glas",
+        "Gymnasium Schnee Geld Online-Shop Feld Gras Fall Server Flak",
+        "Stern Scherz Füsse Flügel Stadt Sophie Fenster Schatten Freund",
+        "Gleis Arm Gier Angst Fälle Nord-Süd Suche Saga Fluss Grüsse Arzt"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Die Sonne scheint. tipp Schau nicht auf die tasten.",
+        "Das war eine überraschung. Der Hund ist gross. Alles ist gut.",
+        "Die Katze ist klein. Die ärztin kommt gleich. Frage wer ist da"
+      ]
+    }
+  ]
+}

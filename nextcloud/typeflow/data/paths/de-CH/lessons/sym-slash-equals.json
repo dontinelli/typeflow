@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "sym-slash-equals",
+  "phase": "symbols",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Special characters: / and =", "de": "Sonderzeichen: / und ="},
+  "newKeys": ["Shift+Digit7", "Shift+Digit0"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+Digit7"],
+      "lines": ["//// ///// ////// ///// //// ///// ////// ///// //// ///// //////"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit0"],
+      "lines": ["==== ===== ====== ===== ==== ===== ====== ===== ==== ===== ======"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit7", "Shift+Digit0"],
+      "lines": [
+        "//// ===== ////// ===== //// ===== ////// ===== //// ===== //////",
+        "===== ////// ===== //// ===== ////// ===== //// ===== //////"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "/=/=/= /=/=/ /=/= /=/=/=/= /=/=/ /=/= /=/=/=/= /=/=/= /=/=/=/=",
+        "/=/=/ /=/= /=/=/= /=/=/=/= /=/=/ /=/= /=/=/= /=/=/=/= /=/= /=/=/"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "=/=/=/=/ =/=/ =/=/= =/=/=/ =/=/ =/=/=/ =/=/=/=/ =/=/= =/=/ =/=/=/",
+        "=/=/= =/=/=/=/ =/=/ =/=/= =/=/=/=/ =/=/=/ =/=/= =/=/=/=/ =/=/=/"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "==// //== ==// //== ==// //== ==// //== ==// //== ==// //== ==//",
+        "//== ==// //== ==// //== ==// //== ==// //== ==// //== ==// //=="
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "/==/ =//= /==/ =//= /==/ =//= /==/ =//= /==/ =//= /==/ =//= /==/",
+        "=//= /==/ =//= /==/ =//= /==/ =//= /==/ =//= /==/ =//= /==/ =//="
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "mtts/= /rh// dgsä=t b/rüx =äa== ü=/t/ qeé=öü /äo=qw hurro/ a/s/=o",
+        "nbä/df y=ht öpg/dg dkns/i ügéö=v =ü/g= xblü=m z/pméi hn/lx x/en",
+        "mbl/ éät//ö kayi/ üblx=w /puwö l/ärc à/xfét /l/d /eil =zk== gw//o",
+        "priv= ä/mäh pbu=s b/jjsl y/cnb= =joyxu syq=àn yömàb= =fjn magà="
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "12/24 a/b 8-3=5 9/3=3 x=y 8-3=5 x=y 12/24 a/b 9/3=3 a/b 12/24",
+        "9/3=3 8-3=5 x=y a/b 9/3=3 8-3=5 x=y 12/24 a/b 8-3=5 x=y 9/3=3",
+        "12/24 8-3=5 x=y 12/24 a/b 9/3=3 x=y a/b 12/24 9/3=3 8-3=5 12/24",
+        "x=y a/b 9/3=3 8-3=5 a/b 9/3=3 8-3=5 12/24 x=y 8-3=5 9/3=3 x=y a/b"
+      ]
+    }
+  ]
+}

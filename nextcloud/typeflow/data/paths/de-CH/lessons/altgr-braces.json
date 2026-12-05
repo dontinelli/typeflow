@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "altgr-braces",
+  "phase": "altgr",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "AltGr: { and }", "de": "AltGr: { und }"},
+  "newKeys": ["AltGr+Quote", "AltGr+Backslash"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["AltGr+Quote"],
+      "lines": ["{{{{ {{{{{ {{{{{{ {{{{{ {{{{ {{{{{ {{{{{{ {{{{{ {{{{ {{{{{ {{{{{{"]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+Backslash"],
+      "lines": ["}}}} }}}}} }}}}}} }}}}} }}}} }}}}} }}}}}} }}}}} }}}} }}}}} }}}}}}"]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+Quote", "AltGr+Backslash"],
+      "lines": [
+        "{{{{ }}}}} {{{{{{ }}}}} {{{{ }}}}} {{{{{{ }}}}} {{{{ }}}}} {{{{{{",
+        "}}}}} {{{{{{ }}}}} {{{{ }}}}} {{{{{{ }}}}} {{{{ }}}}} {{{{{{"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "{}{}{ {}{} {}{}{} {}{}{}{} {}{}{ {}{}{}{} {}{}{} {}{} {}{}{",
+        "{}{}{}{} {}{}{} {}{} {}{}{} {}{}{}{} {}{} {}{}{ {}{} {}{}{}{}"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "}{}{} }{}{ }{}{}{ }{}{}{}{ }{}{}{ }{}{} }{}{ }{}{}{}{ }{}{}",
+        "}{}{}{}{ }{}{ }{}{}{ }{}{ }{}{} }{}{}{ }{}{}{}{ }{}{ }{}{}{}{"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "}}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{",
+        "{{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}} }}{{ {{}}"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "{}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{",
+        "}{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{} {}}{ }{{}"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "}{vod fvcoé} ö}äi {gutib é{mnm{ {}xç d{xuv ox}e lgö{ j{wh {çgf}",
+        "hv{ipe {yisog pa{fv èx{g}f ç}çs mb{{hx }ç{gx} q{ra {üqo }àcph}",
+        "s}örä{ {mréçà üè{à} {{ü{ o{}qhc ü}}w}l kp}un vrn}b }ytü} zä{p",
+        "q}uü {öq} {nw}r }mwäsä s}pp gm}a vpi}üg g{éz{{ kaöt{ {ycxsh öbco{"
+      ]
+    }
+  ]
+}

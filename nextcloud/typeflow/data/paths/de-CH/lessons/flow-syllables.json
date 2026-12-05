@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-syllables",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Syllables and word endings", "de": "Silben und Wortendungen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "ngrams",
+      "lines": [
+        "isch ung chen ent keit sam zer los ern über bar be voll unter",
+        "lein heit ig ieren ter vor ge ver schaft lich zer über vor ig ter",
+        "ge schaft chen lich ung bar voll be keit ern los sam heit unter"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Wir-Gefühl hinter lege Computer zeigt bereit Peter Berg Ziege",
+        "Butter grillieren Ölfarbe schreiben bei Entrée üben arbeiten",
+        "Stern Finger Liebe verlieren gesund Regen jung Flügel Igel unter",
+        "Schwester Mutter Essig sagen typisch suchen Bar Überraschung",
+        "gegen sage Tisch lernen Nebel haben fragen hungrig Ziegel",
+        "schreibe zwischen über eckig Morgen mögen Sachen Wochen weiter"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Die Eidgenossenschaft entstand 1291.",
+        "Zum Zmittag gibt es Rösti mit Spiegelei. Es sind 8 Grad.",
+        "Sie sagt, dass sie kommt. Die Schüler schreiben einen Text."
+      ]
+    }
+  ]
+}

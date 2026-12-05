@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-qwert",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital Q, W, E, R, T", "de": "Shift: Grossbuchstaben Q, W, E, R, T"},
+  "newKeys": ["Shift+KeyQ", "Shift+KeyW", "Shift+KeyE", "Shift+KeyR", "Shift+KeyT"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyQ"],
+      "lines": ["Qqqq Qqqqq Qqqqqq Qqqqq Qqqq Qqqqq Qqqqqq Qqqqq Qqqq Qqqqq Qqqqqq"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyW"],
+      "lines": ["Wwww Wwwww Wwwwww Wwwww Wwww Wwwww Wwwwww Wwwww Wwww Wwwww Wwwwww"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyE"],
+      "lines": ["Eeee Eeeee Eeeeee Eeeee Eeee Eeeee Eeeeee Eeeee Eeee Eeeee Eeeeee"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyR"],
+      "lines": ["Rrrr Rrrrr Rrrrrr Rrrrr Rrrr Rrrrr Rrrrrr Rrrrr Rrrr Rrrrr Rrrrrr"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyT"],
+      "lines": ["Tttt Ttttt Tttttt Ttttt Tttt Ttttt Tttttt Ttttt Tttt Ttttt Tttttt"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyQ", "Shift+KeyW", "Shift+KeyE", "Shift+KeyR", "Shift+KeyT"],
+      "lines": [
+        "Qqqq Wwwww Eeeeee Rrrrr Tttt Qqqqq Wwwwww Eeeee Rrrr Ttttt Qqqqqq",
+        "Ttttt Rrrrrr Eeeee Wwww Qqqqq Tttttt Rrrrr Eeee Wwwww Qqqqqq"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Qwer Qwertqwe Qwertq Qwert Qwer Qwertq Qwert Qwertqwe Qwertq",
+        "Qwert Qwertqwe Qwer Qwertq Qwert Qwertqwe Qwer Qwert Qwertqwe"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Trewq Trewqt Trewqtre Trew Trewqtre Trewq Trew Trewqt Trewqtre",
+        "Trewqt Trew Trewq Trewqtre Trew Trewq Trewqt Trew Trewq Trewqtre"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Qtwre Qtwreqtw Qtwr Qtwreq Qtwr Qtwre Qtwreqtw Qtwreq Qtwre",
+        "Qtwreqtw Qtwr Qtwreq Qtwr Qtwreq Qtwreqtw Qtwre Qtwr Qtwre Qtwreq"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Erwtq Erwtqe Erwt Erwtqerw Erwt Erwtqe Erwtq Erwtqerw Erwt Erwtqe",
+        "Erwtqerw Erwtq Erwtqerw Erwt Erwtqe Erwtq Erwt Erwtqe Erwtqerw"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Rhrf Teqüg Tets Röüff Efzqlr Waxst Qasgw Tomiär Eülmzt Wmqcce",
+        "Rxähfv Twere Qrejt Wrwey Elpw Wxcü Rävqqn Rkmdw Edutj Tgprim",
+        "Rihyev Tbhxlz Wwme Wcäo Rncqt Wqhmiä Qxwgkq Rdbsik Tibqfc Tuüm",
+        "Ratdwy Rccep Eusymi Wivy Tegkr Rutch Wqumfe Quow Rhws Qtqüqp Wtpr"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Tee Eier Text Rede Welt Wand Ost-West Teil Tram Ruder Texte Wort",
+        "Quote Tasse Riegel Tod Wiese Wetter Essen Wirt Tür Tat Reise",
+        "Tasche Raclette Quartal Wald Rille Wille Regel Ruhe Rhein Essig",
+        "Rücken Woche Wein Wolle Erde Taste Eile Quark Reis Quiz E-Mail"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Wie spät ist es Die Schüler schreiben einen Text.",
+        "Wir wandern am Wochenende in den bergen.",
+        "Ich schaue nicht auf die Tastatur. Er liest sie schreibt."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "sym-amp-cedilla",
+  "phase": "symbols",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Special characters: & and ç", "de": "Sonderzeichen: & und ç"},
+  "newKeys": ["Shift+Digit6", "Shift+Digit4"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+Digit4"],
+      "lines": ["çççç ççççç çççççç ççççç çççç ççççç çççççç ççççç çççç ççççç çççççç"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit6"],
+      "lines": ["&&&& &&&&& &&&&&& &&&&& &&&& &&&&& &&&&&& &&&&& &&&& &&&&& &&&&&&"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit4", "Shift+Digit6"],
+      "lines": [
+        "çççç &&&&& çççççç &&&&& çççç &&&&& çççççç &&&&& çççç &&&&& çççççç",
+        "&&&&& çççççç &&&&& çççç &&&&& çççççç &&&&& çççç &&&&& çççççç"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "ç&ç& ç&ç&ç& ç&ç&ç&ç& ç&ç&ç ç&ç&ç&ç& ç&ç& ç&ç&ç& ç&ç&ç ç&ç& ç&ç&ç&",
+        "ç&ç&ç&ç& ç&ç&ç ç&ç& ç&ç&ç& ç&ç&ç&ç& ç&ç&ç ç&ç&ç& ç&ç&ç ç&ç&ç&ç&"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "&ç&ç&ç &ç&ç& &ç&ç&ç&ç &ç&ç &ç&ç& &ç&ç&ç&ç &ç&ç &ç&ç&ç &ç&ç&",
+        "&ç&ç&ç&ç &ç&ç &ç&ç&ç &ç&ç&ç&ç &ç&ç &ç&ç&ç &ç&ç& &ç&ç &ç&ç&ç"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&&",
+        "&&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç çç&& &&çç"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç",
+        "&çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç& ç&&ç &çç&"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "ça&q& qnççzr éfu&cä &wçt &äoç çrsc kämmüç qd&çv dçnee& çfàç cbx&ç",
+        "üt&w c&dxh qàdrç çcç&ç iüçnv täçl çàvà &&x&h &èmé bçdçn gçkax",
+        "vçvà o&tqsw ççtd k&lè lpödç ä&fwö& l&èkçx gzw&c ävö&gy çème&o",
+        "zxeç& g&ç&qm xqgäx& befçvà ivaeç yçyçh cèçjüt fgobr& gö&ed éçvaém"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Leçon Curaçao R&D Façade Tom&Jerry Garçon François Curaçao Façade",
+        "Garçon Leçon Tom&Jerry R&D François Curaçao Façade Leçon R&D",
+        "Tom&Jerry François Garçon Façade Curaçao François Garçon R&D",
+        "Leçon Tom&Jerry Leçon François Tom&Jerry Garçon R&D Curaçao"
+      ]
+    }
+  ]
+}

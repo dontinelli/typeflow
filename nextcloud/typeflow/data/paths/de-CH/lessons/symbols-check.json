@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "symbols-check",
+  "phase": "symbols",
+  "kind": "check",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Special characters check", "de": "Lernkontrolle Sonderzeichen"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "6*7=42 Tom&Jerry (Ja) $5.50 9/3=3 3+4=7 20% <html> a/b §12 100%",
+        "3<5 50% £3.20 20°C b>a 8-3=5 \"Hallo\" <br> 5+5=10 Façade 90°",
+        "Curaçao (a+b) 180° 5>3 §5 \"Nein\" R&D François \"Ja\" 12/24 25%",
+        "Sie ruft: \"Komm her!\" Das kostet 20% mehr. Rechne: 9/3=3.",
+        "Das Buch kostet $ 15 oder £ 12. Ist 3 < 5? Ja, 5 > 3.",
+        "Die Antwort (siehe Seite 5) ist richtig. Der Rabatt beträgt 10%."
+      ]
+    }
+  ]
+}

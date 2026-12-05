@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-hjkl",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital H, J, K, L", "de": "Shift: Grossbuchstaben H, J, K, L"},
+  "intro": {
+    "en": "Capital letters of the right hand are typed with the left Shift key, using your left pinky. Hold Shift, tap the letter, release both.",
+    "de": "Grossbuchstaben der rechten Hand schreibst du mit der linken Umschalttaste (kleiner Finger links). Umschalttaste halten, Buchstabe tippen, beides loslassen."
+  },
+  "newKeys": ["ShiftLeft", "Shift+KeyH", "Shift+KeyJ", "Shift+KeyK", "Shift+KeyL"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyH"],
+      "lines": ["Hhhh Hhhhh Hhhhhh Hhhhh Hhhh Hhhhh Hhhhhh Hhhhh Hhhh Hhhhh Hhhhhh"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyJ"],
+      "lines": ["Jjjj Jjjjj Jjjjjj Jjjjj Jjjj Jjjjj Jjjjjj Jjjjj Jjjj Jjjjj Jjjjjj"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyK"],
+      "lines": ["Kkkk Kkkkk Kkkkkk Kkkkk Kkkk Kkkkk Kkkkkk Kkkkk Kkkk Kkkkk Kkkkkk"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyL"],
+      "lines": ["Llll Lllll Llllll Lllll Llll Lllll Llllll Lllll Llll Lllll Llllll"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyH", "Shift+KeyJ", "Shift+KeyK", "Shift+KeyL"],
+      "lines": [
+        "Hhhh Jjjjj Kkkkkk Lllll Hhhh Jjjjj Kkkkkk Lllll Hhhh Jjjjj Kkkkkk",
+        "Lllll Kkkkkk Jjjjj Hhhh Lllll Kkkkkk Jjjjj Hhhh Lllll Kkkkkk"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Hjklhjkl Hjklh Hjklhj Hjkl Hjklh Hjklhj Hjkl Hjklhjkl Hjklhj",
+        "Hjklhjkl Hjkl Hjklh Hjklhj Hjklh Hjkl Hjklhjkl Hjklhj Hjklhjkl"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Lkjhlk Lkjhlkjh Lkjhl Lkjh Lkjhlkjh Lkjhlk Lkjhl Lkjh Lkjhlkjh",
+        "Lkjhl Lkjh Lkjhlk Lkjhl Lkjh Lkjhlkjh Lkjhlk Lkjhlkjh Lkjh Lkjhlk"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Hljkhljk Hljkhl Hljkh Hljk Hljkhljk Hljkh Hljkhl Hljk Hljkh",
+        "Hljkhl Hljkhljk Hljk Hljkhljk Hljk Hljkhl Hljkh Hljkhljk Hljkhl"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Kjlhkj Kjlh Kjlhk Kjlhkjlh Kjlhkj Kjlhk Kjlhkjlh Kjlh Kjlhk Kjlh",
+        "Kjlhkjlh Kjlhkj Kjlhk Kjlh Kjlhkjlh Kjlhkj Kjlhk Kjlh Kjlhkj"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Jmmwho Jiblm Hnojen Kkvohw Hkdbcr Hsük Jähfcj Jcrüu Klxc Hkah",
+        "Hjyäxw Kvdakl Lpyks Hgajw Jjyö Hsää Jöjwtk Jvqazä Jxzwuö Hjni",
+        "Hllm Lymqüz Jlqü Jüdoz Kkexkt Kklu Lguüx Höwk Kükpz Hskrl Ktmb",
+        "Jhrju Kfkkü Koaq Jksxo Jkpzrs Khlu Lneyj Lüjk Kjwjuö Hwtclf"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Hexen Hüte Hund Jagd Kunde Hemd Klasse Lösung Hammer Hexe Hass",
+        "Haus Heft Luft Luxus Lied Licht Hut Hose Lüge Luca Küsse Lektion",
+        "Hals Kalk Haar Junge Herz Hase Kauf Leute Kies Land Kuh Lauf",
+        "Laden Kasse Handy Luzern Katze Kleid Halle Kind Lara Hilfe"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "es ist noch kein meister vom Himmel gefallen.",
+        "die Katze ist klein. der Hund ist gross.",
+        "Heute ist ein schöner tag. Lara spielt mit max. Halt"
+      ]
+    }
+  ]
+}

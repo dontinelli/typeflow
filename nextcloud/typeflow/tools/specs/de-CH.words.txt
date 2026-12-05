@@ -1,46 +1,46 @@
 # Wortliste für den Lernpfad de-CH.
-# Alles klein geschrieben (Grossschreibung kommt erst mit den Shift-Lektionen),
+# In korrekter Gross-/Kleinschreibung (Nomen gross). Der Generator macht daraus pro Lektion
+# eine passende Fassung: Grossbuchstaben, die noch nicht geübt sind, werden klein geschrieben,
 # Schweizer Rechtschreibung (kein ß). Der Generator filtert pro Lektion nach den
 # bereits eingeführten Tasten. Wörter durch Leerzeichen getrennt, # = Kommentar.
 
 # --- frühe Wörter: Grundreihe ---
-ja ah aha gag gas gala fad ass sah sag lag all als das dass fass fall falls lass
-glas hals half hass jagd kajak kalk saal aal saga salsa flak jäh
+ja ah aha Gag Gas Gala fad ass sah sag lag all als das dass Fass Fall falls lass
+Glas Hals half Hass Jagd Kajak Kalk Saal Aal Saga Salsa Flak jäh
 
 # --- Grundreihe + e/i ---
-die sie sei ei eis dies diese dieses lies liess lese lege leg sage sehe sieh sieg
-seil glied alle alles halle falle fälle feld geld held heil heile fehl fiel kies
-essig jede gehe lasse hasse fasse kaffee see geh eile idee kleid gleis leid leise
+die sie sei Ei Eis dies diese dieses lies liess lese lege leg sage sehe sieh Sieg
+Seil Glied alle alles Halle Falle Fälle Feld Geld Held heil heile fehl fiel Kies
+Essig jede gehe lasse hasse fasse Kaffee See geh Eile Idee Kleid Gleis Leid leise
 heiss fies fege
 
 # --- obere Reihe: r u t z w o q p ü ---
-ruhe rufe ruf reif reise reis rede riegel rille ur au aus auf ruhig fluss flug
-freude freie frei frau grau gras gier ruder sauer laufe lauf kauf kaufe gruss
-ist tag tat tee teil zeit zeile salz sitze setze heute leute kurz ziel zug zuerst
-stiel stuhl start stadt gutes tier tasse taste tastatur arzt zahl zahle zehe zeigt
-ziegel satz wal wald weil wild wille wiese wirt wolf wort worte ohr oft tor tod rot
-wasser weiss wetter wolke wolle wohl soll kohl quark quelle quote quiz quer quasi
-quartal papier papa pause post pult pferd pilz plus platz pferde preis puppe paar
-park pfeil spiel spiele spatz sport stapel für füsse tür türe tüte süss küsse kühl
-stühle hüte hütte lüge flügel führe püree spüle grüsse
+Ruhe rufe Ruf reif Reise Reis Rede Riegel Rille ur au aus auf ruhig Fluss Flug
+Freude freie frei Frau grau Gras Gier Ruder sauer laufe Lauf Kauf kaufe Gruss
+ist Tag Tat Tee Teil Zeit Zeile Salz sitze setze heute Leute kurz Ziel Zug zuerst
+Stiel Stuhl Start Stadt gutes Tier Tasse Taste Tastatur Arzt Zahl zahle Zehe zeigt
+Ziegel Satz Wal Wald weil wild Wille Wiese Wirt Wolf Wort Worte Ohr oft Tor Tod rot
+Wasser weiss Wetter Wolke Wolle wohl soll Kohl Quark Quelle Quote Quiz quer quasi
+Quartal Papier Papa Pause Post Pult Pferd Pilz Plus Platz Pferde Preis Puppe Paar
+Park Pfeil Spiel spiele Spatz Sport Stapel für Füsse Tür Türe Tüte süss Küsse kühl
+Stühle Hüte Hütte Lüge Flügel führe Püree spüle Grüsse
 
 # --- untere Reihe: n m v b c x y ---
-nein nie nur nun neu name nase nacht nett nebel nuss nach noch mann mama maus mund
-mehr mal man meer milch müde mutter musik mittag monat morgen minute markt meinen
-mein nehmen nimmt nimm namen menu mensch immer sommer hammer kommen kommt komme
-dunkel handy hand hund hunger kinder linie wunder
-bahn bald bei bis blau bus buch bild brot bruder bitte besser baum bein berg bett
-bunt aber abend über boden brief bank bar bleibt bringen blume bahnhof vater viel
-vier vor von vom voll vogel verlieren verstehen versuch vase veilchen
-ich auch euch sich dich mich nicht tisch schule schnell schön schlecht schwer
-schwarz schiff schreibt schreiben schlafen schnee schuh schuhe schaf scherz dach
-bach fach sache sachen suche sucht machen macht mache woche wochen acht licht echt
-recht chef chor
-taxi text hexe box fax extra exakt express index mixer examen praxis luxus boxen
-hexen taxis texte
-system typ typisch yoga rhythmus symbol zylinder gymnasium baby party synthese
-analyse e-mail t-shirt s-bahn u-bahn y-achse x-achse e-bike co-pilot nord-süd
-ost-west hand-in-hand ja-nein ab-und-zu hin-und-her kaffee-pause
+nein nie nur nun neu Name Nase Nacht nett Nebel Nuss nach noch Mann Mama Maus Mund
+mehr mal man Meer Milch müde Mutter Musik Mittag Monat Morgen Minute Markt meinen
+mein nehmen nimmt nimm Namen Menu Mensch immer Sommer Hammer kommen kommt komme
+dunkel Handy Hand Hund Hunger Kinder Linie Wunder
+Bahn bald bei bis blau Bus Buch Bild Brot Bruder bitte besser Baum Bein Berg Bett
+bunt aber Abend über Boden Brief Bank Bar bleibt bringen Blume Bahnhof Vater viel
+vier vor von vom voll Vogel verlieren verstehen Versuch Vase Veilchen
+ich auch euch sich dich mich nicht Tisch Schule schnell schön schlecht schwer
+schwarz Schiff schreibt schreiben schlafen Schnee Schuh Schuhe Schaf Scherz Dach
+Bach Fach Sache Sachen Suche sucht machen macht mache Woche Wochen acht Licht echt
+recht Chef Chor
+Taxi Text Hexe Box Fax extra exakt express Index Mixer Examen Praxis Luxus Boxen
+Hexen Taxis Texte
+System Typ typisch Yoga Rhythmus Symbol Zylinder Gymnasium Baby Party Synthese
+Analyse
 
 # --- Funktionswörter ---
 ich du er es wir ihr der das den dem des ein eine einen einem einer eines und oder
@@ -48,28 +48,28 @@ aber auch noch nur nicht kein keine mit von aus bei nach zu zum zur für auf an 
 im am um bis durch gegen ohne über unter vor hinter neben zwischen ist sind war
 waren sein hat haben hatte wird werden wurde kann können muss müssen will wollen
 soll sollen darf dürfen mag mögen wie was wer wo wann warum wenn weil dass ob als
-so da hier dort jetzt heute gestern morgen immer nie oft schon sehr viel viele mehr
+so da hier dort jetzt heute gestern Morgen immer nie oft schon sehr viel viele mehr
 weniger alle alles nichts etwas man mich dich uns euch mir dir ihm ihn ihnen mein
 dein unser euer ja nein bitte danke gut schlecht neu alt gross klein lang kurz
 schnell langsam hoch tief hell dunkel warm kalt heiss leicht schwer früh spät offen
 leer voll richtig falsch
 
 # --- Nomen ---
-haus tisch stuhl buch heft stift papier fenster tür wand boden dach garten baum
-blume gras wald berg see fluss meer stadt dorf strasse weg platz brücke zug bus
-tram auto velo schiff flugzeug bahnhof zeit tag woche monat jahr stunde minute
-morgen abend nacht sonne mond stern wind regen schnee eis wasser feuer luft erde
-welt land schule klasse lehrer lehrerin schüler kind kinder mann frau mädchen
-junge mutter vater bruder schwester freund freundin familie name zahl wort satz
-text brief mail bild lied musik spiel sport ball fussball tor team arbeit firma
-büro chef kunde markt laden geld preis kasse essen brot butter käse milch kaffee
-tee wein bier salat suppe fleisch fisch ei eier apfel birne nuss reis zucker salz
-hund katze vogel pferd kuh schaf schwein tier hase igel hand finger fuss bein arm
-kopf auge nase mund ohr haar herz rücken tasche jacke hose schuh schuhe hut hemd
-kleid farbe rot blau grün gelb schwarz weiss braun grau licht schatten glück liebe
-angst freude hilfe frage antwort idee ziel plan problem lösung regel übung lektion
-tastatur taste computer maus bildschirm drucker datei ordner server netz seite
-zeile spalte feld
+Haus Tisch Stuhl Buch Heft Stift Papier Fenster Tür Wand Boden Dach Garten Baum
+Blume Gras Wald Berg See Fluss Meer Stadt Dorf Strasse Weg Platz Brücke Zug Bus
+Tram Auto Velo Schiff Flugzeug Bahnhof Zeit Tag Woche Monat Jahr Stunde Minute
+Morgen Abend Nacht Sonne Mond Stern Wind Regen Schnee Eis Wasser Feuer Luft Erde
+Welt Land Schule Klasse Lehrer Lehrerin Schüler Kind Kinder Mann Frau Mädchen
+Junge Mutter Vater Bruder Schwester Freund Freundin Familie Name Zahl Wort Satz
+Text Brief Mail Bild Lied Musik Spiel Sport Ball Fussball Tor Team Arbeit Firma
+Büro Chef Kunde Markt Laden Geld Preis Kasse Essen Brot Butter Käse Milch Kaffee
+Tee Wein Bier Salat Suppe Fleisch Fisch Ei Eier Apfel Birne Nuss Reis Zucker Salz
+Hund Katze Vogel Pferd Kuh Schaf Schwein Tier Hase Igel Hand Finger Fuss Bein Arm
+Kopf Auge Nase Mund Ohr Haar Herz Rücken Tasche Jacke Hose Schuh Schuhe Hut Hemd
+Kleid Farbe rot blau grün gelb schwarz weiss braun grau Licht Schatten Glück Liebe
+Angst Freude Hilfe Frage Antwort Idee Ziel Plan Problem Lösung Regel Übung Lektion
+Tastatur Taste Computer Maus Bildschirm Drucker Datei Ordner Server Netz Seite
+Zeile Spalte Feld
 
 # --- Verben ---
 sagen sage sagt gehen geht gehe kommen kommt komme machen macht mache sehen sieht
@@ -89,5 +89,29 @@ frei fertig bereit bald damals danach davor zuerst zuletzt wieder weiter zurück
 vorne hinten links rechts oben unten innen aussen
 
 # --- Schweizer Alltag ---
-velo znüni zvieri gipfeli rösti glace billett trottinett fondue raclette müesli
-spital parkieren grillieren poulet
+Velo Znüni Zvieri Gipfeli Rösti Glace Billett Trottinett Fondue Raclette Müesli
+Spital parkieren grillieren Poulet
+
+# --- Wörter mit Bindestrich ---
+E-Mail T-Shirt S-Bahn U-Bahn Y-Achse X-Achse E-Bike Co-Pilot Nord-Süd Ost-West
+Wir-Gefühl Ich-Form Know-how Make-up Online-Shop Hals-Nasen-Ohren Mund-zu-Mund
+
+# --- Grossbuchstaben: weitere Nomen und Namen ---
+Uhr Unterricht Urlaub Ufer Insel Ofen Ostern Ort Obst Oma Opa Ziege Zimmer Xylophon Yacht Yeti
+Ägypten Österreich Äpfel Ärger Ärztin Öl Übung Überraschung Übersicht Ökologie Ärmel Ölfarbe
+Anna Peter Maria Lara Max Noah Mia Luca Sophie Basel Bern Zürich Genf Luzern Rhein Matterhorn Wallis
+
+# --- Akzente (é è à) ---
+Café Crème Voilà Déjà-vu Cliché Entrée Soirée Blasé
+
+# --- Wörter mit Unterstrich ---
+mein_name neue_datei mein_ordner tipp_trainer gross_klein vor_name nach_name
+
+# --- Symbole (Shift auf der Zahlenreihe, $ £ < > § °) ---
+50% 100% 25% 10% 75% 20% 3+4=7 5*6=30 6*7=42 9/3=3 5+5=10 8-3=5 (a+b) (Ja) (Nein) a/b x=y 12/24 Tom&Jerry R&D
+"Hallo" "Ja" "Nein" §5 §12 90° 20°C 180° $100 £50 $5.50 £3.20 <html> <br> a<b b>a 5>3 3<5
+Garçon Façade Curaçao François Leçon
+
+# --- AltGr-Zeichen (@ # € | \ [ ] { }) ---
+info@beispiel.ch anna@post.ch name@mail.ch #schweiz #tippen #lernen 50€ 100€ 9.90€ 25€
+a|b x|y 1|2 [Anhang] [1] [a] {Name} {x} {a,b} C:\Temp D:\Fotos Ordner\Datei

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "altgr-wrap",
+  "phase": "altgr",
+  "kind": "review",
+  "defaultTempoBpm": 70,
+  "title": {"en": "AltGr review", "de": "AltGr wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "sl}tà a]qlé {qem àd{doa {öàés |föq oxf[|y {zbue pc€kq }öpöü @àqo",
+        "{dsqjs ]fg#[ yoz[gi slh[# w]àü çééo[s {löéfx cqk\\e zqöcj} tàf€",
+        "fmr| yvàw} ütv[ xxko|| \\éh€tn ax#q[f nkt#p |üérxm sö@dc \\çöo",
+        "€cju}b od]@ aep€xh g#b€t \\b€im ][ovd hwö{ tnd€ äéd}aa é]w\\€o |gtf"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "9.90€ 1|2 [1] 100€ {a,b} #schweiz [Anhang] 50€ [a] #tippen",
+        "anna@post.ch {x} #lernen 25€ x|y D:\\Fotos name@mail.ch a|b {Name}",
+        "Ordner\\Datei C:\\Temp info@beispiel.ch {Name} #tippen x|y",
+        "name@mail.ch Ordner\\Datei 9.90€ 100€ [a] C:\\Temp D:\\Fotos",
+        "info@beispiel.ch 25€ anna@post.ch {a,b} #schweiz a|b #lernen 50€",
+        "1|2 [Anhang] [1] {x} #schweiz name@mail.ch 1|2 info@beispiel.ch"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Das Zeichen | trennt die Spalten. Der Preis beträgt 50€.",
+        "Klammern: [1] und {a}. Der Ordner liegt unter C:\\Temp.",
+        "Schreib mir an anna@post.ch. Mein Hashtag ist #tippen.",
+        "Der Ordner liegt unter C:\\Temp. Das Zeichen | trennt die Spalten."
+      ]
+    }
+  ]
+}

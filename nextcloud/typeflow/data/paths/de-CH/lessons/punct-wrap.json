@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "punct-wrap",
+  "phase": "punctuation",
+  "kind": "review",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Punctuation review", "de": "Satzzeichen wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "qréi lgèüf ?cyh !:'!éx m;e:q vöü_ äàd! ggm' jt!!l èsöx? ànypz;",
+        "biàéiw o'bm:r moélä ydhaà ävp; z?_b'e n_s:b_ säz_u _pj'ö xnenv:",
+        "di:e fön: !tö_f' _jo:?_ yqi' lbv?ie stèh 'fuu! gzfonà shèt hékàèv",
+        "uàcx i'bwpö _ie!ök _lvwv lk'ä_g tévdnv éwöö'z wkoàz àh_è :qàä"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Butter schläft zu haben liegen soll kurz hört Kaffee neu Katze",
+        "heiss Party wer wild durstig übe Blasé Licht danke vier Brücke",
+        "Flügel Anna Teil Mixer kommt Glas au dass gestern jede Stapel",
+        "liegt nahe nimm Ich-Form gesund holt schlafen singen Hunger",
+        "zuletzt trinkt eines Peter eine nach sie acht Lauf Scherz Symbol",
+        "Familie fad freundlich Linie Zimmer ah Schiff Tod kalt Bank"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Wann fährt der Zug? Das ist's. Was machst du am Wochenende?",
+        "Tipp: Schau nicht auf die Tasten. Rot ist warm; blau ist kalt.",
+        "Voilà, das wäre alles. Gut gemacht! Wer hat das Licht angemacht?",
+        "Kommst du heute? Hilfe! Er liest; sie schreibt."
+      ]
+    }
+  ]
+}

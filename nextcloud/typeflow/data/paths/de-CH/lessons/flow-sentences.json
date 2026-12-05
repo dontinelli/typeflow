@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-sentences",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Sentences", "de": "Sätze"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "sentences",
+      "lines": [
+        "Bern hat etwa 135'000 Einwohner. Öl ist teuer.",
+        "Wo ist der Bahnhof? Das Buch kostet $ 15 oder £ 12.",
+        "Der Zürichsee ist gross. Noah und Mia lernen Klavier.",
+        "Heute ist ein schöner Tag. Rot, blau, gelb, grün, weiss.",
+        "Das Gipfeli schmeckt am Morgen am besten.",
+        "Das ist ein typisches Beispiel. Die Kuh steht auf der Wiese.",
+        "Ich sehe dich. Voilà, das wäre alles.",
+        "Im Winter ist es kalt, im Sommer warm. Die Stadt ist gross.",
+        "Das Konzert beginnt um 20 Uhr. Er liest; sie schreibt.",
+        "Sie hat eine Katze. Die Temperatur beträgt 20°C."
+      ]
+    }
+  ]
+}

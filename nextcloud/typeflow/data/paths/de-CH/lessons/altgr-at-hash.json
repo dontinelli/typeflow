@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "altgr-at-hash",
+  "phase": "altgr",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "AltGr: @ and #", "de": "AltGr: @ und #"},
+  "intro": {
+    "en": "Hold AltGr (right of the space bar) with your right thumb and press the character key with the other hand. Release both.",
+    "de": "Halte AltGr (rechts der Leertaste) mit dem rechten Daumen und drücke die Zeichentaste mit der anderen Hand. Danach beides loslassen."
+  },
+  "newKeys": ["AltRight", "AltGr+Digit2", "AltGr+Digit3"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["AltGr+Digit2"],
+      "lines": ["@@@@ @@@@@ @@@@@@ @@@@@ @@@@ @@@@@ @@@@@@ @@@@@ @@@@ @@@@@ @@@@@@"]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+Digit3"],
+      "lines": ["#### ##### ###### ##### #### ##### ###### ##### #### ##### ######"]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+Digit2", "AltGr+Digit3"],
+      "lines": [
+        "@@@@ ##### @@@@@@ ##### @@@@ ##### @@@@@@ ##### @@@@ ##### @@@@@@",
+        "##### @@@@@@ ##### @@@@ ##### @@@@@@ ##### @@@@ ##### @@@@@@"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "@#@#@#@# @#@#@ @#@# @#@#@# @#@#@#@# @#@#@ @#@# @#@#@# @#@#@#@#",
+        "@#@#@# @#@#@ @#@# @#@#@ @#@# @#@#@# @#@#@#@# @#@#@ @#@# @#@#@#"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "#@#@#@ #@#@# #@#@ #@#@#@#@ #@#@#@ #@#@#@#@ #@#@ #@#@# #@#@ #@#@#",
+        "#@#@#@ #@#@#@#@ #@#@ #@#@#@ #@#@#@#@ #@#@# #@#@ #@#@#@#@ #@#@#@"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@",
+        "@@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@## ##@@ @@##"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "@##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@",
+        "#@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@# @##@ #@@#"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "kjjè@a @ilrq äf#z #èca #aich y@vh w#jç @hwàth #olvq é#gt@ #çkfm",
+        "st@@ @èrvv m@açsq mj@cä wfä#è@ @#öi @dwçt #ühüu xr#@@l l##àif",
+        "vhtr@è èov@# #l#@#s p#ft l@öc é#l@ kàm@# #söapn pçwhf@ çiq@ èa#d",
+        "#wkö vt#@ héblp# kä#f yxe#ç# uèl#jb mèh@lä ofztä@ gz@#h# ndy#"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "#schweiz anna@post.ch info@beispiel.ch #tippen #lernen",
+        "name@mail.ch #schweiz name@mail.ch anna@post.ch #lernen",
+        "info@beispiel.ch #tippen info@beispiel.ch #lernen #tippen",
+        "anna@post.ch name@mail.ch #schweiz name@mail.ch info@beispiel.ch"
+      ]
+    }
+  ]
+}

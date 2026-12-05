@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "sym-brackets",
+  "phase": "symbols",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Special characters: ( and )", "de": "Sonderzeichen: ( und )"},
+  "newKeys": ["Shift+Digit8", "Shift+Digit9"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+Digit8"],
+      "lines": ["(((( ((((( (((((( ((((( (((( ((((( (((((( ((((( (((( ((((( (((((("]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit9"],
+      "lines": [")))) ))))) )))))) ))))) )))) ))))) )))))) ))))) )))) ))))) ))))))"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Digit8", "Shift+Digit9"],
+      "lines": [
+        "(((( ))))) (((((( ))))) (((( ))))) (((((( ))))) (((( ))))) ((((((",
+        "))))) (((((( ))))) (((( ))))) (((((( ))))) (((( ))))) (((((("
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "()()()() ()() ()()( ()()() ()() ()()()() ()()() ()()( ()() ()()()",
+        "()()()() ()()( ()() ()()() ()()()() ()()( ()()()() ()()() ()()("
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        ")()()( )()() )()( )()()()( )()()( )()() )()( )()()()( )()()( )()(",
+        ")()() )()()()( )()( )()()( )()() )()()()( )()( )()() )()()("
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "))(( (()) ))(( (()) ))(( (()) ))(( (()) ))(( (()) ))(( (()) ))((",
+        "(()) ))(( (()) ))(( (()) ))(( (()) ))(( (()) ))(( (()) ))(( (())"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        ")(() ())( )(() ())( )(() ())( )(() ())( )(() ())( )(() ())( )(()",
+        "())( )(() ())( )(() ())( )(() ())( )(() ())( )(() ())( )(() ())("
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "a)zc r)nvwh öbey(f fncot( remc) )av) zbwp(u kä(kl v(öf ä)rg eüà(",
+        "(aöö kr)uà z(và ej)üm )to))a jäby() ufp) (odp ))(l )öpö hz)kb",
+        "ar(j)g é)(à xt)w h(rkg bèagz) b)kq au)n)ü )zérv à)vct( (fvs(w",
+        "äg(n éd()w )wmuw mjx(r) fztnn( i)ray ä(pd )noäc u()(ty )s((t z))("
+      ]
+    }
+  ]
+}

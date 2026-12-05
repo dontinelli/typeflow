@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "symbols-wrap",
+  "phase": "symbols",
+  "kind": "review",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Special characters review", "de": "Sonderzeichen wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "g°é= =fj%* &obxö tb=v (çwfjé $npa z(ä§ju $*aoöa =)cv§( kçmh",
+        "%sbxjg <<°u( k%äto %äçw <éwföö +b$k* bsàfi/ s&xn o<%t hbym< §d=*w",
+        "e\"aè az\"=i£ ä*§t u§ny$ qtam= £gaküe g§è+zä ä\"mç&% +y\"i ar°äi",
+        "àolçe +eye +àllüu tbyo< o§oul& äy&n b£iköé oöwa£ çw<q <uko ccsh)"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "5+5=10 François Leçon 3+4=7 b>a 9/3=3 \"Hallo\" a<b 5*6=30 25% <br>",
+        "$5.50 (a+b) 75% 3<5 90° a/b (Ja) (Nein) 20% 180° Façade R&D §5",
+        "£50 12/24 20°C <html> Tom&Jerry §12 \"Nein\" $100 8-3=5 10% Curaçao",
+        "\"Ja\" 100% x=y 50% £3.20 Garçon 5>3 6*7=42 §12 Façade 5*6=30 (a+b)",
+        "75% a<b <html> 90° £50 £3.20 9/3=3 Garçon \"Nein\" \"Hallo\" 180°",
+        "20°C $100 Leçon 100% $5.50 (Nein) 3+4=7 a/b 3<5 50% 5+5=10"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Der Rabatt beträgt 10%. Rechne: 3+4=7. Rechne: 9/3=3.",
+        "Er sagt: \"Hallo!\" Siehe § 5 des Gesetzes. Wir sind 50% schneller.",
+        "Rechne: 6*7=42. Das kostet 20% mehr. Tom & Jerry sind ein Duo.",
+        "Die Antwort (siehe Seite 5) ist richtig."
+      ]
+    }
+  ]
+}

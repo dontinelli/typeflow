@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "de-CH",
-  "version": 1,
+  "version": 4,
   "layoutId": "de-CH",
-  "title": {"en": "German (Switzerland) learning path", "de": "Lernpfad Deutsch (Schweiz)"},
+  "title": {"en": "German (Switzerland) learning path", "de": "Lernpfad Deutsch (Schweizer Tastatur)"},
   "phases": [
     {
       "id": "home-row",
@@ -16,6 +16,30 @@
     {
       "id": "bottom-row",
       "title": {"en": "Bottom row", "de": "Untere Reihe"}
+    },
+    {
+      "id": "shift",
+      "title": {"en": "Shift and capital letters", "de": "Shift/Grossbuchstaben"}
+    },
+    {
+      "id": "punctuation",
+      "title": {"en": "Punctuation and accents", "de": "Satzzeichen und Akzente"}
+    },
+    {
+      "id": "numbers",
+      "title": {"en": "Numbers", "de": "Zahlen"}
+    },
+    {
+      "id": "symbols",
+      "title": {"en": "Special characters", "de": "Sonderzeichen"}
+    },
+    {
+      "id": "altgr",
+      "title": {"en": "AltGr characters", "de": "AltGr-Zeichen"}
+    },
+    {
+      "id": "flow",
+      "title": {"en": "Fluency", "de": "Flüssigkeit"}
     }
   ],
   "lessonOrder": [
@@ -41,6 +65,53 @@
     "bottom-x-period",
     "bottom-y-dash",
     "bottom-wrap",
-    "bottom-check"
+    "bottom-check",
+    "shift-hjkl",
+    "shift-uiopz",
+    "shift-nm",
+    "shift-asdfg",
+    "shift-qwert",
+    "shift-yxcvb",
+    "caps-umlauts",
+    "shift-wrap",
+    "shift-check",
+    "punct-apostrophe-question",
+    "punct-colon-semicolon",
+    "punct-excl-underscore",
+    "accents",
+    "punct-wrap",
+    "punct-check",
+    "num-4-7",
+    "num-5-6",
+    "num-3-8",
+    "num-2-9",
+    "num-1-0",
+    "num-wrap",
+    "num-check",
+    "sym-slash-equals",
+    "sym-plus-star",
+    "sym-brackets",
+    "sym-quote-percent",
+    "sym-amp-cedilla",
+    "sym-currency",
+    "sym-angle",
+    "sym-section-degree",
+    "symbols-wrap",
+    "symbols-check",
+    "altgr-at-hash",
+    "altgr-euro-pipe",
+    "altgr-brackets",
+    "altgr-braces",
+    "altgr-backslash",
+    "altgr-wrap",
+    "altgr-check",
+    "flow-bigrams",
+    "flow-syllables",
+    "flow-words-1",
+    "flow-words-2",
+    "flow-sentences",
+    "flow-paragraphs",
+    "flow-weak-keys",
+    "flow-final"
   ]
 }

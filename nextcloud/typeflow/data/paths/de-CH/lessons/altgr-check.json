@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "altgr-check",
+  "phase": "altgr",
+  "kind": "check",
+  "defaultTempoBpm": 70,
+  "title": {"en": "AltGr check", "de": "Lernkontrolle AltGr"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "a|b D:\\Fotos C:\\Temp anna@post.ch Ordner\\Datei [a] #schweiz",
+        "{Name} #tippen [Anhang] 25€ 100€ 50€ [1] #lernen 9.90€",
+        "info@beispiel.ch 1|2 name@mail.ch {a,b} x|y {x} 50€ {Name}",
+        "Klammern: [1] und {a}. Der Ordner liegt unter C:\\Temp.",
+        "Mein Hashtag ist #tippen. Das Zeichen | trennt die Spalten.",
+        "Schreib mir an anna@post.ch. Der Preis beträgt 50€."
+      ]
+    }
+  ]
+}

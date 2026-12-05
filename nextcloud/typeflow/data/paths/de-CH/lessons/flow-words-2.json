@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-words-2",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Frequent words (2)", "de": "Häufige Wörter (2)"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "words",
+      "lines": [
+        "gern letzte erste Ort Bild Beispiel bleiben sagen essen Welt Kopf",
+        "Ende denken Sonne viele Stadt Kind Land Zahl Woche bringen",
+        "während lernen fragen hoch Frau Wind laufen viel andere stehen",
+        "Mitte Schnee schreiben brauchen neu Anfang Mal Mann Fenster",
+        "nehmen sprechen Zug Wald Berg zeigen sogar Blume müssen könnte",
+        "Stuhl Baum See Wort sehen Wetter gleich trinken Strasse Haus",
+        "machen verstehen heissen bitte Milch Garten Tag leider Teil Regen",
+        "Problem Leben Schule gross Frage gehen Weg klein ja Tür arbeiten"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Rechne: 3+4=7. Wann fährt der Zug? Er sagt nichts.",
+        "Was machst du am Wochenende?",
+        "Zutaten: Mehl, Eier, Milch und Zucker. Das macht 5 Franken 80.",
+        "Telefon: 044 123 45 67. Wir fahren nach Luzern."
+      ]
+    }
+  ]
+}

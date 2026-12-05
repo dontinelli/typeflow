@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "caps-umlauts",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Caps Lock: capital Ä, Ö, Ü", "de": "Feststelltaste: Grossbuchstaben Ä, Ö, Ü"},
+  "intro": {
+    "en": "On the Swiss keyboard, Shift with the Ö, Ä and Ü keys gives é, à and è. Capital Ä, Ö and Ü are typed with Caps Lock: press Caps Lock (left pinky), type the letter, press Caps Lock again.",
+    "de": "Auf der Schweizer Tastatur ergibt Umschalt mit den Tasten Ö, Ä und Ü die Zeichen é, à und è. Die Grossbuchstaben Ä, Ö und Ü schreibst du mit der Feststelltaste: Feststelltaste drücken (kleiner Finger links), Buchstabe tippen, Feststelltaste wieder drücken."
+  },
+  "newKeys": ["CapsLock", "Caps+Semicolon", "Caps+Quote", "Caps+BracketLeft"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Caps+Semicolon"],
+      "lines": ["Öööö Ööööö Öööööö Ööööö Öööö Ööööö Öööööö Ööööö Öööö Ööööö Öööööö"]
+    },
+    {
+      "type": "new",
+      "keys": ["Caps+BracketLeft"],
+      "lines": ["Üüüü Üüüüü Üüüüüü Üüüüü Üüüü Üüüüü Üüüüüü Üüüüü Üüüü Üüüüü Üüüüüü"]
+    },
+    {
+      "type": "new",
+      "keys": ["Caps+Quote"],
+      "lines": ["Ääää Äääää Ääääää Äääää Ääää Äääää Ääääää Äääää Ääää Äääää Ääääää"]
+    },
+    {
+      "type": "new",
+      "keys": ["Caps+Semicolon", "Caps+BracketLeft", "Caps+Quote"],
+      "lines": [
+        "Öööö Üüüüü Ääääää Ööööö Üüüü Äääää Öööööö Üüüüü Ääää Ööööö Üüüüüü",
+        "Äääää Üüüüüü Ööööö Ääää Üüüüü Öööööö Äääää Üüüü Ööööö Ääääää"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Öüäöü Öüäöüäöü Öüäö Öüäöüä Öüäöüäöü Öüäö Öüäöü Öüäöüä Öüäö",
+        "Öüäöüäöü Öüäöü Öüäöüä Öüäöü Öüäöüä Öüäöüäöü Öüäö Öüäöüäöü Öüäö"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Äüöäüö Äüöäüöäü Äüöäü Äüöä Äüöäü Äüöäüöäü Äüöäüö Äüöä Äüöäü Äüöä",
+        "Äüöäüö Äüöäüöäü Äüöä Äüöäü Äüöäüöäü Äüöäüö Äüöäüöäü Äüöä Äüöäü"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Öäüöäü Öäüöä Öäüöäüöä Öäüö Öäüöäüöä Öäüöä Öäüöäü Öäüö Öäüöäüöä",
+        "Öäüöäü Öäüöä Öäüö Öäüöäüöä Öäüöä Öäüöäü Öäüö Öäüöä Öäüöäü"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Üäöü Üäöüä Üäöüäöüä Üäöüäö Üäöüäöüä Üäöüä Üäöü Üäöüäö Üäöüäöüä",
+        "Üäöüä Üäöü Üäöüäö Üäöüä Üäöüäöüä Üäöü Üäöüäö Üäöü Üäöüäöüä Üäöüä"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Ükhk Äöüöiö Äöüä Üboioö Äöäböo Üyäk Üäuv Ögfg Äövbdo Ökyzsv",
+        "Öswstm Ööaöy Üvüü Äjrö Üüääöo Übwüäo Äüsjhd Ääcüe Öcmdg Üöui Üixj",
+        "Ätetft Ügöäb Öötxbc Öölööd Äjöö Ääüx Äiäcä Äögzrö Üöozö Öiex",
+        "Ötpgo Äjyp Ütivö Äuävqm Öueävü Äuvä Öäüäct Äjuu Öüazü Ürnüä"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Öl Ägypten Ärztin Ärger Ärmel Übersicht Überraschung Ökologie",
+        "Ölfarbe Österreich Übung Äpfel Ökologie Überraschung Ärger Ärztin",
+        "Ärmel Übung Österreich Äpfel Ägypten Ölfarbe Öl Übersicht Äpfel",
+        "Ägypten Öl Ökologie Ärztin Ölfarbe Österreich Ärmel Übung"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Die Ärztin kommt gleich. Das war eine Überraschung.",
+        "Äpfel sind gesund. Sie kauft Äpfel, Birnen und Nüsse.",
+        "Öl ist teuer."
+      ]
+    }
+  ]
+}

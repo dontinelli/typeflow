@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-bigrams",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Common letter pairs", "de": "Häufige Buchstabenfolgen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "ngrams",
+      "lines": [
+        "di sc ei be ht ur ha le rt ng se es ni in ie nd au er ss ar ge en",
+        "he el ll tt ch is an ts re te st lt ti mm ne de it un au ei le nd",
+        "ie ss es sc ni it rt de ht el er ge en lt ng st ne ll ts ti ch tt"
+      ]
+    },
+    {
+      "type": "ngrams",
+      "lines": [
+        "den ten die ine ste nen ich che ung lic ber ein hen der ens rer",
+        "ier tig ist gen iss sch cht lei und ent nde ers eit ver ier eit",
+        "ich rer nde ten ung ens tig ste lei den sch der und ver nen ers"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "dir so Igel Salat Antwort Flak lustig Zeile trinkt mir Ohr alle",
+        "Stift Zucker hell fertig einem machen Püree Raclette arbeiten",
+        "Fleisch Garten Geld üben offen sich Taxi Nuss Lied ihnen Wunder",
+        "heil Meer etwas Server Dach jetzt zahle Brücke müde grillieren"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Ist 3 < 5? Ja, 5 > 3. Die Eidgenossenschaft entstand 1291.",
+        "Wir lernen heute. Sylvia spielt gerne Tennis. Das ist ja toll!",
+        "Das macht 5 Franken 80. Der Tag ist schön.",
+        "Tipp: Schau nicht auf die Tasten. Das kostet 12.50 Franken."
+      ]
+    }
+  ]
+}

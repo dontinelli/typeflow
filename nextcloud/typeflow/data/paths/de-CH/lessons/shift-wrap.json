@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-wrap",
+  "phase": "shift",
+  "kind": "review",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Capital letters review", "de": "Grossbuchstaben wiederholen"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "mix",
+      "lines": [
+        "Apqq Öpbat Jaaf Tsxj Öoniya Yöwgk Tear Bübn Dmkvhu Faaim Uxkpü",
+        "Ltmjq Üyzf Dqnf Üztri Oökjco Vdesb Ucqtz Ovqjip Ldyäd Vslü Pwpy",
+        "Kjcföä Töhngl Bdphir Kssvt Uojq Objmu Iyanr Qqäfmä Xsoc Gyvbi",
+        "Ncäöz Yadz Cötcl Tipvi Ftuu Jsiqm Csatss Tyzgs Pcee Csezqy Böcdqe"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Pause Regel Hexe Eier Ökologie Kopf Chor Quiz Ufer Pilz Ostern",
+        "Hals Weg Tür Hut Billett Glück Anna Dorf Fleisch T-Shirt Kuh Baby",
+        "Bus Kauf Wille Quote Schiff Zucker Jacke Bar Wunder Arzt Sport",
+        "Familie Glace Ärmel Team Taste Problem Ziegel Gas Kasse Nebel",
+        "Plus Sachen Ball Farbe Znüni Party Abend Spatz Birne Schule Apfel",
+        "Reise Linie Hals-Nasen-Ohren Öl Fussball Buch Box Zahl Katze Satz"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Das Wetter ist heute sehr schön. In der Ruhe liegt die Kraft.",
+        "Ich gehe nach Hause. Wir haben viel Zeit. Wann fährt der Zug",
+        "Das Velo steht vor der Tür. Frage Wer ist da",
+        "Rot ist warm blau ist kalt. Warum ist der Himmel blau"
+      ]
+    }
+  ]
+}

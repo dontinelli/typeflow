@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-paragraphs",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Paragraphs", "de": "Absätze"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "text",
+      "lines": [
+        "Im Winter schneit es oft in den Alpen. Die Kinder holen ihre",
+        "Schlitten, und die Eltern kochen heissen Tee. Auf der Piste",
+        "herrscht reger Betrieb, denn ab 9 Uhr öffnen die Bahnen. Wer früh",
+        "aufsteht, hat den Berg fast für sich allein.",
+        "Die E-Mail an info@beispiel.ch enthält drei Anhänge: eine",
+        "Rechnung über 125.50 Franken, einen Plan und ein Foto. Bitte",
+        "antworte bis Freitag, 17 Uhr. Falls etwas unklar ist, ruf einfach",
+        "an: 044 123 45 67. Vielen Dank und freundliche Grüsse!",
+        "Am Abend sitzen wir zusammen am Tisch. Es gibt Rösti mit",
+        "Spiegelei und einen grünen Salat. Danach spielen wir ein Spiel,",
+        "lachen viel und gehen spät ins Bett. Morgen ist ein neuer Tag,",
+        "und die Sonne scheint hoffentlich wieder."
+      ]
+    }
+  ]
+}

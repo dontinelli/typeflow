@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-words-1",
+  "phase": "flow",
+  "kind": "practice",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Frequent words (1)", "de": "Häufige Wörter (1)"},
+  "newKeys": [],
+  "exercises": [
+    {
+      "type": "words",
+      "lines": [
+        "es für zur diese kann einen gerade von schon morgen zu hat jetzt",
+        "ihm trotzdem nicht sei durch so später nie alle immer am dieser",
+        "oder als nur wurde manchmal und er dagegen deshalb vor wird wann",
+        "das ein sofort werden davon ihn zwischen vielleicht vom obwohl",
+        "einer eigentlich mit eines wie worden können auf was gibt wenn",
+        "soll im wirklich zuerst bis fast seiner bereits sich wieder darum",
+        "oft sind seine danach dazu wer warum noch natürlich ganz auch",
+        "einem in sie dabei etwa will bald nach des gegen hatte bei zum"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Sie ist da. Das Matterhorn ist 4478 Meter hoch.",
+        "Herr Müller arbeitet in Zürich. Der Lehrer erklärt die Aufgabe.",
+        "Merke: Übung macht den Meister. Das ist ein typisches Beispiel.",
+        "Wir wohnen in einem kleinen Haus am See. Die Tür ist offen."
+      ]
+    }
+  ]
+}

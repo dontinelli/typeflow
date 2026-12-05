@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "altgr-brackets",
+  "phase": "altgr",
+  "kind": "lesson",
+  "defaultTempoBpm": 70,
+  "title": {"en": "AltGr: [ and ]", "de": "AltGr: [ und ]"},
+  "newKeys": ["AltGr+BracketLeft", "AltGr+BracketRight"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["AltGr+BracketLeft"],
+      "lines": ["[[[[ [[[[[ [[[[[[ [[[[[ [[[[ [[[[[ [[[[[[ [[[[[ [[[[ [[[[[ [[[[[["]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+BracketRight"],
+      "lines": ["]]]] ]]]]] ]]]]]] ]]]]] ]]]] ]]]]] ]]]]]] ]]]]] ]]]] ]]]]] ]]]]]]"]
+    },
+    {
+      "type": "new",
+      "keys": ["AltGr+BracketLeft", "AltGr+BracketRight"],
+      "lines": [
+        "[[[[ ]]]]] [[[[[[ ]]]]] [[[[ ]]]]] [[[[[[ ]]]]] [[[[ ]]]]] [[[[[[",
+        "]]]]] [[[[[[ ]]]]] [[[[ ]]]]] [[[[[[ ]]]]] [[[[ ]]]]] [[[[[["
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "[][] [][][][] [][][] [][][ [][][] [][][ [][][][] [][] [][][",
+        "[][][][] [][][] [][] [][][][] [][][ [][] [][][] [][][ [][][][]"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "][][][ ][][ ][][][][ ][][] ][][ ][][][][ ][][][ ][][] ][][ ][][]",
+        "][][][][ ][][][ ][][][][ ][][] ][][][ ][][ ][][] ][][][][ ][][]["
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "[[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]]",
+        "]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][[ [[]] ]][["
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "][[] []][ ][[] []][ ][[] []][ ][[] []][ ][[] []][ ][[] []][ ][[]",
+        "[]][ ][[] []][ ][[] []][ ][[] []][ ][[] []][ ][[] []][ ][[] []]["
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "voxta[ rwh[ éàa[o bk[qhs üjk[ cprwé[ [äqxms [ssuz] ö[jxs aüph]",
+        "gçc]a [dzim [i]ços ]fsp ]èé]]j ö]èvüg è[üx pha[w] [][ç [zy[p]",
+        "n[zè] ü]gà] xx]z r[z] öh[[ süüz[ ljoq[ [x[pö [tuwl p]slp lknb][",
+        "äzgl] [é]mp ib[wl ]z[ön à[äwjè e[bäèx z]s]] äghe[[ [go[ is[[rz"
+      ]
+    }
+  ]
+}

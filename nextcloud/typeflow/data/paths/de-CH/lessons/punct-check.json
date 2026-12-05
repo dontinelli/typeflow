@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "punct-check",
+  "phase": "punctuation",
+  "kind": "check",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Punctuation check", "de": "Lernkontrolle Satzzeichen"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "Menu oben unser Jahr Platz Wunder Tram holen dies Auto Kinder",
+        "Yacht liest süss sein Vase brauchen keine früh fege Äpfel frei",
+        "Wind weinen Hase ah Stern Ei fertig fad mit etwas Wir-Gefühl",
+        "Frage: Wer ist da? Wann fährt der Zug? Das ist ja toll!",
+        "Hast du Zeit? Das Café liegt am See. Halt!",
+        "Was machst du am Wochenende? Wie viel kostet's?"
+      ]
+    }
+  ]
+}

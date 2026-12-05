@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "num-check",
+  "phase": "numbers",
+  "kind": "check",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Numbers check", "de": "Lernkontrolle Zahlen"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "100 58311 7'738 28 833.06 91'954 977 20.48 54 23509 21 2911",
+        "29'058 20 614 55 7'821 83 1'454 26114 46'557 39.03 52947 748.06",
+        "24'862 14271 70057 9853 8'244 49 44'467 1'507 67842 85'558 598",
+        "Er ist 25 Jahre alt.",
+        "Sie wohnt an der Bahnhofstrasse 12 in Zürich. Seite 9 von 10.",
+        "Die Postleitzahl von Bern ist 3000. Ich brauche 10 Minuten."
+      ]
+    }
+  ]
+}

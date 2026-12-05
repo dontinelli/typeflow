@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-final",
+  "phase": "flow",
+  "kind": "check",
+  "defaultTempoBpm": 100,
+  "title": {"en": "Final test", "de": "Abschlusstest"},
+  "newKeys": [],
+  "pass": {"minAccuracy": 0.97, "minOnBeat": 0.95},
+  "exercises": [
+    {
+      "type": "test",
+      "lines": [
+        "Ein guter Text enthält Grossbuchstaben, Satzzeichen und Zahlen.",
+        "Er kann Fragen stellen: Wer, wie, was, wo? Er kann auch Ausrufe",
+        "enthalten! Wichtig ist, dass alle Zeichen sicher getippt werden,",
+        "ohne auf die Tastatur zu schauen; das gelingt nur mit",
+        "regelmässigem Training.",
+        "Lernen heisst wiederholen. Wer jeden Tag zehn Minuten übt, kommt",
+        "schneller voran als jemand, der einmal pro Woche eine Stunde",
+        "schreibt. Kleine Schritte führen ans Ziel: erst die Grundreihe,",
+        "dann die Buchstaben, später Zahlen und Sonderzeichen.",
+        "Wer das Zehnfingersystem lernt, braucht vor allem Geduld. Zuerst",
+        "fühlt sich alles langsam an, und man macht viele Fehler. Doch mit",
+        "jeder Übung werden die Bewegungen sicherer. Nach einigen Wochen",
+        "schreiben die Finger fast von allein, und der Blick bleibt auf",
+        "dem Bildschirm."
+      ]
+    }
+  ]
+}

@@ -129,3 +129,132 @@ Sylvia spielt gerne Tennis.
 # --- Pangramme ---
 Zwölf Boxkämpfer jagen Viktor quer über den grossen Sylter Deich.
 Falsches Üben von Xylophonmusik quält jeden grösseren Zwerg.
+
+# --- Namen und Orte (Grossschreibung) ---
+Anna und Peter wohnen in Basel.
+Herr Müller arbeitet in Zürich.
+Frau Meier kommt aus Bern.
+Lara spielt mit Max.
+Noah und Mia lernen Klavier.
+Luca fährt nach Genf.
+Sophie liest ein Buch.
+Wir fahren nach Luzern.
+Der Rhein fliesst durch Basel.
+In Bern steht das Bundeshaus.
+Das Matterhorn ist ein Berg im Wallis.
+Der Zürichsee ist gross.
+Österreich liegt neben der Schweiz.
+
+# --- Grossgeschriebene Umlaute (Feststelltaste) ---
+Äpfel sind gesund.
+Öl ist teuer.
+Ärger macht müde.
+Die Übung ist fertig.
+Die Ärztin kommt gleich.
+Das war eine Überraschung.
+
+# --- Fragen ---
+Wie spät ist es?
+Wo ist der Bahnhof?
+Kommst du heute?
+Was machst du am Wochenende?
+Wer hat das Licht angemacht?
+Wie geht es dir?
+Wie geht's?
+Hast du Zeit?
+Wann fährt der Zug?
+Warum ist der Himmel blau?
+Möchtest du einen Kaffee?
+
+# --- Doppelpunkt ---
+Achtung: Der Zug fährt ab.
+Das Ziel: schnell und fehlerfrei schreiben.
+Zutaten: Mehl, Eier, Milch und Zucker.
+Merke: Übung macht den Meister.
+Tipp: Schau nicht auf die Tasten.
+Frage: Wer ist da?
+Antwort: Ich bin es.
+
+# --- Strichpunkt ---
+Zuerst die Arbeit; dann das Vergnügen.
+Er liest; sie schreibt.
+Rot ist warm; blau ist kalt.
+
+# --- Ausrufezeichen und Apostroph ---
+Vorsicht!
+Halt!
+Hilfe!
+Komm sofort her!
+Achtung, der Zug fährt ab!
+Das ist ja toll!
+Gut gemacht!
+Willkommen in der Schweiz!
+Grüezi mitenand!
+Das ist's.
+Ich hab's gefunden.
+Gibt's noch Kaffee?
+Wie viel kostet's?
+
+# --- Akzente ---
+Das Café liegt am See.
+Ein Café crème, bitte.
+Voilà, das wäre alles.
+Das ist ein Déjà-vu.
+Wir treffen uns im Café an der Strasse.
+Die Crème ist süss.
+Ein Café crème und ein Gipfeli, bitte.
+
+# --- mit Zahlen ---
+Der Zug fährt um 8 Uhr.
+Heute ist der 4. Dezember.
+Wir treffen uns um 14:30 Uhr.
+Das kostet 12.50 Franken.
+Ich habe 3 Katzen und 2 Hunde.
+Das Jahr hat 365 Tage.
+Eine Woche hat 7 Tage.
+Ein Tag hat 24 Stunden.
+Die Schweiz hat 26 Kantone.
+Der Bundesstaat wurde 1848 gegründet.
+Die Eidgenossenschaft entstand 1291.
+Das Matterhorn ist 4478 Meter hoch.
+Der Zug nach Bern fährt um 7:45 ab.
+Telefon: 044 123 45 67.
+Sie wohnt an der Bahnhofstrasse 12 in Zürich.
+Das Konzert beginnt um 20 Uhr.
+Er ist 25 Jahre alt.
+Ich brauche 10 Minuten.
+Das macht 5 Franken 80.
+Der Kaffee kostet 4.50.
+Wir haben 100 Gäste eingeladen.
+Im Jahr 2026 lerne ich Tippen.
+Die Postleitzahl von Bern ist 3000.
+Der Eintritt kostet 15 Franken.
+Es sind 8 Grad.
+Seite 9 von 10.
+Das Auto kostet 25'000 Franken.
+Bern hat etwa 135'000 Einwohner.
+
+# --- mit Sonderzeichen ---
+Der Rabatt beträgt 10%.
+Das kostet 20% mehr.
+Wir sind 50% schneller.
+Rechne: 3+4=7.
+Rechne: 6*7=42.
+Rechne: 9/3=3.
+Er sagt: "Hallo!"
+Sie ruft: "Komm her!"
+Die Antwort (siehe Seite 5) ist richtig.
+Tom & Jerry sind ein Duo.
+Müller & Söhne liefern am Montag.
+Die Temperatur beträgt 20°C.
+Siehe § 5 des Gesetzes.
+Das Buch kostet $ 15 oder £ 12.
+Ist 3 < 5? Ja, 5 > 3.
+
+# --- mit AltGr-Zeichen ---
+Schreib mir an anna@post.ch.
+Mein Hashtag ist #tippen.
+Der Preis beträgt 50€.
+Der Ordner liegt unter C:\Temp.
+Das Zeichen | trennt die Spalten.
+Klammern: [1] und {a}.

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "punct-excl-underscore",
+  "phase": "punctuation",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Exclamation mark and underscore", "de": "Ausrufezeichen und Unterstrich"},
+  "newKeys": ["Shift+BracketRight", "Shift+Slash"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+Slash"],
+      "lines": ["____ _____ ______ _____ ____ _____ ______ _____ ____ _____ ______"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+BracketRight"],
+      "lines": ["!!!! !!!!! !!!!!! !!!!! !!!! !!!!! !!!!!! !!!!! !!!! !!!!! !!!!!!"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Slash", "Shift+BracketRight"],
+      "lines": [
+        "____ !!!!! ______ !!!!! ____ !!!!! ______ !!!!! ____ !!!!! ______",
+        "!!!!! ______ !!!!! ____ !!!!! ______ !!!!! ____ !!!!! ______"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "_!_!_! _!_! _!_!_ _!_!_!_! _!_!_ _!_! _!_!_!_! _!_!_! _!_! _!_!_!",
+        "_!_!_ _!_!_!_! _!_! _!_!_!_! _!_!_ _!_!_! _!_!_ _!_!_! _!_!"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "!_!_!_!_ !_!_! !_!_ !_!_!_ !_!_ !_!_! !_!_!_!_ !_!_!_ !_!_",
+        "!_!_!_!_ !_!_! !_!_!_ !_!_!_!_ !_!_!_ !_!_ !_!_! !_!_ !_!_!_!_"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "!!__ __!! !!__ __!! !!__ __!! !!__ __!! !!__ __!! !!__ __!! !!__",
+        "__!! !!__ __!! !!__ __!! !!__ __!! !!__ __!! !!__ __!! !!__ __!!"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "_!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_",
+        "!__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__! _!!_ !__!"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "äim! päjg_ acpop_ nxnpv! nfx! ilöz_ mgmö_ wnzdü_ örkyl_ ljdvu_",
+        "tid_ vmjq! dcs! ärör_ vtlq! tllx! nhvu_ pvi! aaywp! övr! cöqm!",
+        "umlud_ yowqo! äsezg_ lnm_ zfbkc_ pdöku_ önky! zgoul_ rys_ bwefp_",
+        "zonae! leöld! hdj! zöpaq_ dad! peayi_ iewq! lbq_ xds! qlj_ hiqld!"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "mein_name gross_klein neue_datei tipp_trainer vor_name",
+        "mein_ordner nach_name vor_name mein_name nach_name mein_ordner",
+        "tipp_trainer gross_klein neue_datei nach_name mein_ordner",
+        "neue_datei mein_name tipp_trainer vor_name gross_klein mein_name"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Willkommen in der Schweiz! Gut gemacht! Das ist ja toll!",
+        "Vorsicht! Achtung, der Zug fährt ab! Halt! Grüezi mitenand!",
+        "Sie ruft: Komm her! Komm sofort her! Hilfe! Er sagt: Hallo!"
+      ]
+    }
+  ]
+}

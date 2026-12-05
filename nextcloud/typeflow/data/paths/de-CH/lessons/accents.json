@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "accents",
+  "phase": "punctuation",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Accents: é, è, à", "de": "Akzente: é, è, à"},
+  "intro": {
+    "en": "Hold Shift and press the Ö, Ü or Ä key to get é, è or à.",
+    "de": "Umschalttaste halten und die Taste Ö, Ü oder Ä drücken ergibt é, è oder à."
+  },
+  "newKeys": ["Shift+Semicolon", "Shift+BracketLeft", "Shift+Quote"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+Semicolon"],
+      "lines": ["éééé ééééé éééééé ééééé éééé ééééé éééééé ééééé éééé ééééé éééééé"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+BracketLeft"],
+      "lines": ["èèèè èèèèè èèèèèè èèèèè èèèè èèèèè èèèèèè èèèèè èèèè èèèèè èèèèèè"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Quote"],
+      "lines": ["àààà ààààà àààààà ààààà àààà ààààà àààààà ààààà àààà ààààà àààààà"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+Semicolon", "Shift+BracketLeft", "Shift+Quote"],
+      "lines": [
+        "éééé èèèèè àààààà ééééé èèèè ààààà éééééé èèèèè àààà ééééé èèèèèè",
+        "ààààà èèèèèè ééééé àààà èèèèè éééééé ààààà èèèè ééééé àààààà"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "éèàéè éèàéèàéè éèàéèà éèàé éèàéè éèàé éèàéèà éèàéèàéè éèàéè éèàé",
+        "éèàéèàéè éèàéèà éèàéè éèàéèàéè éèàéèà éèàé éèàéèàéè éèàé éèàéèà"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "àèéàèé àèéà àèéàè àèéàèéàè àèéà àèéàè àèéàèé àèéàèéàè àèéàè",
+        "àèéàèé àèéà àèéàèéàè àèéà àèéàèé àèéàè àèéàèéàè àèéà àèéàèéàè"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "éàèéà éàèéàè éàèéàèéà éàèé éàèéà éàèéàè éàèéàèéà éàèé éàèéàèéà",
+        "éàèéà éàèéàè éàèé éàèéàèéà éàèéà éàèé éàèéàè éàèé éàèéàèéà éàèéà"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "èàéè èàéèàéèà èàéèà èàéèàé èàéèàéèà èàéèàé èàéèà èàéè èàéèàéèà",
+        "èàéèàé èàéèà èàéè èàéèàéèà èàéè èàéèàé èàéèà èàéèàé èàéèàéèà èàéè"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "téré umuéèy xséà àprgn àgjehä rpnàéb èonb àiànrà ileäéd étcéàè",
+        "tèàpbp étèèt ééààgf bàxésü tötèz àbuéc qkkè oujsè itràuv éièjé",
+        "àèjéo ügènng èbov oékè rzoàk palèm ykétér frzuà èbbs bsgàyö däàl",
+        "éwshrb eéièäv àoàaè äjnabé bttcké bzèsr tèmvy hàweö égwyq èpèag"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Café Cliché Soirée Entrée Crème Blasé Voilà Déjà-vu Entrée",
+        "Déjà-vu Soirée Café Voilà Cliché Crème Blasé Déjà-vu Soirée",
+        "Entrée Café Cliché Crème Voilà Blasé Crème Déjà-vu Cliché Voilà",
+        "Café Entrée Soirée Blasé Crème Entrée Café Voilà Blasé Cliché"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Das ist ein Déjà-vu. Ein Café crème und ein Gipfeli, bitte.",
+        "Das Café liegt am See. Voilà, das wäre alles.",
+        "Ein Café crème, bitte. Die Crème ist süss."
+      ]
+    }
+  ]
+}

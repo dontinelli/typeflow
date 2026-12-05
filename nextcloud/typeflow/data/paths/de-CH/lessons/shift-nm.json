@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-nm",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital N, M", "de": "Shift: Grossbuchstaben N, M"},
+  "newKeys": ["Shift+KeyN", "Shift+KeyM"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyN"],
+      "lines": ["Nnnn Nnnnn Nnnnnn Nnnnn Nnnn Nnnnn Nnnnnn Nnnnn Nnnn Nnnnn Nnnnnn"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyM"],
+      "lines": ["Mmmm Mmmmm Mmmmmm Mmmmm Mmmm Mmmmm Mmmmmm Mmmmm Mmmm Mmmmm Mmmmmm"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyN", "Shift+KeyM"],
+      "lines": [
+        "Nnnn Mmmmm Nnnnnn Mmmmm Nnnn Mmmmm Nnnnnn Mmmmm Nnnn Mmmmm Nnnnnn",
+        "Mmmmm Nnnnnn Mmmmm Nnnn Mmmmm Nnnnnn Mmmmm Nnnn Mmmmm Nnnnnn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Nmnmn Nmnmnm Nmnm Nmnmnmnm Nmnmn Nmnmnm Nmnmnmnm Nmnm Nmnmn",
+        "Nmnmnmnm Nmnmnm Nmnm Nmnmnmnm Nmnmnm Nmnm Nmnmn Nmnm Nmnmnm"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Mnmnmnmn Mnmnmn Mnmnm Mnmn Mnmnm Mnmnmnmn Mnmnmn Mnmn Mnmnmnmn",
+        "Mnmnm Mnmnmn Mnmn Mnmnm Mnmnmnmn Mnmnmn Mnmn Mnmnmnmn Mnmnmn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm",
+        "Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn Nnmm Mmnn"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn",
+        "Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm Nmmn Mnnm"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Mnujs Mägtf Nrmp Möhäe Mresäd Nbhf Mmqv Nanmn Molv Nmiyya Mmhchm",
+        "Ncenjb Mrdmn Mgwe Mfamdü Nyfnk Mmnxnq Määcim Nhew Nomn Nmzktp",
+        "Nnzzm Nrnlnl Mlmbjm Mleq Mvlw Nnhä Nyqrm Mmkzm Nmvj Njfnä Muvg",
+        "Mrün Mjkomb Nmnm Npmw Nmdä Ntxrki Nöäij Nrmyx Nmmkm Nmajml Mlwna"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Minute Namen Nebel Mia Name Nacht Mail Mensch Noah Nase Müesli",
+        "Mutter Musik Menu Mond Mama Hals-Nasen-Ohren Make-up Mixer Mann",
+        "Morgen Meer Mund Maus Max Nuss Mädchen Monat Mund-zu-Mund Maria",
+        "Matterhorn Markt Mittag Milch Netz Nuss Milch Mond Make-up Nacht"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Noah und Mia lernen Klavier. yoga am Morgen ist gesund.",
+        "apfel, birne, Nuss, Kaffee, brot.",
+        "Jeden tag übe ich ein paar Minuten."
+      ]
+    }
+  ]
+}

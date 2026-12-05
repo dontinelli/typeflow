@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "num-4-7",
+  "phase": "numbers",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Numbers: 4 and 7", "de": "Zahlen: 4 und 7"},
+  "intro": {
+    "en": "Reach up to the number row with the same finger and return to the home row: 4 with the left index finger (F), 7 with the right index finger (J).",
+    "de": "Greife mit dem gleichen Finger aus der Grundstellung zur Zahlenreihe und kehre danach zurück: 4 mit dem linken Zeigefinger (F), 7 mit dem rechten Zeigefinger (J)."
+  },
+  "newKeys": ["Digit4", "Digit7"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Digit4"],
+      "lines": ["4444 44444 444444 44444 4444 44444 444444 44444 4444 44444 444444"]
+    },
+    {
+      "type": "new",
+      "keys": ["Digit7"],
+      "lines": ["7777 77777 777777 77777 7777 77777 777777 77777 7777 77777 777777"]
+    },
+    {
+      "type": "new",
+      "keys": ["Digit4", "Digit7"],
+      "lines": [
+        "4444 77777 444444 77777 4444 77777 444444 77777 4444 77777 444444",
+        "77777 444444 77777 4444 77777 444444 77777 4444 77777 444444"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "47474747 47474 474747 4747 474747 4747 47474747 47474 47474747",
+        "4747 474747 47474 4747 474747 47474 47474747 47474 4747 474747"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "747474 74747474 7474 74747 74747474 74747 7474 747474 74747474",
+        "747474 74747 7474 74747474 74747 747474 7474 74747474 7474 74747"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "doubles",
+      "lines": [
+        "4477 7744 4477 7744 4477 7744 4477 7744 4477 7744 4477 7744 4477",
+        "7744 4477 7744 4477 7744 4477 7744 4477 7744 4477 7744 4477 7744"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "mirror",
+      "lines": [
+        "4774 7447 4774 7447 4774 7447 4774 7447 4774 7447 4774 7447 4774",
+        "7447 4774 7447 4774 7447 4774 7447 4774 7447 4774 7447 4774 7447"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "4'477 47777 747 47474 47'474 447 74.77 47.74 7'477 47.77 44'774",
+        "44'477 74477 744 474.47 474.74 4'444 477 4.44 44 7447 77474 47.44",
+        "4744 774 74.44 77'744 4444 4.47 47744 7'747 77.47 74.74 7744",
+        "44.44 47477 47 7747 77 477.74 7777 4774 474 47'447 4'744 47'777"
+      ]
+    }
+  ]
+}

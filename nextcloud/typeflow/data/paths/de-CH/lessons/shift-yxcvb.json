@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "shift-yxcvb",
+  "phase": "shift",
+  "kind": "lesson",
+  "defaultTempoBpm": 80,
+  "title": {"en": "Shift: capital Y, X, C, V, B", "de": "Shift: Grossbuchstaben Y, X, C, V, B"},
+  "newKeys": ["Shift+KeyZ", "Shift+KeyX", "Shift+KeyC", "Shift+KeyV", "Shift+KeyB"],
+  "exercises": [
+    {
+      "type": "new",
+      "keys": ["Shift+KeyZ"],
+      "lines": ["Yyyy Yyyyy Yyyyyy Yyyyy Yyyy Yyyyy Yyyyyy Yyyyy Yyyy Yyyyy Yyyyyy"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyX"],
+      "lines": ["Xxxx Xxxxx Xxxxxx Xxxxx Xxxx Xxxxx Xxxxxx Xxxxx Xxxx Xxxxx Xxxxxx"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyC"],
+      "lines": ["Cccc Ccccc Cccccc Ccccc Cccc Ccccc Cccccc Ccccc Cccc Ccccc Cccccc"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyV"],
+      "lines": ["Vvvv Vvvvv Vvvvvv Vvvvv Vvvv Vvvvv Vvvvvv Vvvvv Vvvv Vvvvv Vvvvvv"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyB"],
+      "lines": ["Bbbb Bbbbb Bbbbbb Bbbbb Bbbb Bbbbb Bbbbbb Bbbbb Bbbb Bbbbb Bbbbbb"]
+    },
+    {
+      "type": "new",
+      "keys": ["Shift+KeyZ", "Shift+KeyX", "Shift+KeyC", "Shift+KeyV", "Shift+KeyB"],
+      "lines": [
+        "Yyyy Xxxxx Cccccc Vvvvv Bbbb Yyyyy Xxxxxx Ccccc Vvvv Bbbbb Yyyyyy",
+        "Bbbbb Vvvvvv Ccccc Xxxx Yyyyy Bbbbbb Vvvvv Cccc Xxxxx Yyyyyy"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "left-to-right",
+      "lines": [
+        "Yxcvb Yxcvby Yxcv Yxcvbyxc Yxcvb Yxcvby Yxcvbyxc Yxcv Yxcvby",
+        "Yxcvb Yxcvbyxc Yxcv Yxcvby Yxcvb Yxcv Yxcvbyxc Yxcv Yxcvby Yxcvb"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "right-to-left",
+      "lines": [
+        "Bvcx Bvcxyb Bvcxy Bvcxybvc Bvcxyb Bvcx Bvcxybvc Bvcxy Bvcx",
+        "Bvcxybvc Bvcxy Bvcxyb Bvcxy Bvcxybvc Bvcxyb Bvcx Bvcxy Bvcxyb"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "outside-in",
+      "lines": [
+        "Ybxvcybx Ybxvcy Ybxvc Ybxv Ybxvcy Ybxv Ybxvc Ybxvcybx Ybxvc",
+        "Ybxvcy Ybxv Ybxvcybx Ybxvcy Ybxv Ybxvcybx Ybxvc Ybxv Ybxvcybx"
+      ]
+    },
+    {
+      "type": "sequence",
+      "pattern": "inside-out",
+      "lines": [
+        "Cvxby Cvxb Cvxbycvx Cvxbyc Cvxb Cvxby Cvxbycvx Cvxbyc Cvxbycvx",
+        "Cvxby Cvxbyc Cvxb Cvxby Cvxbycvx Cvxbyc Cvxb Cvxbyc Cvxbycvx"
+      ]
+    },
+    {
+      "type": "mix",
+      "lines": [
+        "Brtdbn Bxiöv Ysbq Yiyn Vkak Cybod Chxm Xözjqc Vügrfk Yvvh Yuwd",
+        "Cycda Yrzb Xviüxc Brcqe Bwüv Yüjfyk Bdsköö Ypegwo Bytruc Vxyh",
+        "Cösldc Vpcvq Vövi Cxwoy Vlryuz Cögf Bvvöuy Bneeh Ymjlz Bfrvüq",
+        "Yfksq Vpxyk Vnyvxc Cväe Becbxr Cscäi Cogäaf Bqvy Vhmyf Vbhn"
+      ]
+    },
+    {
+      "type": "words",
+      "lines": [
+        "Buch Y-Achse Co-Pilot Büro Bier Basel Bildschirm Bach Bett Berg",
+        "Versuch S-Bahn Boden Bern Veilchen U-Bahn Brief Ball Yeti Velo",
+        "Bild Boxen Bank Blume Bahnhof Vater Baum Vogel Bruder Chef",
+        "Xylophon Bar Chor Yacht Birne Brücke Billett Vase Bein Box Bus"
+      ]
+    },
+    {
+      "type": "sentences",
+      "lines": [
+        "Das ist ein typisches Beispiel. In Bern steht das Bundeshaus.",
+        "Zwölf Boxkämpfer jagen Viktor quer über den grossen Sylter Deich.",
+        "Zuerst die Arbeit dann das Vergnügen. Der Vogel singt."
+      ]
+    }
+  ]
+}

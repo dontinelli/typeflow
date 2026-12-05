@@ -2,10 +2,7 @@
   "pathId": "de-CH",
   "layoutId": "de-CH",
   "version": 1,
-  "title": {
-    "en": "German (Switzerland) learning path",
-    "de": "Lernpfad Deutsch (Schweiz)"
-  },
+  "title": {"en": "German (Switzerland) learning path", "de": "Lernpfad Deutsch (Schweizer Tastatur)"},
   "words": "de-CH.words.txt",
   "sentences": "de-CH.sentences.txt",
   "defaults": {
@@ -15,20 +12,84 @@
     "mixLengths": [4, 5, 6],
     "new": {"linesPerKey": 1, "linesPerKeySingle": 2, "combinedLines": 2},
     "sequence": {"linesPerPattern": 2, "maxPatterns": 4},
-    "mix": {"lines": 4, "recentLessons": 2, "weights": {"new": 0.45, "recent": 0.3, "older": 0.25}},
-    "mixReview": {"lines": 4, "weights": {"new": 0.7, "older": 0.3}},
+    "mix": {
+      "lines": 4,
+      "recentLessons": 2,
+      "weights": {"new": 0.45, "recent": 0.3, "older": 0.25}
+    },
+    "mixReview": {
+      "lines": 4,
+      "weights": {"new": 0.7, "older": 0.3}
+    },
+    "mixLead": {
+      "weights": {"recent": 0.3, "older": 0.7}
+    },
     "words": {"lines": 4, "minPool": 4, "reviewLines": 6, "reviewFocusMinPool": 20},
     "sentences": {"lines": 3, "minPool": 3, "reviewLines": 4},
     "test": {"lines": 6, "sentenceLines": 3}
   },
   "phases": [
-    {"id": "home-row", "tempoBpm": 60, "title": {"en": "Home row", "de": "Grundreihe"}},
-    {"id": "top-row", "tempoBpm": 70, "title": {"en": "Top row", "de": "Obere Reihe"}},
-    {"id": "bottom-row", "tempoBpm": 80, "title": {"en": "Bottom row", "de": "Untere Reihe"}}
+    {
+      "id": "home-row",
+      "tempoBpm": 60,
+      "title": {"en": "Home row", "de": "Grundreihe"}
+    },
+    {
+      "id": "top-row",
+      "tempoBpm": 70,
+      "title": {"en": "Top row", "de": "Obere Reihe"}
+    },
+    {
+      "id": "bottom-row",
+      "tempoBpm": 80,
+      "title": {"en": "Bottom row", "de": "Untere Reihe"}
+    },
+    {
+      "id": "shift",
+      "tempoBpm": 80,
+      "title": {"en": "Shift and capital letters", "de": "Shift/Grossbuchstaben"}
+    },
+    {
+      "id": "punctuation",
+      "tempoBpm": 80,
+      "title": {"en": "Punctuation and accents", "de": "Satzzeichen und Akzente"}
+    },
+    {
+      "id": "numbers",
+      "tempoBpm": 80,
+      "title": {"en": "Numbers", "de": "Zahlen"},
+      "mix": {"chars": "digits"},
+      "words": "numbers"
+    },
+    {
+      "id": "symbols",
+      "tempoBpm": 80,
+      "title": {"en": "Special characters", "de": "Sonderzeichen"},
+      "mix": {
+        "mode": "free",
+        "weights": {"new": 0.25, "older": 0.75}
+      }
+    },
+    {
+      "id": "altgr",
+      "tempoBpm": 70,
+      "title": {"en": "AltGr characters", "de": "AltGr-Zeichen"},
+      "mix": {
+        "mode": "free",
+        "weights": {"new": 0.25, "older": 0.75}
+      }
+    },
+    {
+      "id": "flow",
+      "tempoBpm": 90,
+      "title": {"en": "Fluency", "de": "Flüssigkeit"}
+    }
   ],
   "lessons": [
     {
-      "id": "home-f-j", "phase": "home-row", "kind": "lesson",
+      "id": "home-f-j",
+      "phase": "home-row",
+      "kind": "lesson",
       "newKeys": ["KeyF", "KeyJ", "Space"],
       "title": {"en": "Home row: F, J and Space", "de": "Grundreihe: F, J und Leertaste"},
       "intro": {
@@ -37,113 +98,662 @@
       }
     },
     {
-      "id": "home-d-k", "phase": "home-row", "kind": "lesson",
+      "id": "home-d-k",
+      "phase": "home-row",
+      "kind": "lesson",
       "newKeys": ["KeyD", "KeyK"],
       "title": {"en": "Home row: D and K", "de": "Grundreihe: D und K"}
     },
     {
-      "id": "home-s-l", "phase": "home-row", "kind": "lesson",
+      "id": "home-s-l",
+      "phase": "home-row",
+      "kind": "lesson",
       "newKeys": ["KeyS", "KeyL"],
       "title": {"en": "Home row: S and L", "de": "Grundreihe: S und L"}
     },
     {
-      "id": "home-a-oe", "phase": "home-row", "kind": "lesson",
+      "id": "home-a-oe",
+      "phase": "home-row",
+      "kind": "lesson",
       "newKeys": ["KeyA", "Semicolon"],
       "title": {"en": "Home row: A and Ö", "de": "Grundreihe: A und Ö"}
     },
     {
-      "id": "home-g-h", "phase": "home-row", "kind": "lesson",
+      "id": "home-g-h",
+      "phase": "home-row",
+      "kind": "lesson",
       "newKeys": ["KeyG", "KeyH"],
       "title": {"en": "Home row: G and H", "de": "Grundreihe: G und H"}
     },
     {
-      "id": "home-ae", "phase": "home-row", "kind": "lesson",
-      "newKeys": ["Quote"], "partners": ["Semicolon"],
+      "id": "home-ae",
+      "phase": "home-row",
+      "kind": "lesson",
+      "newKeys": ["Quote"],
+      "partners": ["Semicolon"],
       "title": {"en": "Home row: Ä", "de": "Grundreihe: Ä"}
     },
     {
-      "id": "home-wrap", "phase": "home-row", "kind": "review",
+      "id": "home-wrap",
+      "phase": "home-row",
+      "kind": "review",
       "title": {"en": "Home row review", "de": "Grundreihe wiederholen"}
     },
     {
-      "id": "home-check", "phase": "home-row", "kind": "check",
+      "id": "home-check",
+      "phase": "home-row",
+      "kind": "check",
       "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
       "title": {"en": "Home row check", "de": "Lernkontrolle Grundreihe"}
     },
-
     {
-      "id": "top-e-i", "phase": "top-row", "kind": "lesson",
+      "id": "top-e-i",
+      "phase": "top-row",
+      "kind": "lesson",
       "newKeys": ["KeyE", "KeyI"],
       "title": {"en": "Top row: E and I", "de": "Obere Reihe: E und I"}
     },
     {
-      "id": "top-r-u", "phase": "top-row", "kind": "lesson",
+      "id": "top-r-u",
+      "phase": "top-row",
+      "kind": "lesson",
       "newKeys": ["KeyR", "KeyU"],
       "title": {"en": "Top row: R and U", "de": "Obere Reihe: R und U"}
     },
     {
-      "id": "top-t-z", "phase": "top-row", "kind": "lesson",
+      "id": "top-t-z",
+      "phase": "top-row",
+      "kind": "lesson",
       "newKeys": ["KeyT", "KeyY"],
       "title": {"en": "Top row: T and Z", "de": "Obere Reihe: T und Z"}
     },
     {
-      "id": "top-w-o", "phase": "top-row", "kind": "lesson",
+      "id": "top-w-o",
+      "phase": "top-row",
+      "kind": "lesson",
       "newKeys": ["KeyW", "KeyO"],
       "title": {"en": "Top row: W and O", "de": "Obere Reihe: W und O"}
     },
     {
-      "id": "top-q-p", "phase": "top-row", "kind": "lesson",
+      "id": "top-q-p",
+      "phase": "top-row",
+      "kind": "lesson",
       "newKeys": ["KeyQ", "KeyP"],
       "title": {"en": "Top row: Q and P", "de": "Obere Reihe: Q und P"}
     },
     {
-      "id": "top-ue", "phase": "top-row", "kind": "lesson",
-      "newKeys": ["BracketLeft"], "partners": ["KeyP"],
+      "id": "top-ue",
+      "phase": "top-row",
+      "kind": "lesson",
+      "newKeys": ["BracketLeft"],
+      "partners": ["KeyP"],
       "title": {"en": "Top row: Ü", "de": "Obere Reihe: Ü"}
     },
     {
-      "id": "top-wrap", "phase": "top-row", "kind": "review",
+      "id": "top-wrap",
+      "phase": "top-row",
+      "kind": "review",
       "title": {"en": "Top row review", "de": "Obere Reihe wiederholen"}
     },
     {
-      "id": "top-check", "phase": "top-row", "kind": "check",
+      "id": "top-check",
+      "phase": "top-row",
+      "kind": "check",
       "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
       "title": {"en": "Top row check", "de": "Lernkontrolle Obere Reihe"}
     },
-
     {
-      "id": "bottom-n-m", "phase": "bottom-row", "kind": "lesson",
+      "id": "bottom-n-m",
+      "phase": "bottom-row",
+      "kind": "lesson",
       "newKeys": ["KeyN", "KeyM"],
       "title": {"en": "Bottom row: N and M", "de": "Untere Reihe: N und M"}
     },
     {
-      "id": "bottom-v-b", "phase": "bottom-row", "kind": "lesson",
+      "id": "bottom-v-b",
+      "phase": "bottom-row",
+      "kind": "lesson",
       "newKeys": ["KeyV", "KeyB"],
       "title": {"en": "Bottom row: V and B", "de": "Untere Reihe: V und B"}
     },
     {
-      "id": "bottom-c-comma", "phase": "bottom-row", "kind": "lesson",
+      "id": "bottom-c-comma",
+      "phase": "bottom-row",
+      "kind": "lesson",
       "newKeys": ["KeyC", "Comma"],
       "title": {"en": "Bottom row: C and comma", "de": "Untere Reihe: C und Komma"}
     },
     {
-      "id": "bottom-x-period", "phase": "bottom-row", "kind": "lesson",
+      "id": "bottom-x-period",
+      "phase": "bottom-row",
+      "kind": "lesson",
       "newKeys": ["KeyX", "Period"],
       "title": {"en": "Bottom row: X and period", "de": "Untere Reihe: X und Punkt"}
     },
     {
-      "id": "bottom-y-dash", "phase": "bottom-row", "kind": "lesson",
+      "id": "bottom-y-dash",
+      "phase": "bottom-row",
+      "kind": "lesson",
       "newKeys": ["KeyZ", "Slash"],
       "title": {"en": "Bottom row: Y and hyphen", "de": "Untere Reihe: Y und Bindestrich"}
     },
     {
-      "id": "bottom-wrap", "phase": "bottom-row", "kind": "review",
+      "id": "bottom-wrap",
+      "phase": "bottom-row",
+      "kind": "review",
       "title": {"en": "All letters review", "de": "Alle Buchstaben wiederholen"}
     },
     {
-      "id": "bottom-check", "phase": "bottom-row", "kind": "check",
+      "id": "bottom-check",
+      "phase": "bottom-row",
+      "kind": "check",
       "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
       "title": {"en": "Letters check", "de": "Lernkontrolle Buchstaben"}
+    },
+    {
+      "id": "shift-hjkl",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["ShiftLeft", "Shift+KeyH", "Shift+KeyJ", "Shift+KeyK", "Shift+KeyL"],
+      "title": {"en": "Shift: capital H, J, K, L", "de": "Shift: Grossbuchstaben H, J, K, L"},
+      "intro": {
+        "en": "Capital letters of the right hand are typed with the left Shift key, using your left pinky. Hold Shift, tap the letter, release both.",
+        "de": "Grossbuchstaben der rechten Hand schreibst du mit der linken Umschalttaste (kleiner Finger links). Umschalttaste halten, Buchstabe tippen, beides loslassen."
+      }
+    },
+    {
+      "id": "shift-uiopz",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["Shift+KeyU", "Shift+KeyI", "Shift+KeyO", "Shift+KeyP", "Shift+KeyY"],
+      "title": {"en": "Shift: capital U, I, O, P, Z", "de": "Shift: Grossbuchstaben U, I, O, P, Z"}
+    },
+    {
+      "id": "shift-nm",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["Shift+KeyN", "Shift+KeyM"],
+      "title": {"en": "Shift: capital N, M", "de": "Shift: Grossbuchstaben N, M"}
+    },
+    {
+      "id": "shift-asdfg",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["ShiftRight", "Shift+KeyA", "Shift+KeyS", "Shift+KeyD", "Shift+KeyF", "Shift+KeyG"],
+      "title": {"en": "Shift: capital A, S, D, F, G", "de": "Shift: Grossbuchstaben A, S, D, F, G"},
+      "intro": {
+        "en": "Capital letters of the left hand are typed with the right Shift key, using your right pinky.",
+        "de": "Grossbuchstaben der linken Hand schreibst du mit der rechten Umschalttaste (kleiner Finger rechts)."
+      }
+    },
+    {
+      "id": "shift-qwert",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["Shift+KeyQ", "Shift+KeyW", "Shift+KeyE", "Shift+KeyR", "Shift+KeyT"],
+      "title": {"en": "Shift: capital Q, W, E, R, T", "de": "Shift: Grossbuchstaben Q, W, E, R, T"}
+    },
+    {
+      "id": "shift-yxcvb",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["Shift+KeyZ", "Shift+KeyX", "Shift+KeyC", "Shift+KeyV", "Shift+KeyB"],
+      "title": {"en": "Shift: capital Y, X, C, V, B", "de": "Shift: Grossbuchstaben Y, X, C, V, B"}
+    },
+    {
+      "id": "caps-umlauts",
+      "phase": "shift",
+      "kind": "lesson",
+      "newKeys": ["CapsLock", "Caps+Semicolon", "Caps+Quote", "Caps+BracketLeft"],
+      "title": {"en": "Caps Lock: capital Ä, Ö, Ü", "de": "Feststelltaste: Grossbuchstaben Ä, Ö, Ü"},
+      "intro": {
+        "en": "On the Swiss keyboard, Shift with the Ö, Ä and Ü keys gives é, à and è. Capital Ä, Ö and Ü are typed with Caps Lock: press Caps Lock (left pinky), type the letter, press Caps Lock again.",
+        "de": "Auf der Schweizer Tastatur ergibt Umschalt mit den Tasten Ö, Ä und Ü die Zeichen é, à und è. Die Grossbuchstaben Ä, Ö und Ü schreibst du mit der Feststelltaste: Feststelltaste drücken (kleiner Finger links), Buchstabe tippen, Feststelltaste wieder drücken."
+      }
+    },
+    {
+      "id": "shift-wrap",
+      "phase": "shift",
+      "kind": "review",
+      "title": {"en": "Capital letters review", "de": "Grossbuchstaben wiederholen"}
+    },
+    {
+      "id": "shift-check",
+      "phase": "shift",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Capital letters check", "de": "Lernkontrolle Grossbuchstaben"}
+    },
+    {
+      "id": "punct-apostrophe-question",
+      "phase": "punctuation",
+      "kind": "lesson",
+      "newKeys": ["Minus", "Shift+Minus"],
+      "mix": {"mode": "trail"},
+      "title": {"en": "Apostrophe and question mark", "de": "Apostroph und Fragezeichen"}
+    },
+    {
+      "id": "punct-colon-semicolon",
+      "phase": "punctuation",
+      "kind": "lesson",
+      "newKeys": ["Shift+Period", "Shift+Comma"],
+      "mix": {"mode": "trail"},
+      "title": {"en": "Colon and semicolon", "de": "Doppelpunkt und Strichpunkt"}
+    },
+    {
+      "id": "punct-excl-underscore",
+      "phase": "punctuation",
+      "kind": "lesson",
+      "newKeys": ["Shift+BracketRight", "Shift+Slash"],
+      "mix": {"mode": "trail"},
+      "title": {"en": "Exclamation mark and underscore", "de": "Ausrufezeichen und Unterstrich"}
+    },
+    {
+      "id": "accents",
+      "phase": "punctuation",
+      "kind": "lesson",
+      "newKeys": ["Shift+Semicolon", "Shift+BracketLeft", "Shift+Quote"],
+      "mix": {
+        "mode": "free",
+        "weights": {"new": 0.25, "older": 0.75}
+      },
+      "title": {"en": "Accents: é, è, à", "de": "Akzente: é, è, à"},
+      "intro": {
+        "en": "Hold Shift and press the Ö, Ü or Ä key to get é, è or à.",
+        "de": "Umschalttaste halten und die Taste Ö, Ü oder Ä drücken ergibt é, è oder à."
+      }
+    },
+    {
+      "id": "punct-wrap",
+      "phase": "punctuation",
+      "kind": "review",
+      "mix": {
+        "mode": "free",
+        "includePunct": true,
+        "weights": {"new": 0.3, "older": 0.7}
+      },
+      "title": {"en": "Punctuation review", "de": "Satzzeichen wiederholen"}
+    },
+    {
+      "id": "punct-check",
+      "phase": "punctuation",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Punctuation check", "de": "Lernkontrolle Satzzeichen"}
+    },
+    {
+      "id": "num-4-7",
+      "phase": "numbers",
+      "kind": "lesson",
+      "newKeys": ["Digit4", "Digit7"],
+      "title": {"en": "Numbers: 4 and 7", "de": "Zahlen: 4 und 7"},
+      "intro": {
+        "en": "Reach up to the number row with the same finger and return to the home row: 4 with the left index finger (F), 7 with the right index finger (J).",
+        "de": "Greife mit dem gleichen Finger aus der Grundstellung zur Zahlenreihe und kehre danach zurück: 4 mit dem linken Zeigefinger (F), 7 mit dem rechten Zeigefinger (J)."
+      }
+    },
+    {
+      "id": "num-5-6",
+      "phase": "numbers",
+      "kind": "lesson",
+      "newKeys": ["Digit5", "Digit6"],
+      "title": {"en": "Numbers: 5 and 6", "de": "Zahlen: 5 und 6"}
+    },
+    {
+      "id": "num-3-8",
+      "phase": "numbers",
+      "kind": "lesson",
+      "newKeys": ["Digit3", "Digit8"],
+      "title": {"en": "Numbers: 3 and 8", "de": "Zahlen: 3 und 8"}
+    },
+    {
+      "id": "num-2-9",
+      "phase": "numbers",
+      "kind": "lesson",
+      "newKeys": ["Digit2", "Digit9"],
+      "title": {"en": "Numbers: 2 and 9", "de": "Zahlen: 2 und 9"}
+    },
+    {
+      "id": "num-1-0",
+      "phase": "numbers",
+      "kind": "lesson",
+      "newKeys": ["Digit1", "Digit0"],
+      "title": {"en": "Numbers: 1 and 0", "de": "Zahlen: 1 und 0"}
+    },
+    {
+      "id": "num-wrap",
+      "phase": "numbers",
+      "kind": "review",
+      "title": {"en": "Numbers review", "de": "Zahlen wiederholen"}
+    },
+    {
+      "id": "num-check",
+      "phase": "numbers",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Numbers check", "de": "Lernkontrolle Zahlen"}
+    },
+    {
+      "id": "sym-slash-equals",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Shift+Digit7", "Shift+Digit0"],
+      "title": {"en": "Special characters: / and =", "de": "Sonderzeichen: / und ="}
+    },
+    {
+      "id": "sym-plus-star",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Shift+Digit1", "Shift+Digit3"],
+      "title": {"en": "Special characters: + and *", "de": "Sonderzeichen: + und *"}
+    },
+    {
+      "id": "sym-brackets",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Shift+Digit8", "Shift+Digit9"],
+      "title": {"en": "Special characters: ( and )", "de": "Sonderzeichen: ( und )"}
+    },
+    {
+      "id": "sym-quote-percent",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Shift+Digit2", "Shift+Digit5"],
+      "title": {"en": "Special characters: \" and %", "de": "Sonderzeichen: \" und %"}
+    },
+    {
+      "id": "sym-amp-cedilla",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Shift+Digit6", "Shift+Digit4"],
+      "title": {"en": "Special characters: & and ç", "de": "Sonderzeichen: & und ç"}
+    },
+    {
+      "id": "sym-currency",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Backslash", "Shift+Backslash"],
+      "title": {"en": "Special characters: $ and £", "de": "Sonderzeichen: $ und £"}
+    },
+    {
+      "id": "sym-angle",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["IntlBackslash", "Shift+IntlBackslash"],
+      "title": {"en": "Special characters: < and >", "de": "Sonderzeichen: < und >"}
+    },
+    {
+      "id": "sym-section-degree",
+      "phase": "symbols",
+      "kind": "lesson",
+      "newKeys": ["Backquote", "Shift+Backquote"],
+      "title": {"en": "Special characters: § and °", "de": "Sonderzeichen: § und °"}
+    },
+    {
+      "id": "symbols-wrap",
+      "phase": "symbols",
+      "kind": "review",
+      "title": {"en": "Special characters review", "de": "Sonderzeichen wiederholen"},
+      "mix": {
+        "mode": "free",
+        "includePunct": true,
+        "weights": {"new": 0.3, "older": 0.7}
+      }
+    },
+    {
+      "id": "symbols-check",
+      "phase": "symbols",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "Special characters check", "de": "Lernkontrolle Sonderzeichen"}
+    },
+    {
+      "id": "altgr-at-hash",
+      "phase": "altgr",
+      "kind": "lesson",
+      "newKeys": ["AltRight", "AltGr+Digit2", "AltGr+Digit3"],
+      "title": {"en": "AltGr: @ and #", "de": "AltGr: @ und #"},
+      "intro": {
+        "en": "Hold AltGr (right of the space bar) with your right thumb and press the character key with the other hand. Release both.",
+        "de": "Halte AltGr (rechts der Leertaste) mit dem rechten Daumen und drücke die Zeichentaste mit der anderen Hand. Danach beides loslassen."
+      }
+    },
+    {
+      "id": "altgr-euro-pipe",
+      "phase": "altgr",
+      "kind": "lesson",
+      "newKeys": ["AltGr+KeyE", "AltGr+Digit7"],
+      "title": {"en": "AltGr: € and |", "de": "AltGr: € und |"}
+    },
+    {
+      "id": "altgr-brackets",
+      "phase": "altgr",
+      "kind": "lesson",
+      "newKeys": ["AltGr+BracketLeft", "AltGr+BracketRight"],
+      "title": {"en": "AltGr: [ and ]", "de": "AltGr: [ und ]"}
+    },
+    {
+      "id": "altgr-braces",
+      "phase": "altgr",
+      "kind": "lesson",
+      "newKeys": ["AltGr+Quote", "AltGr+Backslash"],
+      "title": {"en": "AltGr: { and }", "de": "AltGr: { und }"}
+    },
+    {
+      "id": "altgr-backslash",
+      "phase": "altgr",
+      "kind": "lesson",
+      "newKeys": ["AltGr+IntlBackslash"],
+      "title": {"en": "AltGr: backslash", "de": "AltGr: Backslash"},
+      "partners": ["AltGr+Digit7"]
+    },
+    {
+      "id": "altgr-wrap",
+      "phase": "altgr",
+      "kind": "review",
+      "title": {"en": "AltGr review", "de": "AltGr wiederholen"},
+      "mix": {
+        "mode": "free",
+        "includePunct": true,
+        "weights": {"new": 0.3, "older": 0.7}
+      }
+    },
+    {
+      "id": "altgr-check",
+      "phase": "altgr",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.95, "minOnBeat": 0.95},
+      "title": {"en": "AltGr check", "de": "Lernkontrolle AltGr"}
+    },
+    {
+      "id": "flow-bigrams",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Common letter pairs", "de": "Häufige Buchstabenfolgen"},
+      "blocks": [
+        {"type": "ngrams", "list": "bigrams", "lines": 3},
+        {"type": "ngrams", "list": "trigrams", "lines": 3},
+        {"type": "words", "lines": 4},
+        {"type": "sentences", "lines": 4}
+      ]
+    },
+    {
+      "id": "flow-syllables",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Syllables and word endings", "de": "Silben und Wortendungen"},
+      "blocks": [
+        {"type": "ngrams", "list": "syllables", "lines": 3},
+        {"type": "words", "contains": "syllables", "lines": 6},
+        {"type": "sentences", "lines": 3}
+      ]
+    },
+    {
+      "id": "flow-words-1",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Frequent words (1)", "de": "Häufige Wörter (1)"},
+      "blocks": [
+        {
+          "type": "words",
+          "list": "frequent",
+          "slice": [0, 130],
+          "lines": 8
+        },
+        {"type": "sentences", "lines": 4}
+      ]
+    },
+    {
+      "id": "flow-words-2",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Frequent words (2)", "de": "Häufige Wörter (2)"},
+      "blocks": [
+        {
+          "type": "words",
+          "list": "frequent",
+          "slice": [130, 258],
+          "lines": 8
+        },
+        {"type": "sentences", "lines": 4}
+      ]
+    },
+    {
+      "id": "flow-sentences",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Sentences", "de": "Sätze"},
+      "blocks": [
+        {"type": "sentences", "lines": 10}
+      ]
+    },
+    {
+      "id": "flow-paragraphs",
+      "phase": "flow",
+      "kind": "practice",
+      "title": {"en": "Paragraphs", "de": "Absätze"},
+      "blocks": [
+        {"type": "text", "count": 3}
+      ]
+    },
+    {
+      "id": "flow-weak-keys",
+      "phase": "flow",
+      "kind": "adaptive",
+      "title": {"en": "Weak keys training", "de": "Schwächentraining"},
+      "adaptive": {"lines": 8, "words": 150, "sentences": 60}
+    },
+    {
+      "id": "flow-final",
+      "phase": "flow",
+      "kind": "check",
+      "pass": {"minAccuracy": 0.97, "minOnBeat": 0.95},
+      "title": {"en": "Final test", "de": "Abschlusstest"},
+      "testParagraphs": 3
     }
-  ]
+  ],
+  "lists": {
+    "bigrams": [
+      "er",
+      "en",
+      "ch",
+      "de",
+      "ei",
+      "nd",
+      "te",
+      "in",
+      "ie",
+      "ge",
+      "es",
+      "ne",
+      "un",
+      "st",
+      "re",
+      "he",
+      "be",
+      "ni",
+      "ng",
+      "is",
+      "le",
+      "el",
+      "ha",
+      "ur",
+      "it",
+      "di",
+      "ti",
+      "se",
+      "sc",
+      "au",
+      "an",
+      "ar",
+      "ll",
+      "rt",
+      "ss",
+      "ts",
+      "ht",
+      "lt",
+      "mm",
+      "tt"
+    ],
+    "trigrams": [
+      "ein",
+      "ich",
+      "der",
+      "die",
+      "und",
+      "sch",
+      "che",
+      "den",
+      "ung",
+      "gen",
+      "ten",
+      "ber",
+      "ist",
+      "cht",
+      "ver",
+      "ste",
+      "nde",
+      "iss",
+      "lic",
+      "ier",
+      "eit",
+      "hen",
+      "ent",
+      "ens",
+      "ers",
+      "ine",
+      "lei",
+      "nen",
+      "rer",
+      "tig"
+    ],
+    "syllables": [
+      "ver",
+      "vor",
+      "be",
+      "ge",
+      "ent",
+      "zer",
+      "über",
+      "unter",
+      "ung",
+      "heit",
+      "keit",
+      "lich",
+      "isch",
+      "ig",
+      "bar",
+      "sam",
+      "los",
+      "voll",
+      "schaft",
+      "ieren",
+      "chen",
+      "lein",
+      "ter",
+      "ern"
+    ],
+    "frequent": {"file": "de-CH.frequent.txt"},
+    "paragraphs": {"file": "de-CH.paragraphs.txt", "perLine": true}
+  }
 }
