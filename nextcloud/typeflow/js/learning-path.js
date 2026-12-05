@@ -15,15 +15,41 @@
 			throw new TypeError('Lesson exercises must be an array.');
 		}
 
-		return lesson.exercises.flatMap((exercise) => {
+		return lesson.exercises.flatMap((exercise, blockIndex) => {
 			if (typeof exercise === 'string') {
-				return [{ text: exercise, type: 'practice' }];
+				return [{ text: exercise, type: 'practice', blockIndex }];
 			}
 			if (!exercise || typeof exercise !== 'object' || !Array.isArray(exercise.lines)) {
 				throw new TypeError('Each exercise must be a string or contain lines.');
 			}
-			return exercise.lines.map((text) => ({ text, type: exercise.type }));
+			return exercise.lines.map((text) => ({ text, type: exercise.type, blockIndex }));
 		});
+	}
+
+	function findLineForBlock(lines, blockIndex) {
+		return lines.findIndex((line) => line.blockIndex >= blockIndex);
+	}
+
+	function isValidCheckpoint(checkpoint, blockCount) {
+		return Boolean(checkpoint)
+			&& Number.isInteger(checkpoint.nextBlockIndex)
+			&& checkpoint.nextBlockIndex > 0
+			&& checkpoint.nextBlockIndex < blockCount
+			&& Number.isInteger(checkpoint.totalCharacters)
+			&& checkpoint.totalCharacters > 0
+			&& Number.isInteger(checkpoint.correctCount)
+			&& checkpoint.correctCount >= 0
+			&& checkpoint.correctCount <= checkpoint.totalCharacters
+			&& Number.isInteger(checkpoint.onBeatCount)
+			&& checkpoint.onBeatCount >= 0
+			&& checkpoint.onBeatCount <= checkpoint.totalCharacters;
+	}
+
+	function restoreSessionResults(checkpoint) {
+		return Array.from({ length: checkpoint.totalCharacters }, (_, index) => ({
+			correct: index < checkpoint.correctCount,
+			onBeat: index < checkpoint.onBeatCount,
+		}));
 	}
 
 	function passesCheck(lesson, correctCount, onBeatCount, totalCharacters) {
@@ -54,6 +80,9 @@
 
 	return {
 		flattenExercises,
+		findLineForBlock,
+		isValidCheckpoint,
+		restoreSessionResults,
 		passesCheck,
 		isPhaseUnlocked,
 	};

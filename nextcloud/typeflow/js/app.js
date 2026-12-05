@@ -26,6 +26,10 @@
 	const resultTitle = document.getElementById('typeflow-result-title');
 	const setupStatus = document.getElementById('typeflow-setup-status');
 	const checkCriteria = document.getElementById('typeflow-check-criteria');
+	const setupTitle = document.getElementById('typeflow-setup-title');
+	const setupDescription = setupScreen.querySelector(':scope > p');
+	const resumeOptions = document.getElementById('typeflow-resume-options');
+	const metronomeControls = document.getElementById('typeflow-metronome-controls');
 	const lessonTitle = document.getElementById('typeflow-lesson-title');
 	const lessonIntro = document.getElementById('typeflow-lesson-intro');
 	const progress = document.getElementById('typeflow-progress');
@@ -61,6 +65,10 @@
 	let audioContext = null;
 	let audioUnavailable = false;
 	let pendingProgress = null;
+	let pendingCheckpoint = null;
+	let resumeCheckpoint = null;
+	let isBlockPause = false;
+	let blockResultStartIndex = 0;
 
 	function translated(value) {
 		return value[language] || value.en;
@@ -110,6 +118,11 @@
 		return result;
 	}
 
+	function formatScores(results) {
+		const result = TypeFlowKeyMatching.calculateScores(results);
+		return `${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
+	}
+
 	function renderExercise() {
 		const exercise = currentExercise();
 		const expectedCharacters = Array.from(exercise);
@@ -151,9 +164,6 @@
 		};
 		exerciseType.textContent = exerciseTypeLabels[currentLine?.type] || '';
 		exerciseType.hidden = !exerciseType.textContent;
-		lessonIntro.textContent = selectedLesson.intro ? translated(selectedLesson.intro) : '';
-		lessonIntro.hidden = !selectedLesson.intro;
-
 		renderKeyboardTarget(expectedCharacters[characterIndex] || null);
 	}
 
@@ -246,18 +256,41 @@
 		status.textContent = app.dataset.messageAudioUnavailable;
 	}
 
-	function updateLessonCard(lessonId, result) {
+	function updateLessonCard(lessonId, result, locked) {
 		const card = Array.from(document.querySelectorAll('.typeflow-lesson-card'))
 			.find((item) => item.dataset.lessonId === lessonId);
 		if (!card) {
 			return;
 		}
 		const lesson = learningPath.lessons.find((item) => item.id === lessonId);
-		card.querySelector('.typeflow-lesson-state').textContent = lesson?.kind === 'check'
-			? (result.passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed)
-			: app.dataset.labelCompleted;
-		card.querySelector('.typeflow-lesson-score').textContent =
-			`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
+		const state = card.querySelector('.typeflow-lesson-state');
+		const scoreElement = card.querySelector('.typeflow-lesson-score');
+		if (!lesson) {
+			return;
+		}
+		if (locked) {
+			state.textContent = app.dataset.labelLocked;
+		} else if (lesson.kind === 'check' && typeof result?.passed === 'boolean') {
+			state.textContent = result.passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
+			scoreElement.textContent = result.completed
+				? `${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`
+				: '';
+		} else if (result?.completed) {
+			state.textContent = app.dataset.labelCompleted;
+			scoreElement.textContent =
+				`${app.dataset.labelAccuracy}: ${result.accuracy}% · ${app.dataset.labelOnBeat}: ${result.onBeat}%`;
+		} else if (TypeFlowLearningPath.isValidCheckpoint(result?.checkpoint, lesson.exercises.length)) {
+			const checkpoint = result.checkpoint;
+			const accuracy = Math.round(checkpoint.correctCount / checkpoint.totalCharacters * 100);
+			const onBeat = Math.round(checkpoint.onBeatCount / checkpoint.totalCharacters * 100);
+			state.textContent = app.dataset.labelInProgress;
+			scoreElement.textContent =
+				`${checkpoint.nextBlockIndex}/${lesson.exercises.length} ${app.dataset.labelBlocks} · `
+				+ `${app.dataset.labelAccuracy}: ${accuracy}% · ${app.dataset.labelOnBeat}: ${onBeat}%`;
+		} else {
+			state.textContent = app.dataset.labelNotStarted;
+			scoreElement.textContent = '';
+		}
 	}
 
 	function updateLessonLocks() {
@@ -274,16 +307,7 @@
 			);
 			button.disabled = locked;
 			card.classList.toggle('is-locked', locked);
-			if (locked) {
-				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelLocked;
-			} else if (!lessonProgress[lesson.id]?.completed) {
-				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelNotStarted;
-			} else if (lesson.kind === 'check') {
-				card.querySelector('.typeflow-lesson-state').textContent =
-					lessonProgress[lesson.id].passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
-			} else {
-				card.querySelector('.typeflow-lesson-state').textContent = app.dataset.labelCompleted;
-			}
+			updateLessonCard(lesson.id, lessonProgress[lesson.id], locked);
 		});
 	}
 
@@ -305,7 +329,6 @@
 			if (!response.ok) {
 				throw new Error(`Request failed (${response.status}).`);
 			}
-
 			const responseData = await response.json();
 			const saved = pendingProgress;
 			pendingProgress = null;
@@ -316,7 +339,6 @@
 				onBeat: saved.onBeat,
 				passed,
 			};
-			updateLessonCard(saved.lessonId, { ...saved, passed });
 			updateLessonLocks();
 			if (selectedLesson?.kind === 'check') {
 				resultTitle.textContent = passed ? app.dataset.labelCheckPassed : app.dataset.labelCheckFailed;
@@ -336,6 +358,135 @@
 			actionButton.textContent = app.dataset.labelRetry;
 			actionButton.disabled = false;
 		}
+	}
+
+	async function saveLessonCheckpoint() {
+		if (!pendingCheckpoint) {
+			return;
+		}
+		actionButton.disabled = true;
+		resultStatus.textContent = app.dataset.messageSaving;
+		try {
+			const response = await fetch(OC.generateUrl('/apps/typeflow/api/checkpoint'), {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					requesttoken: OC.requestToken,
+				},
+				body: JSON.stringify(pendingCheckpoint),
+			});
+			if (!response.ok) {
+				let detail = `Request failed (${response.status}).`;
+				try {
+					const responseData = await response.json();
+					if (typeof responseData.error === 'string') {
+						detail = responseData.error;
+					}
+				} catch (error) {
+					console.error('Unable to read TypeFlow checkpoint error response.', error);
+				}
+				throw new Error(detail);
+			}
+
+			const saved = pendingCheckpoint;
+			lessonProgress[saved.lessonId] = {
+				...lessonProgress[saved.lessonId],
+				completed: lessonProgress[saved.lessonId]?.completed || false,
+				checkpoint: {
+					nextBlockIndex: saved.nextBlockIndex,
+					correctCount: saved.correctCount,
+					onBeatCount: saved.onBeatCount,
+					totalCharacters: saved.totalCharacters,
+				},
+			};
+			resumeCheckpoint = lessonProgress[saved.lessonId].checkpoint;
+			pendingCheckpoint = null;
+			updateLessonLocks();
+			resultStatus.textContent = app.dataset.messageSaved;
+			actionButton.textContent = app.dataset.labelContinue;
+			actionButton.disabled = false;
+		} catch (error) {
+			console.error('Unable to save TypeFlow lesson checkpoint.', error);
+			const detail = error instanceof Error ? error.message : String(error);
+			resultStatus.textContent = `${app.dataset.messageSaveFailed} (${detail})`;
+			actionButton.textContent = app.dataset.labelRetry;
+			actionButton.disabled = false;
+		}
+	}
+
+	async function clearLessonCheckpoint() {
+		const response = await fetch(OC.generateUrl('/apps/typeflow/api/checkpoint'), {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				requesttoken: OC.requestToken,
+			},
+			body: JSON.stringify({
+				layoutId: layout.id,
+				pathId: learningPath.id,
+				pathVersion: learningPath.version,
+				lessonId: selectedLesson.id,
+				clear: true,
+			}),
+		});
+		if (!response.ok) {
+			throw new Error(`Request failed (${response.status}).`);
+		}
+		delete lessonProgress[selectedLesson.id]?.checkpoint;
+		resumeCheckpoint = null;
+	}
+
+	async function showBlockResult(completedBlockIndex, nextBlockIndex) {
+		stopMetronome();
+		isBlockPause = true;
+		const correctCount = sessionResults.filter((item) => item.correct).length;
+		const onBeatCount = sessionResults.filter((item) => item.onBeat).length;
+		const totalCharacters = sessionResults.length;
+		const blockResults = sessionResults.slice(blockResultStartIndex);
+		resultTitle.textContent = app.dataset.labelBlockComplete
+			.replace('%1$s', String(completedBlockIndex + 1))
+			.replace('%2$s', String(selectedLesson.exercises.length));
+		resultScore.textContent = [
+			`${app.dataset.labelThisBlock}: ${formatScores(blockResults)}`,
+			`${app.dataset.labelOverall}: ${formatScores(sessionResults)}`,
+		].join(' · ');
+		resultStatus.textContent = '';
+		pendingCheckpoint = {
+			layoutId: layout.id,
+			pathId: learningPath.id,
+			pathVersion: learningPath.version,
+			lessonId: selectedLesson.id,
+			nextBlockIndex,
+			correctCount,
+			onBeatCount,
+			totalCharacters,
+		};
+		countdownContent.hidden = true;
+		resultContent.hidden = false;
+		countdownOverlay.hidden = false;
+		backButton.hidden = true;
+		actionButton.hidden = false;
+		actionButton.disabled = true;
+		actionButton.textContent = app.dataset.labelContinue;
+		actionButton.focus();
+		await saveLessonCheckpoint();
+	}
+
+	function continuePractice() {
+		isBlockPause = false;
+		countdownOverlay.hidden = true;
+		resultContent.hidden = true;
+		practiceContent.hidden = false;
+		backButton.hidden = false;
+		blockResultStartIndex = sessionResults.length;
+		const now = performance.now();
+		const interval = 60000 / bpm;
+		lessonStartedAt = now - lessonKeyCount * interval;
+		nextBeatAt = now + interval;
+		isRunning = true;
+		renderExercise();
+		scheduleBeat();
+		app.focus();
 	}
 
 	async function finishLesson() {
@@ -407,17 +558,38 @@
 		sessionResults = [];
 		lessonKeyCount = 0;
 		pendingProgress = null;
+		pendingCheckpoint = null;
+		isBlockPause = false;
+		resumeCheckpoint = selectedLesson.kind === 'check'
+			? null
+			: lessonProgress[selectedLesson.id]?.checkpoint || null;
+		if (resumeCheckpoint
+			&& !TypeFlowLearningPath.isValidCheckpoint(resumeCheckpoint, selectedLesson.exercises.length)) {
+			console.error('Stored TypeFlow lesson checkpoint is invalid.', selectedLesson.id);
+			resumeCheckpoint = null;
+		}
 		audioUnavailable = false;
 		bpm = selectedLesson.defaultTempoBpm;
 		tempoControl.value = String(bpm);
 		tempoValue.value = `${bpm} BPM`;
 		setupStatus.textContent = '';
+		setupTitle.textContent = selectedLesson.kind === 'check'
+			? app.dataset.labelExerciseTest
+			: app.dataset.labelPracticeSettings;
 		checkCriteria.hidden = selectedLesson.kind !== 'check';
 		checkCriteria.textContent = selectedLesson.kind === 'check'
 			? app.dataset.messageCheckCriteria
 				.replace('%1$s', String(Math.round(selectedLesson.pass.minAccuracy * 100)))
 				.replace('%2$s', String(Math.round(selectedLesson.pass.minOnBeat * 100)))
 			: '';
+		lessonIntro.textContent = selectedLesson.intro ? translated(selectedLesson.intro) : '';
+		lessonIntro.hidden = !selectedLesson.intro;
+		setupDescription.hidden = selectedLesson.kind === 'check';
+		metronomeControls.hidden = selectedLesson.kind === 'check';
+		resumeOptions.hidden = !resumeCheckpoint;
+		if (resumeCheckpoint) {
+			resumeOptions.querySelector('input[value="resume"]').checked = true;
+		}
 		actionButton.hidden = true;
 		resultContent.hidden = true;
 		countdownContent.hidden = false;
@@ -432,14 +604,17 @@
 
 		stopCountdown();
 		practiceContent.hidden = false;
-		sessionResults = [];
-		lineIndex = 0;
 		characterIndex = 0;
 		typedCharacters = [];
-		lessonKeyCount = 0;
 		const interval = 60000 / bpm;
-		lessonStartedAt = performance.now() - interval;
-		nextBeatAt = lessonStartedAt + interval;
+		const now = performance.now();
+		if (lessonKeyCount === 0) {
+			lessonStartedAt = now - interval;
+			nextBeatAt = now;
+		} else {
+			lessonStartedAt = now - lessonKeyCount * interval;
+			nextBeatAt = now + interval;
+		}
 		isRunning = true;
 		backButton.hidden = false;
 		status.textContent = audioUnavailable
@@ -459,6 +634,18 @@
 		}
 		confirmButton.disabled = true;
 		setupStatus.textContent = '';
+		const shouldResume = resumeCheckpoint
+			&& resumeOptions.querySelector('input[name="typeflow-resume-choice"]:checked')?.value === 'resume';
+		if (resumeCheckpoint && !shouldResume) {
+			try {
+				await clearLessonCheckpoint();
+			} catch (error) {
+				console.error('Unable to clear TypeFlow lesson checkpoint.', error);
+				setupStatus.textContent = app.dataset.messageSaveFailed;
+				confirmButton.disabled = false;
+				return;
+			}
+		}
 		if (soundControl.checked) {
 			try {
 				await enableAudio();
@@ -470,15 +657,25 @@
 			confirmButton.disabled = false;
 			return;
 		}
+		if (shouldResume && resumeCheckpoint) {
+			sessionResults = TypeFlowLearningPath.restoreSessionResults(resumeCheckpoint);
+			lineIndex = TypeFlowLearningPath.findLineForBlock(
+				practiceLines,
+				resumeCheckpoint.nextBlockIndex,
+			);
+			lessonKeyCount = resumeCheckpoint.totalCharacters;
+		} else {
+			sessionResults = [];
+			lineIndex = 0;
+			lessonKeyCount = 0;
+		}
+		characterIndex = 0;
+		typedCharacters = [];
+		blockResultStartIndex = sessionResults.length;
 
 		setupScreen.hidden = true;
 		practiceScreen.hidden = false;
 		practiceContent.hidden = false;
-		sessionResults = [];
-		lineIndex = 0;
-		characterIndex = 0;
-		typedCharacters = [];
-		lessonKeyCount = 0;
 		renderResults();
 		renderKeyboard();
 		renderExercise();
@@ -525,6 +722,10 @@
 	actionButton.addEventListener('click', () => {
 		if (pendingProgress) {
 			saveLessonProgress();
+		} else if (pendingCheckpoint) {
+			saveLessonCheckpoint();
+		} else if (isBlockPause) {
+			continuePractice();
 		} else if (selectedLesson?.kind === 'check' && lessonProgress[selectedLesson.id]?.passed !== true) {
 			chooseLesson(selectedLesson.id);
 		} else {
@@ -600,9 +801,14 @@
 				finishLesson();
 				return;
 			}
+			const completedBlockIndex = practiceLines[lineIndex].blockIndex;
 			lineIndex += 1;
 			characterIndex = 0;
 			typedCharacters = [];
+			if (practiceLines[lineIndex].blockIndex !== completedBlockIndex) {
+				showBlockResult(completedBlockIndex, practiceLines[lineIndex].blockIndex);
+				return;
+			}
 		}
 		renderExercise();
 	});

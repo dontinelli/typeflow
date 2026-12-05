@@ -73,6 +73,7 @@ final class UserStateService
         if ($passed === false && ($existing['passed'] ?? false) === true) {
             $passed = true;
         }
+        unset($existing['checkpoint']);
         $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] = [
             'completed' => true,
             'attempts' => (int)($existing['attempts'] ?? 0) + 1,
@@ -82,14 +83,63 @@ final class UserStateService
             'updatedAt' => time(),
         ];
 
-        try {
-            $encoded = json_encode($state, JSON_THROW_ON_ERROR);
-        } catch (JsonException $exception) {
-            throw new RuntimeException('Unable to encode lesson progress.', 0, $exception);
-        }
-        $this->config->setUserValue($userId, self::APP_ID, self::PROGRESS_KEY, $encoded);
+        $this->writeProgress($userId, $state);
 
         return $passed;
+    }
+
+    /**
+     * @param array{nextBlockIndex: int, correctCount: int, onBeatCount: int, totalCharacters: int} $checkpoint
+     */
+    public function saveLessonCheckpoint(
+        string $userId,
+        string $layoutId,
+        string $pathId,
+        int $pathVersion,
+        string $lessonId,
+        array $checkpoint,
+    ): void {
+        $state = $this->readProgress($userId);
+        $existing = $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] ?? [];
+        if (!is_array($existing)) {
+            throw new RuntimeException('Stored lesson progress has an invalid structure.');
+        }
+
+        $existing['completed'] = $existing['completed'] ?? false;
+        $existing['attempts'] = $existing['attempts'] ?? 0;
+        $existing['accuracy'] = $existing['accuracy'] ?? 0;
+        $existing['onBeat'] = $existing['onBeat'] ?? 0;
+        $existing['passed'] = $existing['passed'] ?? null;
+        $existing['checkpoint'] = $checkpoint;
+        $existing['updatedAt'] = time();
+        $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] = $existing;
+
+        $this->writeProgress($userId, $state);
+    }
+
+    public function clearLessonCheckpoint(
+        string $userId,
+        string $layoutId,
+        string $pathId,
+        int $pathVersion,
+        string $lessonId,
+    ): void {
+        $state = $this->readProgress($userId);
+        $existing = $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] ?? null;
+        if (!is_array($existing) || !array_key_exists('checkpoint', $existing)) {
+            return;
+        }
+
+        unset($existing['checkpoint']);
+        if (($existing['completed'] ?? false) === false
+            && ($existing['attempts'] ?? 0) === 0) {
+            unset($state[$layoutId][$pathId][(string)$pathVersion][$lessonId]);
+        } else {
+            $existing['updatedAt'] = time();
+            $state[$layoutId][$pathId][(string)$pathVersion][$lessonId] = $existing;
+        }
+
+        $this->writeProgress($userId, $state);
     }
 
     /**
@@ -108,5 +158,18 @@ final class UserStateService
         }
 
         return $state;
+    }
+
+    /**
+     * @param array<string, mixed> $state
+     */
+    private function writeProgress(string $userId, array $state): void
+    {
+        try {
+            $encoded = json_encode($state, JSON_THROW_ON_ERROR);
+        } catch (JsonException $exception) {
+            throw new RuntimeException('Unable to encode lesson progress.', 0, $exception);
+        }
+        $this->config->setUserValue($userId, self::APP_ID, self::PROGRESS_KEY, $encoded);
     }
 }

@@ -3,6 +3,9 @@
 const assert = require('node:assert/strict');
 const {
 	flattenExercises,
+	findLineForBlock,
+	isValidCheckpoint,
+	restoreSessionResults,
 	passesCheck,
 	isPhaseUnlocked,
 } = require('../js/learning-path.js');
@@ -20,18 +23,43 @@ assert.deepEqual(
 		],
 	}),
 	[
-		{ text: 'ffff', type: 'new' },
-		{ text: 'jjjj', type: 'new' },
-		{ text: 'fish', type: 'words' },
+		{ text: 'ffff', type: 'new', blockIndex: 0 },
+		{ text: 'jjjj', type: 'new', blockIndex: 0 },
+		{ text: 'fish', type: 'words', blockIndex: 1 },
 	],
 );
 assert.deepEqual(
 	flattenExercises({ exercises: ['asdf', 'jklö'] }),
 	[
-		{ text: 'asdf', type: 'practice' },
-		{ text: 'jklö', type: 'practice' },
+		{ text: 'asdf', type: 'practice', blockIndex: 0 },
+		{ text: 'jklö', type: 'practice', blockIndex: 1 },
 	],
 );
+const lines = flattenExercises({
+	exercises: [
+		{ type: 'new', lines: ['ffff', 'jjjj'] },
+		{ type: 'words', lines: ['fish'] },
+	],
+});
+assert.equal(findLineForBlock(lines, 1), 2);
+const checkpoint = {
+	nextBlockIndex: 1,
+	correctCount: 6,
+	onBeatCount: 5,
+	totalCharacters: 8,
+};
+assert.equal(isValidCheckpoint(checkpoint, 2), true);
+assert.equal(isValidCheckpoint({ ...checkpoint, nextBlockIndex: 2 }, 2), false);
+assert.deepEqual(restoreSessionResults(checkpoint), [
+	{ correct: true, onBeat: true },
+	{ correct: true, onBeat: true },
+	{ correct: true, onBeat: true },
+	{ correct: true, onBeat: true },
+	{ correct: true, onBeat: true },
+	{ correct: true, onBeat: false },
+	{ correct: false, onBeat: false },
+	{ correct: false, onBeat: false },
+]);
 assert.equal(passesCheck(check, 95, 95, 100), true);
 assert.equal(passesCheck(check, 94, 100, 100), false);
 assert.equal(passesCheck(check, 100, 94, 100), false);
