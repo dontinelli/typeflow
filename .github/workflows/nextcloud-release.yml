@@ -67,6 +67,7 @@ jobs:
           chmod 700 "$cert_dir"
           cp -R "nextcloud/$APP_NAME/." "$app_dir/"
           rm -rf "$app_dir/tests"
+          rm -rf "$app_dir/tools"
 
           key_file="$cert_dir/$APP_NAME.key"
           cert_file="$cert_dir/$APP_NAME.crt"
