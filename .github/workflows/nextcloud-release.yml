@@ -1,0 +1,123 @@
+name: Publish Nextcloud app
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing GitHub release tag to publish
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: typeflow
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+
+jobs:
+  publish:
+    name: Validate and publish app
+    environment: release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, gd, intl, mbstring, pdo_sqlite, sqlite3, zip
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate app
+        run: |
+          find "nextcloud/$APP_NAME" -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check "nextcloud/$APP_NAME/js/app.js"
+          php "nextcloud/$APP_NAME/tests/ValidateTranslations.php"
+          php "nextcloud/$APP_NAME/tests/LearningContentTest.php"
+          php "nextcloud/$APP_NAME/tests/UserStateTest.php"
+
+      - name: Set up Nextcloud for app signing
+        uses: SMillerDev/nextcloud-actions/setup-nextcloud@e427d8420bb0f61b33f103474ee2fc2b47a1c2db
+        with:
+          version: stable35
+          database-type: sqlite
+          cron: false
+          server-dir: ../server
+
+      - name: Prepare and code-sign app
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APP_PUBLIC_CRT: ${{ secrets.APP_PUBLIC_CRT }}
+        run: |
+          set -euo pipefail
+          app_dir="$RUNNER_TEMP/$APP_NAME"
+          cert_dir="$RUNNER_TEMP/nextcloud-certificates"
+          mkdir -p "$app_dir" "$cert_dir"
+          chmod 700 "$cert_dir"
+          cp -R "nextcloud/$APP_NAME/." "$app_dir/"
+          rm -rf "$app_dir/tests"
+
+          key_file="$cert_dir/$APP_NAME.key"
+          cert_file="$cert_dir/$APP_NAME.crt"
+          trap 'rm -rf "$cert_dir"' EXIT
+          printf '%s' "$APP_PRIVATE_KEY" > "$key_file"
+          printf '%s' "$APP_PUBLIC_CRT" > "$cert_file"
+          chmod 600 "$key_file" "$cert_file"
+
+          php ../server/occ integrity:sign-app \
+            --privateKey="$key_file" \
+            --certificate="$cert_file" \
+            --path="$app_dir"
+          test -s "$app_dir/appinfo/signature.json"
+
+      - name: Build app archive
+        run: |
+          tar -czf "$RUNNER_TEMP/$APP_NAME.tar.gz" -C "$RUNNER_TEMP" "$APP_NAME"
+
+      - name: Upload archive to GitHub release
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/$APP_NAME.tar.gz" --clobber
+          download_url="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/$APP_NAME.tar.gz"
+          printf 'download_url=%s\n' "$download_url" >> "$GITHUB_OUTPUT"
+
+      - name: Sign and publish to Nextcloud App Store
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          DOWNLOAD_URL: ${{ steps.upload.outputs.download_url }}
+        run: |
+          set -euo pipefail
+          key_file="$(mktemp)"
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s' "$APP_PRIVATE_KEY" > "$key_file"
+          chmod 600 "$key_file"
+
+          nightly="$(gh release view "$RELEASE_TAG" --json isPrerelease --jq '.isPrerelease')"
+          signature="$(openssl dgst -sha512 -sign "$key_file" "$RUNNER_TEMP/$APP_NAME.tar.gz" | openssl base64 -A)"
+          payload="$(jq -n \
+            --arg download "$DOWNLOAD_URL" \
+            --arg signature "$signature" \
+            --argjson nightly "$nightly" \
+            '{download: $download, signature: $signature, nightly: $nightly}')"
+
+          curl --fail-with-body --show-error --silent \
+            --request POST \
+            --url "https://apps.nextcloud.com/api/v1/apps/releases" \
+            --header "Authorization: Token $APPSTORE_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$payload"
